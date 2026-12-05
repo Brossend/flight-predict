@@ -1,0 +1,1138 @@
+{
+  "version": "fp005-v1",
+  "spark_schema": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "FlightDate",
+        "type": "date",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "Reporting_Airline",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "Origin",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "Dest",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "carrier_bucket",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "origin_bucket",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "destination_bucket",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "route_bucket",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "scheduled_duration_imputed",
+        "type": "integer",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "features",
+        "type": {
+          "type": "udt",
+          "class": "org.apache.spark.ml.linalg.VectorUDT",
+          "pyClass": "pyspark.ml.linalg.VectorUDT",
+          "sqlType": {
+            "type": "struct",
+            "fields": [
+              {
+                "name": "type",
+                "type": "byte",
+                "nullable": false,
+                "metadata": {}
+              },
+              {
+                "name": "size",
+                "type": "integer",
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "indices",
+                "type": {
+                  "type": "array",
+                  "elementType": "integer",
+                  "containsNull": false
+                },
+                "nullable": true,
+                "metadata": {}
+              },
+              {
+                "name": "values",
+                "type": {
+                  "type": "array",
+                  "elementType": "double",
+                  "containsNull": false
+                },
+                "nullable": true,
+                "metadata": {}
+              }
+            ]
+          }
+        },
+        "nullable": true,
+        "metadata": {
+          "ml_attr": {
+            "num_attrs": 110,
+            "attrs": {
+              "binary": [
+                {
+                  "name": "carrier_one_hot_WN",
+                  "idx": 17
+                },
+                {
+                  "name": "carrier_one_hot_DL",
+                  "idx": 18
+                },
+                {
+                  "name": "carrier_one_hot_AA",
+                  "idx": 19
+                },
+                {
+                  "name": "carrier_one_hot_UA",
+                  "idx": 20
+                },
+                {
+                  "name": "carrier_one_hot_OO",
+                  "idx": 21
+                },
+                {
+                  "name": "carrier_one_hot_YX",
+                  "idx": 22
+                },
+                {
+                  "name": "carrier_one_hot_B6",
+                  "idx": 23
+                },
+                {
+                  "name": "carrier_one_hot_NK",
+                  "idx": 24
+                },
+                {
+                  "name": "carrier_one_hot_AS",
+                  "idx": 25
+                },
+                {
+                  "name": "carrier_one_hot_MQ",
+                  "idx": 26
+                },
+                {
+                  "name": "carrier_one_hot_9E",
+                  "idx": 27
+                },
+                {
+                  "name": "carrier_one_hot_OH",
+                  "idx": 28
+                },
+                {
+                  "name": "carrier_one_hot_F9",
+                  "idx": 29
+                },
+                {
+                  "name": "carrier_one_hot_G4",
+                  "idx": 30
+                },
+                {
+                  "name": "carrier_one_hot_HA",
+                  "idx": 31
+                },
+                {
+                  "name": "carrier_one_hot_OTHER",
+                  "idx": 32
+                },
+                {
+                  "name": "carrier_one_hot_MISSING",
+                  "idx": 33
+                },
+                {
+                  "name": "origin_one_hot_ATL",
+                  "idx": 34
+                },
+                {
+                  "name": "origin_one_hot_DEN",
+                  "idx": 35
+                },
+                {
+                  "name": "origin_one_hot_DFW",
+                  "idx": 36
+                },
+                {
+                  "name": "origin_one_hot_ORD",
+                  "idx": 37
+                },
+                {
+                  "name": "origin_one_hot_CLT",
+                  "idx": 38
+                },
+                {
+                  "name": "origin_one_hot_LAX",
+                  "idx": 39
+                },
+                {
+                  "name": "origin_one_hot_LAS",
+                  "idx": 40
+                },
+                {
+                  "name": "origin_one_hot_PHX",
+                  "idx": 41
+                },
+                {
+                  "name": "origin_one_hot_SEA",
+                  "idx": 42
+                },
+                {
+                  "name": "origin_one_hot_MCO",
+                  "idx": 43
+                },
+                {
+                  "name": "origin_one_hot_LGA",
+                  "idx": 44
+                },
+                {
+                  "name": "origin_one_hot_BOS",
+                  "idx": 45
+                },
+                {
+                  "name": "origin_one_hot_DCA",
+                  "idx": 46
+                },
+                {
+                  "name": "origin_one_hot_EWR",
+                  "idx": 47
+                },
+                {
+                  "name": "origin_one_hot_SFO",
+                  "idx": 48
+                },
+                {
+                  "name": "origin_one_hot_JFK",
+                  "idx": 49
+                },
+                {
+                  "name": "origin_one_hot_DTW",
+                  "idx": 50
+                },
+                {
+                  "name": "origin_one_hot_MSP",
+                  "idx": 51
+                },
+                {
+                  "name": "origin_one_hot_IAH",
+                  "idx": 52
+                },
+                {
+                  "name": "origin_one_hot_SLC",
+                  "idx": 53
+                },
+                {
+                  "name": "origin_one_hot_OTHER",
+                  "idx": 54
+                },
+                {
+                  "name": "origin_one_hot_MISSING",
+                  "idx": 55
+                },
+                {
+                  "name": "destination_one_hot_ATL",
+                  "idx": 56
+                },
+                {
+                  "name": "destination_one_hot_DEN",
+                  "idx": 57
+                },
+                {
+                  "name": "destination_one_hot_DFW",
+                  "idx": 58
+                },
+                {
+                  "name": "destination_one_hot_ORD",
+                  "idx": 59
+                },
+                {
+                  "name": "destination_one_hot_CLT",
+                  "idx": 60
+                },
+                {
+                  "name": "destination_one_hot_LAX",
+                  "idx": 61
+                },
+                {
+                  "name": "destination_one_hot_LAS",
+                  "idx": 62
+                },
+                {
+                  "name": "destination_one_hot_PHX",
+                  "idx": 63
+                },
+                {
+                  "name": "destination_one_hot_SEA",
+                  "idx": 64
+                },
+                {
+                  "name": "destination_one_hot_MCO",
+                  "idx": 65
+                },
+                {
+                  "name": "destination_one_hot_LGA",
+                  "idx": 66
+                },
+                {
+                  "name": "destination_one_hot_BOS",
+                  "idx": 67
+                },
+                {
+                  "name": "destination_one_hot_DCA",
+                  "idx": 68
+                },
+                {
+                  "name": "destination_one_hot_EWR",
+                  "idx": 69
+                },
+                {
+                  "name": "destination_one_hot_SFO",
+                  "idx": 70
+                },
+                {
+                  "name": "destination_one_hot_JFK",
+                  "idx": 71
+                },
+                {
+                  "name": "destination_one_hot_DTW",
+                  "idx": 72
+                },
+                {
+                  "name": "destination_one_hot_MSP",
+                  "idx": 73
+                },
+                {
+                  "name": "destination_one_hot_IAH",
+                  "idx": 74
+                },
+                {
+                  "name": "destination_one_hot_SLC",
+                  "idx": 75
+                },
+                {
+                  "name": "destination_one_hot_OTHER",
+                  "idx": 76
+                },
+                {
+                  "name": "destination_one_hot_MISSING",
+                  "idx": 77
+                },
+                {
+                  "name": "route_one_hot_HNL→OGG",
+                  "idx": 78
+                },
+                {
+                  "name": "route_one_hot_OGG→HNL",
+                  "idx": 79
+                },
+                {
+                  "name": "route_one_hot_SFO→LAX",
+                  "idx": 80
+                },
+                {
+                  "name": "route_one_hot_LAX→SFO",
+                  "idx": 81
+                },
+                {
+                  "name": "route_one_hot_LAX→LAS",
+                  "idx": 82
+                },
+                {
+                  "name": "route_one_hot_LAS→LAX",
+                  "idx": 83
+                },
+                {
+                  "name": "route_one_hot_JFK→LAX",
+                  "idx": 84
+                },
+                {
+                  "name": "route_one_hot_LAX→JFK",
+                  "idx": 85
+                },
+                {
+                  "name": "route_one_hot_LGA→ORD",
+                  "idx": 86
+                },
+                {
+                  "name": "route_one_hot_ORD→LGA",
+                  "idx": 87
+                },
+                {
+                  "name": "route_one_hot_DCA→BOS",
+                  "idx": 88
+                },
+                {
+                  "name": "route_one_hot_BOS→DCA",
+                  "idx": 89
+                },
+                {
+                  "name": "route_one_hot_DEN→LAS",
+                  "idx": 90
+                },
+                {
+                  "name": "route_one_hot_LAS→DEN",
+                  "idx": 91
+                },
+                {
+                  "name": "route_one_hot_DEN→PHX",
+                  "idx": 92
+                },
+                {
+                  "name": "route_one_hot_PHX→DEN",
+                  "idx": 93
+                },
+                {
+                  "name": "route_one_hot_MCO→ATL",
+                  "idx": 94
+                },
+                {
+                  "name": "route_one_hot_ATL→MCO",
+                  "idx": 95
+                },
+                {
+                  "name": "route_one_hot_HNL→LIH",
+                  "idx": 96
+                },
+                {
+                  "name": "route_one_hot_LIH→HNL",
+                  "idx": 97
+                },
+                {
+                  "name": "route_one_hot_HNL→KOA",
+                  "idx": 98
+                },
+                {
+                  "name": "route_one_hot_KOA→HNL",
+                  "idx": 99
+                },
+                {
+                  "name": "route_one_hot_LGA→BOS",
+                  "idx": 100
+                },
+                {
+                  "name": "route_one_hot_BOS→LGA",
+                  "idx": 101
+                },
+                {
+                  "name": "route_one_hot_FLL→ATL",
+                  "idx": 102
+                },
+                {
+                  "name": "route_one_hot_ATL→FLL",
+                  "idx": 103
+                },
+                {
+                  "name": "route_one_hot_LGA→ATL",
+                  "idx": 104
+                },
+                {
+                  "name": "route_one_hot_ATL→LGA",
+                  "idx": 105
+                },
+                {
+                  "name": "route_one_hot_DEN→SLC",
+                  "idx": 106
+                },
+                {
+                  "name": "route_one_hot_SEA→LAX",
+                  "idx": 107
+                },
+                {
+                  "name": "route_one_hot_OTHER",
+                  "idx": 108
+                },
+                {
+                  "name": "route_one_hot_MISSING",
+                  "idx": 109
+                }
+              ],
+              "numeric": [
+                {
+                  "name": "month_of_year",
+                  "idx": 0
+                },
+                {
+                  "name": "day_of_month",
+                  "idx": 1
+                },
+                {
+                  "name": "day_of_week",
+                  "idx": 2
+                },
+                {
+                  "name": "is_weekend",
+                  "idx": 3
+                },
+                {
+                  "name": "month_sin",
+                  "idx": 4
+                },
+                {
+                  "name": "month_cos",
+                  "idx": 5
+                },
+                {
+                  "name": "weekday_sin",
+                  "idx": 6
+                },
+                {
+                  "name": "weekday_cos",
+                  "idx": 7
+                },
+                {
+                  "name": "scheduled_departure_minutes",
+                  "idx": 8
+                },
+                {
+                  "name": "scheduled_arrival_minutes",
+                  "idx": 9
+                },
+                {
+                  "name": "departure_time_sin",
+                  "idx": 10
+                },
+                {
+                  "name": "departure_time_cos",
+                  "idx": 11
+                },
+                {
+                  "name": "arrival_time_sin",
+                  "idx": 12
+                },
+                {
+                  "name": "arrival_time_cos",
+                  "idx": 13
+                },
+                {
+                  "name": "distance_miles",
+                  "idx": 14
+                },
+                {
+                  "name": "scheduled_duration_minutes",
+                  "idx": 15
+                },
+                {
+                  "name": "scheduled_duration_imputed",
+                  "idx": 16
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "label",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "split",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "flight_month",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  },
+  "spark_ml_metadata": {
+    "num_attrs": 110,
+    "attrs": {
+      "binary": [
+        {
+          "name": "carrier_one_hot_WN",
+          "idx": 17
+        },
+        {
+          "name": "carrier_one_hot_DL",
+          "idx": 18
+        },
+        {
+          "name": "carrier_one_hot_AA",
+          "idx": 19
+        },
+        {
+          "name": "carrier_one_hot_UA",
+          "idx": 20
+        },
+        {
+          "name": "carrier_one_hot_OO",
+          "idx": 21
+        },
+        {
+          "name": "carrier_one_hot_YX",
+          "idx": 22
+        },
+        {
+          "name": "carrier_one_hot_B6",
+          "idx": 23
+        },
+        {
+          "name": "carrier_one_hot_NK",
+          "idx": 24
+        },
+        {
+          "name": "carrier_one_hot_AS",
+          "idx": 25
+        },
+        {
+          "name": "carrier_one_hot_MQ",
+          "idx": 26
+        },
+        {
+          "name": "carrier_one_hot_9E",
+          "idx": 27
+        },
+        {
+          "name": "carrier_one_hot_OH",
+          "idx": 28
+        },
+        {
+          "name": "carrier_one_hot_F9",
+          "idx": 29
+        },
+        {
+          "name": "carrier_one_hot_G4",
+          "idx": 30
+        },
+        {
+          "name": "carrier_one_hot_HA",
+          "idx": 31
+        },
+        {
+          "name": "carrier_one_hot_OTHER",
+          "idx": 32
+        },
+        {
+          "name": "carrier_one_hot_MISSING",
+          "idx": 33
+        },
+        {
+          "name": "origin_one_hot_ATL",
+          "idx": 34
+        },
+        {
+          "name": "origin_one_hot_DEN",
+          "idx": 35
+        },
+        {
+          "name": "origin_one_hot_DFW",
+          "idx": 36
+        },
+        {
+          "name": "origin_one_hot_ORD",
+          "idx": 37
+        },
+        {
+          "name": "origin_one_hot_CLT",
+          "idx": 38
+        },
+        {
+          "name": "origin_one_hot_LAX",
+          "idx": 39
+        },
+        {
+          "name": "origin_one_hot_LAS",
+          "idx": 40
+        },
+        {
+          "name": "origin_one_hot_PHX",
+          "idx": 41
+        },
+        {
+          "name": "origin_one_hot_SEA",
+          "idx": 42
+        },
+        {
+          "name": "origin_one_hot_MCO",
+          "idx": 43
+        },
+        {
+          "name": "origin_one_hot_LGA",
+          "idx": 44
+        },
+        {
+          "name": "origin_one_hot_BOS",
+          "idx": 45
+        },
+        {
+          "name": "origin_one_hot_DCA",
+          "idx": 46
+        },
+        {
+          "name": "origin_one_hot_EWR",
+          "idx": 47
+        },
+        {
+          "name": "origin_one_hot_SFO",
+          "idx": 48
+        },
+        {
+          "name": "origin_one_hot_JFK",
+          "idx": 49
+        },
+        {
+          "name": "origin_one_hot_DTW",
+          "idx": 50
+        },
+        {
+          "name": "origin_one_hot_MSP",
+          "idx": 51
+        },
+        {
+          "name": "origin_one_hot_IAH",
+          "idx": 52
+        },
+        {
+          "name": "origin_one_hot_SLC",
+          "idx": 53
+        },
+        {
+          "name": "origin_one_hot_OTHER",
+          "idx": 54
+        },
+        {
+          "name": "origin_one_hot_MISSING",
+          "idx": 55
+        },
+        {
+          "name": "destination_one_hot_ATL",
+          "idx": 56
+        },
+        {
+          "name": "destination_one_hot_DEN",
+          "idx": 57
+        },
+        {
+          "name": "destination_one_hot_DFW",
+          "idx": 58
+        },
+        {
+          "name": "destination_one_hot_ORD",
+          "idx": 59
+        },
+        {
+          "name": "destination_one_hot_CLT",
+          "idx": 60
+        },
+        {
+          "name": "destination_one_hot_LAX",
+          "idx": 61
+        },
+        {
+          "name": "destination_one_hot_LAS",
+          "idx": 62
+        },
+        {
+          "name": "destination_one_hot_PHX",
+          "idx": 63
+        },
+        {
+          "name": "destination_one_hot_SEA",
+          "idx": 64
+        },
+        {
+          "name": "destination_one_hot_MCO",
+          "idx": 65
+        },
+        {
+          "name": "destination_one_hot_LGA",
+          "idx": 66
+        },
+        {
+          "name": "destination_one_hot_BOS",
+          "idx": 67
+        },
+        {
+          "name": "destination_one_hot_DCA",
+          "idx": 68
+        },
+        {
+          "name": "destination_one_hot_EWR",
+          "idx": 69
+        },
+        {
+          "name": "destination_one_hot_SFO",
+          "idx": 70
+        },
+        {
+          "name": "destination_one_hot_JFK",
+          "idx": 71
+        },
+        {
+          "name": "destination_one_hot_DTW",
+          "idx": 72
+        },
+        {
+          "name": "destination_one_hot_MSP",
+          "idx": 73
+        },
+        {
+          "name": "destination_one_hot_IAH",
+          "idx": 74
+        },
+        {
+          "name": "destination_one_hot_SLC",
+          "idx": 75
+        },
+        {
+          "name": "destination_one_hot_OTHER",
+          "idx": 76
+        },
+        {
+          "name": "destination_one_hot_MISSING",
+          "idx": 77
+        },
+        {
+          "name": "route_one_hot_HNL→OGG",
+          "idx": 78
+        },
+        {
+          "name": "route_one_hot_OGG→HNL",
+          "idx": 79
+        },
+        {
+          "name": "route_one_hot_SFO→LAX",
+          "idx": 80
+        },
+        {
+          "name": "route_one_hot_LAX→SFO",
+          "idx": 81
+        },
+        {
+          "name": "route_one_hot_LAX→LAS",
+          "idx": 82
+        },
+        {
+          "name": "route_one_hot_LAS→LAX",
+          "idx": 83
+        },
+        {
+          "name": "route_one_hot_JFK→LAX",
+          "idx": 84
+        },
+        {
+          "name": "route_one_hot_LAX→JFK",
+          "idx": 85
+        },
+        {
+          "name": "route_one_hot_LGA→ORD",
+          "idx": 86
+        },
+        {
+          "name": "route_one_hot_ORD→LGA",
+          "idx": 87
+        },
+        {
+          "name": "route_one_hot_DCA→BOS",
+          "idx": 88
+        },
+        {
+          "name": "route_one_hot_BOS→DCA",
+          "idx": 89
+        },
+        {
+          "name": "route_one_hot_DEN→LAS",
+          "idx": 90
+        },
+        {
+          "name": "route_one_hot_LAS→DEN",
+          "idx": 91
+        },
+        {
+          "name": "route_one_hot_DEN→PHX",
+          "idx": 92
+        },
+        {
+          "name": "route_one_hot_PHX→DEN",
+          "idx": 93
+        },
+        {
+          "name": "route_one_hot_MCO→ATL",
+          "idx": 94
+        },
+        {
+          "name": "route_one_hot_ATL→MCO",
+          "idx": 95
+        },
+        {
+          "name": "route_one_hot_HNL→LIH",
+          "idx": 96
+        },
+        {
+          "name": "route_one_hot_LIH→HNL",
+          "idx": 97
+        },
+        {
+          "name": "route_one_hot_HNL→KOA",
+          "idx": 98
+        },
+        {
+          "name": "route_one_hot_KOA→HNL",
+          "idx": 99
+        },
+        {
+          "name": "route_one_hot_LGA→BOS",
+          "idx": 100
+        },
+        {
+          "name": "route_one_hot_BOS→LGA",
+          "idx": 101
+        },
+        {
+          "name": "route_one_hot_FLL→ATL",
+          "idx": 102
+        },
+        {
+          "name": "route_one_hot_ATL→FLL",
+          "idx": 103
+        },
+        {
+          "name": "route_one_hot_LGA→ATL",
+          "idx": 104
+        },
+        {
+          "name": "route_one_hot_ATL→LGA",
+          "idx": 105
+        },
+        {
+          "name": "route_one_hot_DEN→SLC",
+          "idx": 106
+        },
+        {
+          "name": "route_one_hot_SEA→LAX",
+          "idx": 107
+        },
+        {
+          "name": "route_one_hot_OTHER",
+          "idx": 108
+        },
+        {
+          "name": "route_one_hot_MISSING",
+          "idx": 109
+        }
+      ],
+      "numeric": [
+        {
+          "name": "month_of_year",
+          "idx": 0
+        },
+        {
+          "name": "day_of_month",
+          "idx": 1
+        },
+        {
+          "name": "day_of_week",
+          "idx": 2
+        },
+        {
+          "name": "is_weekend",
+          "idx": 3
+        },
+        {
+          "name": "month_sin",
+          "idx": 4
+        },
+        {
+          "name": "month_cos",
+          "idx": 5
+        },
+        {
+          "name": "weekday_sin",
+          "idx": 6
+        },
+        {
+          "name": "weekday_cos",
+          "idx": 7
+        },
+        {
+          "name": "scheduled_departure_minutes",
+          "idx": 8
+        },
+        {
+          "name": "scheduled_arrival_minutes",
+          "idx": 9
+        },
+        {
+          "name": "departure_time_sin",
+          "idx": 10
+        },
+        {
+          "name": "departure_time_cos",
+          "idx": 11
+        },
+        {
+          "name": "arrival_time_sin",
+          "idx": 12
+        },
+        {
+          "name": "arrival_time_cos",
+          "idx": 13
+        },
+        {
+          "name": "distance_miles",
+          "idx": 14
+        },
+        {
+          "name": "scheduled_duration_minutes",
+          "idx": 15
+        },
+        {
+          "name": "scheduled_duration_imputed",
+          "idx": 16
+        }
+      ]
+    }
+  },
+  "component_order": [
+    "month_of_year",
+    "day_of_month",
+    "day_of_week",
+    "is_weekend",
+    "month_sin",
+    "month_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "scheduled_departure_minutes",
+    "scheduled_arrival_minutes",
+    "departure_time_sin",
+    "departure_time_cos",
+    "arrival_time_sin",
+    "arrival_time_cos",
+    "distance_miles",
+    "scheduled_duration_minutes",
+    "scheduled_duration_imputed",
+    "carrier_one_hot_WN",
+    "carrier_one_hot_DL",
+    "carrier_one_hot_AA",
+    "carrier_one_hot_UA",
+    "carrier_one_hot_OO",
+    "carrier_one_hot_YX",
+    "carrier_one_hot_B6",
+    "carrier_one_hot_NK",
+    "carrier_one_hot_AS",
+    "carrier_one_hot_MQ",
+    "carrier_one_hot_9E",
+    "carrier_one_hot_OH",
+    "carrier_one_hot_F9",
+    "carrier_one_hot_G4",
+    "carrier_one_hot_HA",
+    "carrier_one_hot_OTHER",
+    "carrier_one_hot_MISSING",
+    "origin_one_hot_ATL",
+    "origin_one_hot_DEN",
+    "origin_one_hot_DFW",
+    "origin_one_hot_ORD",
+    "origin_one_hot_CLT",
+    "origin_one_hot_LAX",
+    "origin_one_hot_LAS",
+    "origin_one_hot_PHX",
+    "origin_one_hot_SEA",
+    "origin_one_hot_MCO",
+    "origin_one_hot_LGA",
+    "origin_one_hot_BOS",
+    "origin_one_hot_DCA",
+    "origin_one_hot_EWR",
+    "origin_one_hot_SFO",
+    "origin_one_hot_JFK",
+    "origin_one_hot_DTW",
+    "origin_one_hot_MSP",
+    "origin_one_hot_IAH",
+    "origin_one_hot_SLC",
+    "origin_one_hot_OTHER",
+    "origin_one_hot_MISSING",
+    "destination_one_hot_ATL",
+    "destination_one_hot_DEN",
+    "destination_one_hot_DFW",
+    "destination_one_hot_ORD",
+    "destination_one_hot_CLT",
+    "destination_one_hot_LAX",
+    "destination_one_hot_LAS",
+    "destination_one_hot_PHX",
+    "destination_one_hot_SEA",
+    "destination_one_hot_MCO",
+    "destination_one_hot_LGA",
+    "destination_one_hot_BOS",
+    "destination_one_hot_DCA",
+    "destination_one_hot_EWR",
+    "destination_one_hot_SFO",
+    "destination_one_hot_JFK",
+    "destination_one_hot_DTW",
+    "destination_one_hot_MSP",
+    "destination_one_hot_IAH",
+    "destination_one_hot_SLC",
+    "destination_one_hot_OTHER",
+    "destination_one_hot_MISSING",
+    "route_one_hot_HNL→OGG",
+    "route_one_hot_OGG→HNL",
+    "route_one_hot_SFO→LAX",
+    "route_one_hot_LAX→SFO",
+    "route_one_hot_LAX→LAS",
+    "route_one_hot_LAS→LAX",
+    "route_one_hot_JFK→LAX",
+    "route_one_hot_LAX→JFK",
+    "route_one_hot_LGA→ORD",
+    "route_one_hot_ORD→LGA",
+    "route_one_hot_DCA→BOS",
+    "route_one_hot_BOS→DCA",
+    "route_one_hot_DEN→LAS",
+    "route_one_hot_LAS→DEN",
+    "route_one_hot_DEN→PHX",
+    "route_one_hot_PHX→DEN",
+    "route_one_hot_MCO→ATL",
+    "route_one_hot_ATL→MCO",
+    "route_one_hot_HNL→LIH",
+    "route_one_hot_LIH→HNL",
+    "route_one_hot_HNL→KOA",
+    "route_one_hot_KOA→HNL",
+    "route_one_hot_LGA→BOS",
+    "route_one_hot_BOS→LGA",
+    "route_one_hot_FLL→ATL",
+    "route_one_hot_ATL→FLL",
+    "route_one_hot_LGA→ATL",
+    "route_one_hot_ATL→LGA",
+    "route_one_hot_DEN→SLC",
+    "route_one_hot_SEA→LAX",
+    "route_one_hot_OTHER",
+    "route_one_hot_MISSING"
+  ]
+}

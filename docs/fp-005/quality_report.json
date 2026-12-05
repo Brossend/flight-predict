@@ -1,0 +1,119 @@
+{
+  "silver": {
+    "rows": 13926960,
+    "eligible": 13708650,
+    "missing_label": 218310,
+    "positive": 2836665,
+    "negative": 10871985,
+    "eligibility_mismatches": 0,
+    "threshold_mismatches": 0
+  },
+  "splits": [
+    {
+      "split": "train",
+      "rows": 6743403,
+      "positive": 1386699,
+      "negative": 5356704,
+      "null_labels": 0,
+      "invalid_labels": 0,
+      "invalid_features": 0,
+      "wrong_month": 0,
+      "imputed": 1,
+      "sparse": 6743403,
+      "nnz": 128456714,
+      "first_date": "2023-01-01",
+      "last_date": "2023-12-31",
+      "positive_share": 0.20563786562956418,
+      "sparse_share": 1.0,
+      "mean_nnz": 19.049241755238416,
+      "dimension": 110
+    },
+    {
+      "split": "validation",
+      "rows": 3403465,
+      "positive": 748647,
+      "negative": 2654818,
+      "null_labels": 0,
+      "invalid_labels": 0,
+      "invalid_features": 0,
+      "wrong_month": 0,
+      "imputed": 0,
+      "sparse": 3403465,
+      "nnz": 64575182,
+      "first_date": "2024-01-01",
+      "last_date": "2024-06-30",
+      "positive_share": 0.21996612276018704,
+      "sparse_share": 1.0,
+      "mean_nnz": 18.97336449765166,
+      "dimension": 110
+    },
+    {
+      "split": "test",
+      "rows": 3561782,
+      "positive": 701319,
+      "negative": 2860463,
+      "null_labels": 0,
+      "invalid_labels": 0,
+      "invalid_features": 0,
+      "wrong_month": 0,
+      "imputed": 0,
+      "sparse": 3561782,
+      "nnz": 68110367,
+      "first_date": "2024-07-01",
+      "last_date": "2024-12-31",
+      "positive_share": 0.1969011579035438,
+      "sparse_share": 1.0,
+      "mean_nnz": 19.122553542019137,
+      "dimension": 110
+    }
+  ],
+  "selection": {
+    "train": {
+      "before": {
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704
+      },
+      "after": {
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704
+      },
+      "excluded": []
+    },
+    "validation": {
+      "before": {
+        "rows": 3403465,
+        "positive": 748647,
+        "negative": 2654818
+      },
+      "after": {
+        "rows": 3403465,
+        "positive": 748647,
+        "negative": 2654818
+      },
+      "excluded": []
+    },
+    "test": {
+      "before": {
+        "rows": 3561782,
+        "positive": 701319,
+        "negative": 2860463
+      },
+      "after": {
+        "rows": 3561782,
+        "positive": 701319,
+        "negative": 2860463
+      },
+      "excluded": []
+    }
+  },
+  "inference": {
+    "single_row_without_label": true,
+    "equal_after_reload": true,
+    "counterfactual_vector_equal": true,
+    "unknown_carrier_bucket": "OTHER",
+    "missing_route_bucket": "MISSING",
+    "vector_dimension": 110
+  }
+}

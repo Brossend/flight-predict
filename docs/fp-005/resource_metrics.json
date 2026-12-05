@@ -1,0 +1,31 @@
+{
+  "initial_free_bytes": 45784358912,
+  "min_free_bytes": 45432823808,
+  "peak_scratch_bytes": 545382015,
+  "peak_jvm_rss_bytes": 2832977920,
+  "peak_python_rss_bytes": 107122688,
+  "driver_max_heap_bytes": 2147483648,
+  "sample_interval_seconds": 1,
+  "initial_mem_available_bytes": 7692038144,
+  "final_free_bytes": 45435695104,
+  "method": "Linux /proc RSS and logical file sizes under the Spark scratch root, sampled every second. Staged Gold data are counted separately as output; free bytes include staging.",
+  "fit_seconds": 53.252,
+  "save_reload_inference_seconds": 48.18,
+  "train": {
+    "transform_plan_seconds": 0.804,
+    "transform_and_write_seconds": 268.361
+  },
+  "validation": {
+    "transform_plan_seconds": 1.082,
+    "transform_and_write_seconds": 155.617
+  },
+  "test": {
+    "transform_plan_seconds": 0.754,
+    "transform_and_write_seconds": 155.034
+  },
+  "gold_check_seconds": 74.521,
+  "silver_file_check_seconds": 6.07,
+  "silver_label_and_selection_check_seconds": 22.555,
+  "elapsed_seconds": 798.889,
+  "gold_parquet_bytes": 235052527
+}

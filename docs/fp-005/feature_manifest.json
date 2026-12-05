@@ -1,0 +1,470 @@
+{
+  "version": "fp005-v1",
+  "silver_manifest_sha256_canonical": "971f764e5f7932fcd0adeab646c49f2890b92a2afc60ef793d7ac14778f68e02",
+  "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf",
+  "pipeline_files": {
+    "parameters.json": "b4f1102204b8c43d0f1ad9472b2ad4c3960bc2c7910be59210b06b98f364f663",
+    "pipeline/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/metadata/part-00000-77d36e6f-b3b1-4a84-9099-55465eb7ae1c-c000.txt": "ff31ead8531ca33d4aab013eb695a437b8b0b440dc12a171219792e97ff39141",
+    "pipeline/stages/0_strIdx_0eeeb754ada6/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/0_strIdx_0eeeb754ada6/data/part-00000-bf5bacee-57ac-4205-b4cc-cd9e18a1e11c-c000.snappy.parquet": "3b6d9ebe9be2ef398cbe83861a24263f9429014b7431645db36b00943aefba04",
+    "pipeline/stages/0_strIdx_0eeeb754ada6/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/0_strIdx_0eeeb754ada6/metadata/part-00000-534bcc4c-5ec6-45c0-9128-8c1d4e1e710b-c000.txt": "18251b7a096abb578dd3b4475bc3d471cd4a23e2125944ef965164f1215ca3ae",
+    "pipeline/stages/1_strIdx_d2ceb7da75a5/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/1_strIdx_d2ceb7da75a5/data/part-00000-d798cacb-f77b-4195-a4ad-d987485ad9ed-c000.snappy.parquet": "11c97e8c5ab70bb3020676f29af57507701e569eeae6090386949ced70b5d61c",
+    "pipeline/stages/1_strIdx_d2ceb7da75a5/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/1_strIdx_d2ceb7da75a5/metadata/part-00000-07052bbb-314a-4408-9a3b-7a00bde8a394-c000.txt": "b0e3409fe6c3648282261580878703a848f3bd2e5802c6ff53154b58febc5c58",
+    "pipeline/stages/2_strIdx_05de1b904124/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/2_strIdx_05de1b904124/data/part-00000-76ad93d6-5336-40b7-a800-1f2ca21f4462-c000.snappy.parquet": "11c97e8c5ab70bb3020676f29af57507701e569eeae6090386949ced70b5d61c",
+    "pipeline/stages/2_strIdx_05de1b904124/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/2_strIdx_05de1b904124/metadata/part-00000-2e0598b6-35f7-4940-8909-73f2fa0d73cb-c000.txt": "ad4e0268dca609a27c6ae4822d5b66641c63f7d6a71f9c4bb8b0957c10f8c157",
+    "pipeline/stages/3_strIdx_d34503a9c09e/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/3_strIdx_d34503a9c09e/data/part-00000-687e45a2-0b13-4457-afb1-cd3bdb4244b7-c000.snappy.parquet": "a3e72cbdf9052943e917f550095086274805135f9482b312c486f3a7f5bd9626",
+    "pipeline/stages/3_strIdx_d34503a9c09e/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/3_strIdx_d34503a9c09e/metadata/part-00000-1ed75762-8a3e-4e89-89c6-34f506665b40-c000.txt": "b80ffd15bdcdbc01cb35967540c1dd9b5a8c39b024a6ef43ec64cfbaf8076d88",
+    "pipeline/stages/4_OneHotEncoder_64fe782bcb01/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/4_OneHotEncoder_64fe782bcb01/data/part-00000-89e56fd7-b83b-4890-a673-18155323ef91-c000.snappy.parquet": "ab032ee3cfda9031d205863cb58e4bb9a4561d3b25ae5506f59baf6eb1c0f949",
+    "pipeline/stages/4_OneHotEncoder_64fe782bcb01/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/4_OneHotEncoder_64fe782bcb01/metadata/part-00000-21e858a1-4031-4ecf-aaf3-6f151da2fe65-c000.txt": "5a801b5c3c5d36f5c6a2011c15075d66415b6f7e89bfa43cb03bea1f55bf5dfb",
+    "pipeline/stages/5_VectorAssembler_e44e72e53a72/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/stages/5_VectorAssembler_e44e72e53a72/metadata/part-00000-6b84f90a-6759-4f55-8ba5-1cb47b71a65e-c000.txt": "aa73048aecb4ffa955e36d7bad4df784e25a37e1739fb644d1eed52a2f961169"
+  },
+  "partitions": [
+    {
+      "partition": "split=test/flight_month=2024-07",
+      "rows": 613938,
+      "files": [
+        {
+          "name": "part-00003-4574432a-def6-4f81-947e-e0ebb9656c84.c000.snappy.parquet",
+          "bytes": 11183558,
+          "rows": 613938,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "925bf3e136d502ef7649d36e942ea77772f028c1b399758d41af53447ecb47ab"
+        }
+      ]
+    },
+    {
+      "partition": "split=test/flight_month=2024-08",
+      "rows": 604303,
+      "files": [
+        {
+          "name": "part-00003-4574432a-def6-4f81-947e-e0ebb9656c84.c000.snappy.parquet",
+          "bytes": 10019247,
+          "rows": 604303,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "b7c47731dc01357b7771b144a102cb08904d663749ee45671530c1b5796aaeec"
+        }
+      ]
+    },
+    {
+      "partition": "split=test/flight_month=2024-09",
+      "rows": 578262,
+      "files": [
+        {
+          "name": "part-00001-4574432a-def6-4f81-947e-e0ebb9656c84.c000.snappy.parquet",
+          "bytes": 10226982,
+          "rows": 578262,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "e27133f1262c673150f647c320a8010db6ea98197336e2ccb237800db6fcb36b"
+        }
+      ]
+    },
+    {
+      "partition": "split=test/flight_month=2024-10",
+      "rows": 608514,
+      "files": [
+        {
+          "name": "part-00001-4574432a-def6-4f81-947e-e0ebb9656c84.c000.snappy.parquet",
+          "bytes": 10235390,
+          "rows": 608514,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "4dc716980ab0b168e5e505aa763052e749ed2062245a7e0656cc606f4795a3e4"
+        }
+      ]
+    },
+    {
+      "partition": "split=test/flight_month=2024-11",
+      "rows": 571933,
+      "files": [
+        {
+          "name": "part-00002-4574432a-def6-4f81-947e-e0ebb9656c84.c000.snappy.parquet",
+          "bytes": 9843645,
+          "rows": 571933,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "375d911c0926e535092efc441fce72dc7c85d6f2ac60c50de083525cb6237ea7"
+        }
+      ]
+    },
+    {
+      "partition": "split=test/flight_month=2024-12",
+      "rows": 584832,
+      "files": [
+        {
+          "name": "part-00000-4574432a-def6-4f81-947e-e0ebb9656c84.c000.snappy.parquet",
+          "bytes": 10277622,
+          "rows": 584832,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "920c06c8058eb1a691ac132f422b93f10ea99e1297e44604b04ca6328f49d423"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-01",
+      "rows": 527197,
+      "files": [
+        {
+          "name": "part-00001-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 8854906,
+          "rows": 527197,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "abbfa00cd6c45ec42961ea134023e7b0e6e620a0d619b936f5c04cc7b51d0764"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-02",
+      "rows": 492747,
+      "files": [
+        {
+          "name": "part-00002-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 8804909,
+          "rows": 492747,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "b6194a2fc498a32a06e68cc9a12d5c37a3a8b04e752888896095e6ec7c67f121"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-03",
+      "rows": 571533,
+      "files": [
+        {
+          "name": "part-00000-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 9571410,
+          "rows": 571533,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "7560413f710d6584d5711a15cc5902ba1340aea12ad8a4e9e495257f9a684053"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-04",
+      "rows": 550249,
+      "files": [
+        {
+          "name": "part-00003-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 9350854,
+          "rows": 550249,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "2ba23b107dd68e74f1c86603c79b9a1933e811785dc45aaaee5a51a47c661ffc"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-05",
+      "rows": 575429,
+      "files": [
+        {
+          "name": "part-00000-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 9938432,
+          "rows": 575429,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "71d79375e54b741892df1ec3e2b7a090c9b0540cdf3b821764b2f0f8c4dfbd2b"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-06",
+      "rows": 562804,
+      "files": [
+        {
+          "name": "part-00002-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 9531572,
+          "rows": 562804,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "f5b991e05d60757732e414ea33489efa863e1d1b1f4fcb8a6e680a4f26b75849"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-07",
+      "rows": 585058,
+      "files": [
+        {
+          "name": "part-00002-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 9722361,
+          "rows": 585058,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "ff09cfb3dd1c4a21d56b05ddf2857eb88e38a2f094e4fc220f7914be195e9f9f"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-08",
+      "rows": 592142,
+      "files": [
+        {
+          "name": "part-00001-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 10156055,
+          "rows": 592142,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "c6eed041f5f18ec52d592cf598b29c74511d8d49fee5b5e28e9d230f999847e7"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-09",
+      "rows": 560887,
+      "files": [
+        {
+          "name": "part-00002-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 9356577,
+          "rows": 560887,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "c91077f71844ff703f30c8f3ce70c16c852e4e170c455aad46628e2d8d762616"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-10",
+      "rows": 596003,
+      "files": [
+        {
+          "name": "part-00001-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 10122179,
+          "rows": 596003,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "53dd22829ff63b171d372081b25747018957652529b8173c8ad1621c28fa3527"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-11",
+      "rows": 562413,
+      "files": [
+        {
+          "name": "part-00003-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 9694365,
+          "rows": 562413,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "ff174355b47d1e8aca4e86ebf8ae3f2286f4071fca7814c77aff4f5d56b33a81"
+        }
+      ]
+    },
+    {
+      "partition": "split=train/flight_month=2023-12",
+      "rows": 566941,
+      "files": [
+        {
+          "name": "part-00003-8cb2d29e-ce9b-4b0b-8803-97bbf395b8bb.c000.snappy.parquet",
+          "bytes": 10105130,
+          "rows": 566941,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "055558400d9f6bf868693f58d822ba4570637d1ca0dac31dc51fc79ddec693d2"
+        }
+      ]
+    },
+    {
+      "partition": "split=validation/flight_month=2024-01",
+      "rows": 525370,
+      "files": [
+        {
+          "name": "part-00001-e9f01c5d-180e-4758-ad2e-23562a88e610.c000.snappy.parquet",
+          "bytes": 8863650,
+          "rows": 525370,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "4bfab03028fac544c0782acdda51329d7798f59d6cb692eefff8733610a74c13"
+        }
+      ]
+    },
+    {
+      "partition": "split=validation/flight_month=2024-02",
+      "rows": 515269,
+      "files": [
+        {
+          "name": "part-00002-e9f01c5d-180e-4758-ad2e-23562a88e610.c000.snappy.parquet",
+          "bytes": 8819707,
+          "rows": 515269,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "b8ed3f019e23dbff65fb824e5f47246e6aef0b6b8c6a07b670ad581176561415"
+        }
+      ]
+    },
+    {
+      "partition": "split=validation/flight_month=2024-03",
+      "rows": 585413,
+      "files": [
+        {
+          "name": "part-00001-e9f01c5d-180e-4758-ad2e-23562a88e610.c000.snappy.parquet",
+          "bytes": 10332059,
+          "rows": 585413,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "bf75eae709afc3653d8d990db1a46097ef595895a08415316293b5aec6f7a648"
+        }
+      ]
+    },
+    {
+      "partition": "split=validation/flight_month=2024-04",
+      "rows": 576915,
+      "files": [
+        {
+          "name": "part-00000-e9f01c5d-180e-4758-ad2e-23562a88e610.c000.snappy.parquet",
+          "bytes": 9574271,
+          "rows": 576915,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "6713cd6e7403ff1801fcf9d01ba3f33a5cca83460846a4740e614866a01111f0"
+        }
+      ]
+    },
+    {
+      "partition": "split=validation/flight_month=2024-05",
+      "rows": 599226,
+      "files": [
+        {
+          "name": "part-00001-e9f01c5d-180e-4758-ad2e-23562a88e610.c000.snappy.parquet",
+          "bytes": 10265776,
+          "rows": 599226,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "359714e672ccd7e7ec94548b2311fdba93f142bc21290a1da4968aa3ae8f56d8"
+        }
+      ]
+    },
+    {
+      "partition": "split=validation/flight_month=2024-06",
+      "rows": 601272,
+      "files": [
+        {
+          "name": "part-00002-e9f01c5d-180e-4758-ad2e-23562a88e610.c000.snappy.parquet",
+          "bytes": 10201870,
+          "rows": 601272,
+          "row_groups": 1,
+          "codec": "SNAPPY",
+          "sha256": "cb79ef8a857a5398ba33c9f7612abcdbcc9696f774a306083a388bd7428743d3"
+        }
+      ]
+    }
+  ],
+  "splits": [
+    {
+      "split": "train",
+      "rows": 6743403,
+      "positive": 1386699,
+      "negative": 5356704,
+      "null_labels": 0,
+      "invalid_labels": 0,
+      "invalid_features": 0,
+      "wrong_month": 0,
+      "imputed": 1,
+      "sparse": 6743403,
+      "nnz": 128456714,
+      "first_date": "2023-01-01",
+      "last_date": "2023-12-31",
+      "positive_share": 0.20563786562956418,
+      "sparse_share": 1.0,
+      "mean_nnz": 19.049241755238416,
+      "dimension": 110
+    },
+    {
+      "split": "validation",
+      "rows": 3403465,
+      "positive": 748647,
+      "negative": 2654818,
+      "null_labels": 0,
+      "invalid_labels": 0,
+      "invalid_features": 0,
+      "wrong_month": 0,
+      "imputed": 0,
+      "sparse": 3403465,
+      "nnz": 64575182,
+      "first_date": "2024-01-01",
+      "last_date": "2024-06-30",
+      "positive_share": 0.21996612276018704,
+      "sparse_share": 1.0,
+      "mean_nnz": 18.97336449765166,
+      "dimension": 110
+    },
+    {
+      "split": "test",
+      "rows": 3561782,
+      "positive": 701319,
+      "negative": 2860463,
+      "null_labels": 0,
+      "invalid_labels": 0,
+      "invalid_features": 0,
+      "wrong_month": 0,
+      "imputed": 0,
+      "sparse": 3561782,
+      "nnz": 68110367,
+      "first_date": "2024-07-01",
+      "last_date": "2024-12-31",
+      "positive_share": 0.1969011579035438,
+      "sparse_share": 1.0,
+      "mean_nnz": 19.122553542019137,
+      "dimension": 110
+    }
+  ],
+  "selection": {
+    "train": {
+      "before": {
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704
+      },
+      "after": {
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704
+      },
+      "excluded": []
+    },
+    "validation": {
+      "before": {
+        "rows": 3403465,
+        "positive": 748647,
+        "negative": 2654818
+      },
+      "after": {
+        "rows": 3403465,
+        "positive": 748647,
+        "negative": 2654818
+      },
+      "excluded": []
+    },
+    "test": {
+      "before": {
+        "rows": 3561782,
+        "positive": 701319,
+        "negative": 2860463
+      },
+      "after": {
+        "rows": 3561782,
+        "positive": 701319,
+        "negative": 2860463
+      },
+      "excluded": []
+    }
+  }
+}

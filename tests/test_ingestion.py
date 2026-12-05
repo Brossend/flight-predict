@@ -100,7 +100,7 @@ def test_ingestion_retries_then_reuses_verified_archive(monkeypatch, tmp_path):
         return Response(length=len(raw))
 
     monkeypatch.setattr(ingestion, "urlopen", open_request)
-    monkeypatch.setattr(ingestion.time, "sleep", sleeps.append)
+    monkeypatch.setattr(ingestion, "time", SimpleNamespace(sleep=sleeps.append, perf_counter=ingestion.time.perf_counter))
     result = ingestion.ingest([MONTH], tmp_path, reserve_bytes=0)
     assert calls == ["HEAD", "GET", "GET"]
     assert sleeps == [1]

@@ -1,0 +1,28 @@
+FP-005. WSL2 / Spark local[2], driver memory 2g, 4 shuffle partitions.
+
+$ python -m flight_predict.gold --physical-volume /mnt/c
+Preflight: free=45784358912 B, available memory=7692038144 B
+Silver verified: 24 months in 6.070s
+Labels and pre-feature counts verified in 22.555s
+Fit complete: 53.252s, median=129.0, dimension=110
+train transform and write: 268.361s
+validation transform and write: 155.617s
+test transform and write: 155.034s
+PASS: 13708650 Gold rows, 24 files, 235052527 B, 798.889s
+
+$ python -m flight_predict.gold --physical-volume /mnt/c --verify-only
+Preflight: free=45435002880 B, available memory=7311695872 B
+Silver verified: 24 months in 10.665s
+PASS: existing Gold verified, 13708650 rows, 24 partitions, no data written, 15.469s
+
+$ python -m pytest -q
+48 passed in 164.52s (0:02:44)
+
+$ python -m pytest -q tests/test_features.py::test_gold_readback_and_rerun
+1 passed in 89.68s (0:01:29)
+
+$ python -m flight_predict.feature_figures
+5 PNG (1920 px wide) and 5 SVG verified.
+
+notebooks/05_feature_engineering.ipynb
+7 code cells executed. 5 figures embedded. Single-row inference and train partition filter verified.
