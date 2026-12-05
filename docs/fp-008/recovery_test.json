@@ -1,0 +1,36 @@
+{
+  "failed_run_id": "run-20261205T232831Z-3ea733",
+  "failed_stage": "validation",
+  "stage_order": [
+    "ingestion",
+    "etl",
+    "features",
+    "training",
+    "validation",
+    "release_lock",
+    "test_evaluation",
+    "release_verification"
+  ],
+  "failed_run_statuses": {
+    "ingestion": "SUCCESS",
+    "etl": "SUCCESS",
+    "features": "SUCCESS",
+    "training": "SUCCESS",
+    "validation": "FAILED",
+    "release_lock": "BLOCKED",
+    "test_evaluation": "BLOCKED",
+    "release_verification": "BLOCKED"
+  },
+  "resumed_run_statuses": {
+    "ingestion": "SKIPPED",
+    "etl": "SKIPPED",
+    "features": "SKIPPED",
+    "training": "SKIPPED",
+    "validation": "SUCCESS",
+    "release_lock": "SUCCESS",
+    "test_evaluation": "SUCCESS",
+    "release_verification": "SKIPPED"
+  },
+  "fail_elapsed_seconds": 47.7852,
+  "resume_elapsed_seconds": 21.1205
+}

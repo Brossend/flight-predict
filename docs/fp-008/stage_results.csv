@@ -1,0 +1,10 @@
+stage_id,real_run_status,real_skip_reason,synthetic_status,synthetic_elapsed_seconds
+ingestion,SKIPPED,verified_artifacts_and_config,SUCCESS,0.0053
+eda,SKIPPED,verified_artifacts_and_config,NOT_IN_CANDIDATE,
+etl,SKIPPED,verified_artifacts_and_config,SUCCESS,37.8788
+features,SKIPPED,verified_artifacts_and_config,SUCCESS,37.299
+training,SKIPPED,verified_artifacts_and_config,SUCCESS,4.1832
+validation,SKIPPED,verified_artifacts_and_config,SUCCESS,5.0288
+release_lock,SKIPPED,verified_artifacts_and_config,SUCCESS,2.3328
+test_evaluation,SKIPPED,verified_artifacts_and_config,SUCCESS,16.227
+release_verification,SKIPPED,verified_artifacts_and_config,SKIPPED,0.0

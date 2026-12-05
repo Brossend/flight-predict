@@ -1,0 +1,65 @@
+{
+  "candidate_id": "fp008-synthetic-clean",
+  "elapsed_seconds": 103.9984,
+  "note": "Isolated synthetic dataset (40 rows across 3 months); not representative of real BTS model quality.",
+  "stages": {
+    "ingestion": {
+      "status": "SUCCESS",
+      "elapsed_seconds": 0.0053
+    },
+    "etl": {
+      "status": "SUCCESS",
+      "elapsed_seconds": 37.8788
+    },
+    "features": {
+      "status": "SUCCESS",
+      "elapsed_seconds": 37.299
+    },
+    "training": {
+      "status": "SUCCESS",
+      "elapsed_seconds": 4.1832
+    },
+    "validation": {
+      "status": "SUCCESS",
+      "elapsed_seconds": 5.0288
+    },
+    "release_lock": {
+      "status": "SUCCESS",
+      "elapsed_seconds": 2.3328
+    },
+    "test_evaluation": {
+      "status": "SUCCESS",
+      "elapsed_seconds": 16.227
+    },
+    "release_verification": {
+      "status": "SKIPPED",
+      "elapsed_seconds": 0.0
+    }
+  },
+  "inference_warnings_sample": {
+    "release_id": "fp008-synthetic-clean",
+    "algorithm": "Logistic Regression",
+    "threshold": 0.976,
+    "classification_rule": "score > threshold",
+    "score": 0.7993931766734309,
+    "prediction": 0,
+    "carrier_bucket": "OTHER",
+    "origin_bucket": "OTHER",
+    "destination_bucket": "LAX",
+    "route_bucket": "OTHER",
+    "scheduled_duration_imputed": 1,
+    "has_warnings": true,
+    "warnings": [
+      "MISSING_SCHEDULED_DURATION",
+      "UNKNOWN_CARRIER",
+      "UNKNOWN_ORIGIN",
+      "UNKNOWN_ROUTE"
+    ],
+    "warning_messages": [
+      "Отсутствует плановая длительность (выполнена импутация медианой train): модель недостаточно проверена на таких входах (в train FP-005 был 1 пример с весом +4.3976), оценка score не является надёжной вероятностью задержки.",
+      "Неизвестный код перевозчика отнесён к категории OTHER.",
+      "Аэропорт отправления вне словаря топ-20 отнесён к категории OTHER.",
+      "Направленный маршрут вне словаря топ-30 отнесён к категории OTHER."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "pipeline_version": "fp008-v1",
+  "config_fingerprint": "9e6c1912ddabd0327b78354a7a6c12e0498368ba961f69cca384d1c31bba2684",
+  "active_release_id": "fp007-v1",
+  "fp007_v1_config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
+  "fp007_v1_unchanged": true,
+  "historical_full_timings_seconds": {
+    "ingestion": 1732.0,
+    "eda": 1112.819,
+    "etl": 1324.356,
+    "features": 798.889,
+    "training": 1029.5412650259998,
+    "evaluation": 537.154254189
+  },
+  "scenarios": {
+    "plan": {
+      "elapsed_seconds": 23.6343,
+      "skipped_count": 9,
+      "run_count": 0
+    },
+    "verify": {
+      "elapsed_seconds": 15.9353,
+      "status": "PASS",
+      "verified_stages": 8
+    },
+    "idempotent_run": {
+      "run_id": "run-20261205T232626Z-1c76c2",
+      "elapsed_seconds": 17.0767,
+      "skipped_count": 9,
+      "executed_count": 0,
+      "status": "SUCCESS"
+    },
+    "synthetic_run": {
+      "candidate_id": "fp008-synthetic-clean",
+      "elapsed_seconds": 103.9984,
+      "executed_count": 7,
+      "status": "SUCCESS"
+    },
+    "recovery": {
+      "failed_run_id": "run-20261205T232831Z-3ea733",
+      "failed_stage": "validation",
+      "fail_elapsed_seconds": 47.7852,
+      "resume_elapsed_seconds": 21.1205,
+      "status": "SUCCESS"
+    },
+    "integrity_tamper_detection": {
+      "test_metrics_tamper_detected": true,
+      "test_metrics_error": "Published test_metrics.json differs on 'f1'",
+      "test_report_tamper_detected": true,
+      "test_report_error": "Published test_metrics.json differs on 'roc_auc'"
+    }
+  }
+}

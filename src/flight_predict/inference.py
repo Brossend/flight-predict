@@ -32,6 +32,34 @@ INPUT_SCHEMA = StructType([
     StructField("Dest", StringType(), True),
 ])
 
+WARNING_DESCRIPTIONS = {
+    "MISSING_SCHEDULED_DURATION": (
+        "Отсутствует плановая длительность (выполнена импутация медианой train): "
+        "модель недостаточно проверена на таких входах (в train FP-005 был 1 пример с весом +4.3976), "
+        "оценка score не является надёжной вероятностью задержки."
+    ),
+    "UNKNOWN_CARRIER": "Неизвестный код перевозчика отнесён к категории OTHER.",
+    "UNKNOWN_ORIGIN": "Аэропорт отправления вне словаря топ-20 отнесён к категории OTHER.",
+    "UNKNOWN_DESTINATION": "Аэропорт назначения вне словаря топ-20 отнесён к категории OTHER.",
+    "UNKNOWN_ROUTE": "Направленный маршрут вне словаря топ-30 отнесён к категории OTHER.",
+}
+
+
+def input_quality_warnings(item) -> tuple[list[str], list[str]]:
+    """Build deterministic input quality warning codes without altering model score or prediction."""
+    warnings = []
+    if int(item.scheduled_duration_imputed) == 1:
+        warnings.append("MISSING_SCHEDULED_DURATION")
+    if item.carrier_bucket in ("OTHER", "MISSING"):
+        warnings.append("UNKNOWN_CARRIER")
+    if item.origin_bucket in ("OTHER", "MISSING"):
+        warnings.append("UNKNOWN_ORIGIN")
+    if item.destination_bucket in ("OTHER", "MISSING"):
+        warnings.append("UNKNOWN_DESTINATION")
+    if item.route_bucket in ("OTHER", "MISSING"):
+        warnings.append("UNKNOWN_ROUTE")
+    return warnings, [WARNING_DESCRIPTIONS[code] for code in warnings]
+
 
 def _parse_date(value) -> date:
     if isinstance(value, datetime):
@@ -226,8 +254,10 @@ class FlightPredictionService:
             )
             .collect()
         )
-        return [
-            {
+        results = []
+        for item in scored:
+            warnings, warning_messages = input_quality_warnings(item)
+            results.append({
                 "release_id": self.release_id,
                 "algorithm": self.release_manifest["algorithm"],
                 "threshold": self.threshold,
@@ -239,9 +269,11 @@ class FlightPredictionService:
                 "destination_bucket": item.destination_bucket,
                 "route_bucket": item.route_bucket,
                 "scheduled_duration_imputed": int(item.scheduled_duration_imputed),
-            }
-            for item in scored
-        ]
+                "has_warnings": bool(warnings),
+                "warnings": warnings,
+                "warning_messages": warning_messages,
+            })
+        return results
 
     def predict_one(self, record: dict) -> dict:
         """Score a single scheduled flight record without label."""

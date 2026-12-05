@@ -1,0 +1,7 @@
+RECEIPT fp007-v1: test_report_sha256=84378d6781b01427f2b704dfc293e02366e867b0429399296d5f4721cb041400 test_metrics_sha256=87ba524ae4d8d3cd835b6a23466187542d6283621dd6b36abcb4da4dad6f57a2
+SCENARIO_A plan: skipped=9 run=0 elapsed=23.6343s
+SCENARIO_B verify: status=PASS release=fp007-v1 elapsed=15.9353s
+SCENARIO_C idempotent_run: status=SUCCESS skipped=9 executed=0 elapsed=17.0767s
+SCENARIO_D synthetic_clean: exit=0 executed=7/8 elapsed=103.9984s
+SCENARIO_E recovery: failed_run=run-20261205T232831Z-3ea733 (fail_elapsed=47.7852s) -> resumed_status=SUCCESS (resume_elapsed=21.1205s)
+SCENARIO_F integrity_tamper: detected test_metrics=Published test_metrics.json differs on 'f1'; test_report=Published test_metrics.json differs on 'roc_auc'

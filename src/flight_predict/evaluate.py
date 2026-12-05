@@ -39,6 +39,10 @@ from flight_predict.gold import PREPROCESSOR
 from flight_predict.inference import FlightPredictionService
 from flight_predict.ingestion import GIB, _write_json, require_space
 from flight_predict.model_registry import load_model, read_json, verify_gold
+from flight_predict.pipeline_artifacts import (
+    verify_test_report_integrity_receipt,
+    write_test_report_integrity_receipt,
+)
 from flight_predict.release import (
     CLASSIFICATION_RULE,
     EXPECTED_FEATURE_DIM,
@@ -528,8 +532,9 @@ def _assert_same_report(existing: dict, reproduced: dict) -> None:
 def run_test_phase(spark, args, scratch: Path) -> None:
     """Evaluate locked LR release once on full test, analyze errors, benchmark, and render charts."""
     start = time.perf_counter()
-    release_file = args.releases / RELEASE_ID / "release_manifest.json"
-    test_report_file = args.releases / RELEASE_ID / "test_report.json"
+    release_dir = args.releases / RELEASE_ID
+    release_file = release_dir / "release_manifest.json"
+    test_report_file = release_dir / "test_report.json"
     log_path = args.report / "execution-log.txt"
 
     # Must load and verify locked release BEFORE any test access!
@@ -547,6 +552,8 @@ def run_test_phase(spark, args, scratch: Path) -> None:
         published_test = read_json(args.report / "test_metrics.json")
         if published_test.get("config_fingerprint") != release_manifest["config_fingerprint"]:
             raise ValueError("Published docs/fp-007/test_metrics.json differs from locked release")
+        if (release_dir / "test_report_integrity.json").is_file():
+            verify_test_report_integrity_receipt(release_dir, args.report / "test_metrics.json", release_manifest)
         LOGGER.info("Verified existing immutable test report: %s", test_report_file)
         return
 
@@ -645,6 +652,7 @@ def run_test_phase(spark, args, scratch: Path) -> None:
         _write_json(test_report_file, reproduced_report)
 
     _write_json(args.report / "test_metrics.json", test_payload)
+    write_test_report_integrity_receipt(release_dir, args.report / "test_metrics.json", release_manifest)
     _write_csv(args.report / "monthly_test_metrics.csv", monthly_rows)
     _write_csv(args.report / "error_analysis.csv", error_rows)
     _write_csv(

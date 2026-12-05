@@ -1,0 +1,182 @@
+{
+  "status": "PASS",
+  "bronze": {
+    "months": 24,
+    "rows": 13926960,
+    "zip_bytes": 694112854,
+    "manifest_sha256": "c740a6c1930cb436e0c694f1f3f2b1ec6b72bc6b3ac98496428c3667a57343b1",
+    "artifacts": [
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-002/manifest.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/data/raw/bts"
+    ]
+  },
+  "eda": {
+    "rows": 13926960,
+    "eligible": 13708650,
+    "summary_sha256": "715476b176b855c534a834365b7aefcdd8a2ab765569eb99f585004f61629ddd",
+    "artifacts": [
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-003/summary.json"
+    ]
+  },
+  "silver": {
+    "partitions": 24,
+    "rows": 13926960,
+    "silver_manifest_sha256": "971f764e5f7932fcd0adeab646c49f2890b92a2afc60ef793d7ac14778f68e02",
+    "artifacts": [
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-004/processed_manifest.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/data/processed/flights"
+    ]
+  },
+  "gold": {
+    "rows": 13708650,
+    "dimension": 110,
+    "identity": {
+      "feature_version": "fp005-v1",
+      "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+      "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+    },
+    "splits": [
+      {
+        "split": "train",
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704,
+        "null_labels": 0,
+        "invalid_labels": 0,
+        "invalid_features": 0,
+        "wrong_month": 0,
+        "imputed": 1,
+        "sparse": 6743403,
+        "nnz": 128456714,
+        "first_date": "2023-01-01",
+        "last_date": "2023-12-31",
+        "positive_share": 0.20563786562956418,
+        "sparse_share": 1.0,
+        "mean_nnz": 19.049241755238416,
+        "dimension": 110
+      },
+      {
+        "split": "validation",
+        "rows": 3403465,
+        "positive": 748647,
+        "negative": 2654818,
+        "null_labels": 0,
+        "invalid_labels": 0,
+        "invalid_features": 0,
+        "wrong_month": 0,
+        "imputed": 0,
+        "sparse": 3403465,
+        "nnz": 64575182,
+        "first_date": "2024-01-01",
+        "last_date": "2024-06-30",
+        "positive_share": 0.21996612276018704,
+        "sparse_share": 1.0,
+        "mean_nnz": 18.97336449765166,
+        "dimension": 110
+      },
+      {
+        "split": "test",
+        "rows": 3561782,
+        "positive": 701319,
+        "negative": 2860463,
+        "null_labels": 0,
+        "invalid_labels": 0,
+        "invalid_features": 0,
+        "wrong_month": 0,
+        "imputed": 0,
+        "sparse": 3561782,
+        "nnz": 68110367,
+        "first_date": "2024-07-01",
+        "last_date": "2024-12-31",
+        "positive_share": 0.1969011579035438,
+        "sparse_share": 1.0,
+        "mean_nnz": 19.122553542019137,
+        "dimension": 110
+      }
+    ],
+    "artifacts": [
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-005/feature_manifest.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/data/processed/ml_ready",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/data/processed/ml_ready/_preprocessor"
+    ]
+  },
+  "training": {
+    "models": [
+      "dummy",
+      "gbt",
+      "gbt_pilot",
+      "lr"
+    ],
+    "lr_files": {
+      "data/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "data/part-00000-3a252f46-8676-4920-ac00-8730bfe906c4-c000.snappy.parquet": {
+        "sha256": "d919a97d4f94df0308a3015c12ce007e43209062d84911d0f4d398736da8f2fa",
+        "bytes": 5566
+      },
+      "metadata/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "metadata/part-00000-4b0574ab-ef9a-49bb-ac72-c451c631c58e-c000.txt": {
+        "sha256": "1291f5e0fa3e79733ed606552d9077c04f0a2dab72cb033c96993a48ff4bd13e",
+        "bytes": 702
+      }
+    },
+    "lr_metrics": {
+      "rows": 3403465,
+      "brier": 0.1642190731506077,
+      "tp": 3531,
+      "fp": 4331,
+      "tn": 2650487,
+      "fn": 745116,
+      "accuracy": 0.7797988226704256,
+      "balanced_accuracy": 0.5015425674903647,
+      "precision": 0.4491223607224625,
+      "recall": 0.004716508581480991,
+      "f1": 0.009334984778766677,
+      "specificity": 0.9983686263992485,
+      "roc_auc": 0.6432480221082253,
+      "pr_auc": 0.32283650217367704
+    },
+    "artifacts": [
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/artifacts/models/model_registry.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-006/model_manifest.json"
+    ]
+  },
+  "validation": {
+    "selected_model": "lr",
+    "threshold": 0.225,
+    "validation_f1": 0.40676380764185377,
+    "validation_ece": 0.010663008031569679,
+    "artifacts": [
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-007/model_selection.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-007/threshold_selection.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-007/validation_metrics.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-007/threshold_metrics.csv",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-007/roc_curve.csv",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-007/precision_recall_curve.csv"
+    ]
+  },
+  "release_lock": {
+    "release_id": "fp007-v1",
+    "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
+    "threshold": 0.225,
+    "artifacts": [
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/artifacts/releases/fp007-v1/release_manifest.json"
+    ]
+  },
+  "test_evaluation": {
+    "release_id": "fp007-v1",
+    "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
+    "test_report_sha256": "84378d6781b01427f2b704dfc293e02366e867b0429399296d5f4721cb041400",
+    "test_metrics_sha256": "87ba524ae4d8d3cd835b6a23466187542d6283621dd6b36abcb4da4dad6f57a2",
+    "artifacts": [
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/artifacts/releases/fp007-v1/test_report.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/artifacts/releases/fp007-v1/test_report_integrity.json",
+      "/mnt/c/Users/bross/PycharmProjects/flight-predict/docs/fp-007/test_metrics.json"
+    ]
+  }
+}

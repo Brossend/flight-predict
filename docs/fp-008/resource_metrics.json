@@ -1,0 +1,95 @@
+{
+  "preflight_resources": {
+    "free_disk_bytes": 43583086592,
+    "available_memory_bytes": 6427041792,
+    "logical_cpus": 4
+  },
+  "run_metrics": {
+    "run_id": "run-20261205T232626Z-1c76c2",
+    "stages": {
+      "ingestion": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      },
+      "eda": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      },
+      "etl": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      },
+      "features": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      },
+      "training": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      },
+      "validation": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      },
+      "release_lock": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      },
+      "test_evaluation": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      },
+      "release_verification": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      }
+    },
+    "resources": {
+      "free_disk_bytes": 43814846464,
+      "available_memory_bytes": 7675215872,
+      "logical_cpus": 4
+    }
+  },
+  "synthetic_metrics": {
+    "run_id": "run-20261205T232644Z-58cc33",
+    "stages": {
+      "ingestion": {
+        "status": "SUCCESS",
+        "elapsed_seconds": 0.0053
+      },
+      "etl": {
+        "status": "SUCCESS",
+        "elapsed_seconds": 37.8788
+      },
+      "features": {
+        "status": "SUCCESS",
+        "elapsed_seconds": 37.299
+      },
+      "training": {
+        "status": "SUCCESS",
+        "elapsed_seconds": 4.1832
+      },
+      "validation": {
+        "status": "SUCCESS",
+        "elapsed_seconds": 5.0288
+      },
+      "release_lock": {
+        "status": "SUCCESS",
+        "elapsed_seconds": 2.3328
+      },
+      "test_evaluation": {
+        "status": "SUCCESS",
+        "elapsed_seconds": 16.227
+      },
+      "release_verification": {
+        "status": "SKIPPED",
+        "elapsed_seconds": 0.0
+      }
+    },
+    "resources": {
+      "free_disk_bytes": 43605053440,
+      "available_memory_bytes": 6377705472,
+      "logical_cpus": 4
+    }
+  }
+}
