@@ -1,0 +1,182 @@
+{
+  "release_id": "fp007-v1",
+  "threshold": 0.225,
+  "classification_rule": "score > threshold",
+  "examples": [
+    {
+      "case": "ordinary_flight",
+      "input": {
+        "FlightDate": "2024-08-15",
+        "Reporting_Airline": "AA",
+        "Origin": "ATL",
+        "Dest": "LAX",
+        "CRSDepTime": "0815",
+        "CRSArrTime": "1020",
+        "Distance": 1947.0,
+        "CRSElapsedTime": 305.0
+      },
+      "output": {
+        "release_id": "fp007-v1",
+        "algorithm": "Logistic Regression",
+        "threshold": 0.225,
+        "classification_rule": "score > threshold",
+        "score": 0.14858892889731734,
+        "prediction": 0,
+        "carrier_bucket": "AA",
+        "origin_bucket": "ATL",
+        "destination_bucket": "LAX",
+        "route_bucket": "OTHER",
+        "scheduled_duration_imputed": 0
+      }
+    },
+    {
+      "case": "unknown_carrier",
+      "input": {
+        "FlightDate": "2024-08-15",
+        "Reporting_Airline": "ZZ",
+        "Origin": "ATL",
+        "Dest": "LAX",
+        "CRSDepTime": "0815",
+        "CRSArrTime": "1020",
+        "Distance": 1947.0,
+        "CRSElapsedTime": 305.0
+      },
+      "output": {
+        "release_id": "fp007-v1",
+        "algorithm": "Logistic Regression",
+        "threshold": 0.225,
+        "classification_rule": "score > threshold",
+        "score": 0.1321617317086221,
+        "prediction": 0,
+        "carrier_bucket": "OTHER",
+        "origin_bucket": "ATL",
+        "destination_bucket": "LAX",
+        "route_bucket": "OTHER",
+        "scheduled_duration_imputed": 0
+      }
+    },
+    {
+      "case": "unknown_route",
+      "input": {
+        "FlightDate": "2024-08-15",
+        "Reporting_Airline": "AA",
+        "Origin": "ZZZ",
+        "Dest": "LAX",
+        "CRSDepTime": "0815",
+        "CRSArrTime": "1020",
+        "Distance": 700.0,
+        "CRSElapsedTime": 140.0
+      },
+      "output": {
+        "release_id": "fp007-v1",
+        "algorithm": "Logistic Regression",
+        "threshold": 0.225,
+        "classification_rule": "score > threshold",
+        "score": 0.13409287304054263,
+        "prediction": 0,
+        "carrier_bucket": "AA",
+        "origin_bucket": "OTHER",
+        "destination_bucket": "LAX",
+        "route_bucket": "OTHER",
+        "scheduled_duration_imputed": 0
+      }
+    },
+    {
+      "case": "missing_duration",
+      "input": {
+        "FlightDate": "2024-08-15",
+        "Reporting_Airline": "DL",
+        "Origin": "ATL",
+        "Dest": "JFK",
+        "CRSDepTime": "1430",
+        "CRSArrTime": "1650",
+        "Distance": 760.0,
+        "CRSElapsedTime": null
+      },
+      "output": {
+        "release_id": "fp007-v1",
+        "algorithm": "Logistic Regression",
+        "threshold": 0.225,
+        "classification_rule": "score > threshold",
+        "score": 0.9637168735117786,
+        "prediction": 1,
+        "carrier_bucket": "DL",
+        "origin_bucket": "ATL",
+        "destination_bucket": "JFK",
+        "route_bucket": "OTHER",
+        "scheduled_duration_imputed": 1
+      }
+    },
+    {
+      "case": "time_2400",
+      "input": {
+        "FlightDate": "2024-08-15",
+        "Reporting_Airline": "UA",
+        "Origin": "DEN",
+        "Dest": "SFO",
+        "CRSDepTime": "2400",
+        "CRSArrTime": "0145",
+        "Distance": 967.0,
+        "CRSElapsedTime": 165.0
+      },
+      "output": {
+        "release_id": "fp007-v1",
+        "algorithm": "Logistic Regression",
+        "threshold": 0.225,
+        "classification_rule": "score > threshold",
+        "score": 0.18980806558280483,
+        "prediction": 0,
+        "carrier_bucket": "UA",
+        "origin_bucket": "DEN",
+        "destination_bucket": "SFO",
+        "route_bucket": "OTHER",
+        "scheduled_duration_imputed": 0
+      }
+    },
+    {
+      "case": "invalid_date",
+      "input": {
+        "FlightDate": "2024-02-30",
+        "Reporting_Airline": "AA",
+        "Origin": "ATL",
+        "Dest": "LAX",
+        "CRSDepTime": "0815",
+        "CRSArrTime": "1020",
+        "Distance": 1947.0,
+        "CRSElapsedTime": 305.0
+      },
+      "rejected": true,
+      "error": "Invalid FlightDate: '2024-02-30'"
+    },
+    {
+      "case": "invalid_time",
+      "input": {
+        "FlightDate": "2024-08-15",
+        "Reporting_Airline": "AA",
+        "Origin": "ATL",
+        "Dest": "LAX",
+        "CRSDepTime": "2500",
+        "CRSArrTime": "1020",
+        "Distance": 1947.0,
+        "CRSElapsedTime": 305.0
+      },
+      "rejected": true,
+      "error": "Invalid scheduled departure HHMM time: '2500'"
+    },
+    {
+      "case": "invalid_distance",
+      "input": {
+        "FlightDate": "2024-08-15",
+        "Reporting_Airline": "AA",
+        "Origin": "ATL",
+        "Dest": "LAX",
+        "CRSDepTime": "0815",
+        "CRSArrTime": "1020",
+        "Distance": -10.0,
+        "CRSElapsedTime": 305.0
+      },
+      "rejected": true,
+      "error": "Distance must be finite and positive, got -10.0"
+    }
+  ]
+}

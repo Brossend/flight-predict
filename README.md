@@ -16,10 +16,10 @@
 
 | Путь | Назначение |
 | --- | --- |
-| `src/flight_predict/` | SparkSession, загрузчик BTS, EDA, Silver ETL, бенчмарки и подготовка Gold |
+| `src/flight_predict/` | SparkSession, загрузчик BTS, EDA, Silver ETL, бенчмарки, подготовка Gold, обучение и оценка моделей, инференс |
 | `scripts/` | Установка проектного окружения в WSL2 |
 | `tests/` | Модульные и интеграционный тесты |
-| `notebooks/` | Исполненные ноутбуки EDA, Silver ETL и подготовки признаков |
+| `notebooks/` | Исполненные ноутбуки EDA, Silver ETL, подготовки признаков, обучения и оценки моделей |
 | `configs/`, `dashboard/` | Зарезервированы для следующих этапов |
 | `data/raw/`, `data/processed/` | Локальные исходные и обработанные данные |
 | `artifacts/` | Локальные результаты вычислений |
@@ -123,6 +123,18 @@ python -m flight_predict.train --verify
 
 [Отчёт FP-006](docs/FP-006.md) содержит измерения, а [ноутбук](notebooks/06_model_training.ipynb) показывает сравнение на validation и инференс после загрузки.
 
+## Оценка качества и инференс
+
+Для воспроизведения двухфазной оценки модели и единичного инференса на зафиксированном релизе `fp007-v1`:
+
+```bash
+python -m flight_predict.evaluate --phase validation --physical-volume /mnt/c
+python -m flight_predict.evaluate --phase test --physical-volume /mnt/c
+python -m flight_predict.inference --flight-date 2024-08-15 --carrier AA --origin ATL --dest LAX --dep-time 2400 --arr-time 0310 --distance 1947 --duration 305
+```
+
+Подробная методика, выбор рабочего порога `0,225` по validation, независимая оценка на test, калибровка и анализ ошибок приведены в [отчёте FP-007](docs/FP-007.md) и [ноутбуке оценки](notebooks/07_model_evaluation.ipynb).
+
 ## Настройка Spark
 
 Для пользовательских параметров скопируйте `.env.example` в `.env` и загрузите файл в Bash.
@@ -138,4 +150,4 @@ set +a
 
 ## Текущий статус
 
-Реализованы FP-001–FP-006. План этапов и порядок приёмки описаны в [контексте проекта](docs/PROJECT_CONTEXT.md).
+Реализованы FP-001–FP-007 (зафиксирован релиз `fp007-v1` с рабочим порогом `0,225` для Logistic Regression). План этапов и порядок приёмки описаны в [контексте проекта](docs/PROJECT_CONTEXT.md).

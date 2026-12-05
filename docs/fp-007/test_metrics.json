@@ -1,0 +1,163 @@
+{
+  "release_id": "fp007-v1",
+  "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
+  "split": "test",
+  "period": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "algorithm": "Logistic Regression",
+  "threshold": 0.225,
+  "auc_bins": 1000,
+  "roc_auc": 0.6466303865517365,
+  "pr_auc": 0.31179421563110454,
+  "brier": 0.15099243521322933,
+  "log_loss": 0.4756326864586415,
+  "log_loss_eps": 1e-15,
+  "ece": 0.0109703332046799,
+  "mean_score": 0.18594519214872432,
+  "rows": 3561782,
+  "tp": 328724,
+  "fp": 737532,
+  "tn": 2122931,
+  "fn": 372595,
+  "actual_positives": 701319,
+  "actual_negatives": 2860463,
+  "predicted_positives": 1066256,
+  "positive_share": 0.1969011579035438,
+  "alert_rate": 0.29936026404760313,
+  "accuracy": 0.6883225868399582,
+  "balanced_accuracy": 0.6054429630802289,
+  "precision": 0.3082974445161387,
+  "recall": 0.46872250716150565,
+  "f1": 0.37194913935759444,
+  "specificity": 0.7421634189989522,
+  "false_positive_rate": 0.2578365810010477,
+  "baselines": {
+    "always_negative": {
+      "id": "always_negative",
+      "score": 0.0,
+      "rule": "always 0",
+      "brier": 0.1969011579035438,
+      "rows": 3561782,
+      "tp": 0,
+      "fp": 0,
+      "tn": 2860463,
+      "fn": 701319,
+      "actual_positives": 701319,
+      "actual_negatives": 2860463,
+      "predicted_positives": 0,
+      "positive_share": 0.1969011579035438,
+      "alert_rate": 0.0,
+      "accuracy": 0.8030988420964562,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "always_positive": {
+      "id": "always_positive",
+      "score": 1.0,
+      "rule": "always 1",
+      "brier": 0.8030988420964562,
+      "rows": 3561782,
+      "tp": 701319,
+      "fp": 2860463,
+      "tn": 0,
+      "fn": 0,
+      "actual_positives": 701319,
+      "actual_negatives": 2860463,
+      "predicted_positives": 3561782,
+      "positive_share": 0.1969011579035438,
+      "alert_rate": 1.0,
+      "accuracy": 0.1969011579035438,
+      "balanced_accuracy": 0.5,
+      "precision": 0.1969011579035438,
+      "recall": 1.0,
+      "f1": 0.3290182428237098,
+      "specificity": 0.0,
+      "false_positive_rate": 1.0
+    },
+    "dummy_train_rate": {
+      "id": "dummy",
+      "score": 0.20563786562956418,
+      "threshold": 0.225,
+      "rule": "score > threshold",
+      "roc_auc": 0.5,
+      "pr_auc": 0.1969011579035438,
+      "brier": 0.1582074219816774,
+      "log_loss": 0.49631253893659033,
+      "rows": 3561782,
+      "tp": 0,
+      "fp": 0,
+      "tn": 2860463,
+      "fn": 701319,
+      "actual_positives": 701319,
+      "actual_negatives": 2860463,
+      "predicted_positives": 0,
+      "positive_share": 0.1969011579035438,
+      "alert_rate": 0.0,
+      "accuracy": 0.8030988420964562,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "specificity": 1.0,
+      "false_positive_rate": 0.0
+    }
+  },
+  "validation_vs_test": {
+    "positive_share": {
+      "validation": 0.21996612276018704,
+      "test": 0.1969011579035438,
+      "delta": -0.02306496485664325
+    },
+    "roc_auc": {
+      "validation": 0.6432484281732599,
+      "test": 0.6466303865517365,
+      "delta": 0.003381958378476657
+    },
+    "pr_auc": {
+      "validation": 0.3228364997806516,
+      "test": 0.31179421563110454,
+      "delta": -0.011042284149547055
+    },
+    "precision": {
+      "validation": 0.2993664542239537,
+      "test": 0.3082974445161387,
+      "delta": 0.008930990292185026
+    },
+    "recall": {
+      "validation": 0.6343283283042609,
+      "test": 0.46872250716150565,
+      "delta": -0.16560582114275524
+    },
+    "f1": {
+      "validation": 0.40676380764185377,
+      "test": 0.37194913935759444,
+      "delta": -0.03481466828425933
+    },
+    "balanced_accuracy": {
+      "validation": 0.6078424705369749,
+      "test": 0.6054429630802289,
+      "delta": -0.0023995074567459973
+    },
+    "brier": {
+      "validation": 0.1642190731506039,
+      "test": 0.15099243521322933,
+      "delta": -0.01322663793737458
+    },
+    "ece": {
+      "validation": 0.010663008031569679,
+      "test": 0.0109703332046799,
+      "delta": 0.00030732517311022126
+    },
+    "alert_rate": {
+      "validation": 0.4660867674561072,
+      "test": 0.29936026404760313,
+      "delta": -0.1667265034085041
+    }
+  }
+}

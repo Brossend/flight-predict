@@ -48,7 +48,7 @@ from flight_predict.release import (
 )
 from flight_predict.spark import SparkConfig, create_local_session
 from flight_predict.train import TRAINING_COLUMNS, TrainingSampler, available_memory, frame_stats, spark_profile
-from flight_predict.training_metrics import dummy_scores, model_scores
+from flight_predict.training_metrics import classify, dummy_scores, model_scores
 
 LOGGER = logging.getLogger(__name__)
 TEST_COLUMNS = (*TRAINING_COLUMNS, "carrier_bucket", "origin_bucket", "destination_bucket", "route_bucket")
@@ -571,10 +571,14 @@ def run_test_phase(spark, args, scratch: Path) -> None:
 
         before = time.perf_counter()
         scored_test = (
-            model_scores(lr_model.transform(test_df), threshold=op_threshold,
-                         identifiers=("FlightDate", "Reporting_Airline", "Origin", "Dest",
-                                      "carrier_bucket", "origin_bucket", "destination_bucket",
-                                      "route_bucket", "features"))
+            model_scores(
+                lr_model.transform(test_df),
+                threshold=0.5,
+                identifiers=("FlightDate", "Reporting_Airline", "Origin", "Dest",
+                             "carrier_bucket", "origin_bucket", "destination_bucket",
+                             "route_bucket", "features"),
+            )
+            .withColumn("prediction", classify(F.col("score"), op_threshold))
             .persist(StorageLevel.DISK_ONLY)
         )
         try:

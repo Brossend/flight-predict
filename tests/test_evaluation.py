@@ -131,7 +131,7 @@ def test_confusion_and_baselines():
     assert metrics["specificity"] == pytest.approx(4 / 6)
     assert metrics["false_positive_rate"] == pytest.approx(2 / 6)
     assert metrics["balanced_accuracy"] == pytest.approx((0.75 + 4 / 6) / 2)
-    assert metrics["f1"] == pytest.approx(6 / 11)
+    assert metrics["f1"] == pytest.approx(6 / 9)
     assert metrics["alert_rate"] == pytest.approx(0.5)
 
     neg = always_negative_metrics(positive=2, negative=8)
@@ -268,7 +268,22 @@ def test_release_lock_guards_and_inference(spark, synthetic_release, monkeypatch
     with pytest.raises(FileNotFoundError):
         run_test_phase(spark, args, tmp_path / "scratch")
 
+    # 1b. Default 110-feature dimension check rejects a 30-dim synthetic preprocessor.
+    with pytest.raises(ValueError, match="110"):
+        create_release_manifest(
+            missing_manifest,
+            gold_path=gold,
+            gold_manifest_path=synthetic_release["manifest_path"],
+            models_root=models,
+            experiment_id="lr",
+            threshold=0.10,
+            threshold_selection_rule="synthetic test",
+            validation_metrics={"rows": 30, "f1": 0.5},
+            spark_version=spark.version,
+        )
+
     # 2. Lock release with low threshold (e.g., 0.10) to verify non-0.5 operating threshold is used.
+    dim = len(synthetic_release["preprocessor"].parameters["component_order"])
     manifest = create_release_manifest(
         missing_manifest,
         gold_path=gold,
@@ -279,6 +294,7 @@ def test_release_lock_guards_and_inference(spark, synthetic_release, monkeypatch
         threshold_selection_rule="synthetic test",
         validation_metrics={"rows": 30, "f1": 0.5},
         spark_version=spark.version,
+        expected_feature_dim=dim,
     )
     # Idempotent re-creation with identical decision succeeds; conflicting threshold raises FileExistsError.
     assert create_release_manifest(
@@ -291,6 +307,7 @@ def test_release_lock_guards_and_inference(spark, synthetic_release, monkeypatch
         threshold_selection_rule="synthetic test",
         validation_metrics={"rows": 30, "f1": 0.5},
         spark_version=spark.version,
+        expected_feature_dim=dim,
     )["config_fingerprint"] == manifest["config_fingerprint"]
 
     with pytest.raises(FileExistsError):
@@ -304,9 +321,11 @@ def test_release_lock_guards_and_inference(spark, synthetic_release, monkeypatch
             threshold_selection_rule="synthetic test",
             validation_metrics={"rows": 30, "f1": 0.5},
             spark_version=spark.version,
+            expected_feature_dim=dim,
         )
 
     # 3. Inference uses locked threshold (not 0.5), works without label, handles OTHER and missing duration.
+    monkeypatch.setattr("flight_predict.release.EXPECTED_FEATURE_DIM", dim)
     service = FlightPredictionService.from_release(spark, missing_manifest, gold_path=gold, models_root=models)
     res_other = service.predict_one({
         "FlightDate": "2024-08-15",
@@ -341,22 +360,36 @@ def test_release_lock_guards_and_inference(spark, synthetic_release, monkeypatch
     with pytest.raises(ValueError, match="model"):
         load_and_verify_release(tampered_model_release, gold_path=gold, models_root=models)
 
+    # 4b. Idempotency check on existing immutable test_report.json.
+    report_dir = tmp_path / "report"
+    report_dir.mkdir(parents=True, exist_ok=True)
+    _write_json(releases / RELEASE_ID / "test_report.json", {"config_fingerprint": manifest["config_fingerprint"]})
+    _write_json(report_dir / "test_metrics.json", {"config_fingerprint": manifest["config_fingerprint"]})
+    run_test_phase(spark, args, tmp_path / "scratch")
+    _write_json(releases / RELEASE_ID / "test_report.json", {"config_fingerprint": "tampered"})
+    with pytest.raises(ValueError, match="immutable test report"):
+        run_test_phase(spark, args, tmp_path / "scratch")
+
+    # 4c. Modifying actual model directory on disk fails release verification.
+    extra_file = models / "lr" / "model" / "tamper.tmp"
+    extra_file.touch()
+    try:
+        with pytest.raises(ValueError, match="Saved model or input fingerprint differs"):
+            load_and_verify_release(missing_manifest, gold_path=gold, models_root=models)
+    finally:
+        extra_file.unlink()
+
     # 5. Error analysis runs cleanly on synthetic scored frame.
-    scored = (
-        read_split(spark, gold, "test")
-        .join(
-            spark.read.parquet(str(gold)).where("split = 'test'").select(
-                "FlightDate", "Reporting_Airline", "Origin", "Dest",
-                "carrier_bucket", "origin_bucket", "destination_bucket", "route_bucket",
-            ).dropDuplicates(),
-            on=["FlightDate", "Reporting_Airline", "Origin", "Dest"],
-        )
-    )
-    from flight_predict.training_metrics import model_scores
-    scored_pred = model_scores(synthetic_release["lr_model"].transform(scored), threshold=0.10, identifiers=(
-        "FlightDate", "Reporting_Airline", "Origin", "Dest",
-        "carrier_bucket", "origin_bucket", "destination_bucket", "route_bucket", "features",
-    ))
+    scored = spark.read.parquet(str(gold)).where("split = 'test'")
+    from flight_predict.training_metrics import classify, model_scores
+    scored_pred = model_scores(
+        synthetic_release["lr_model"].transform(scored),
+        threshold=0.5,
+        identifiers=(
+            "FlightDate", "Reporting_Airline", "Origin", "Dest",
+            "carrier_bucket", "origin_bucket", "destination_bucket", "route_bucket", "features",
+        ),
+    ).withColumn("prediction", classify(F.col("score"), 0.10))
     ea = compute_error_analysis(scored_pred, min_rows=10, min_positives=2)
     assert any(r["dimension"] == "carrier" for r in ea)
     assert any(r["dimension"] == "route_other" for r in ea)

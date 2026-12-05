@@ -45,6 +45,7 @@ def create_release_manifest(
     validation_metrics: dict,
     spark_version: str,
     release_id: str = RELEASE_ID,
+    expected_feature_dim: int = EXPECTED_FEATURE_DIM,
 ) -> dict:
     """Verify inputs and write the immutable FP-007 release manifest prior to test evaluation."""
     identity, _ = verify_gold(gold_path, gold_manifest_path)
@@ -54,9 +55,9 @@ def create_release_manifest(
     preprocessor = Preprocessor.load(gold_path / PREPROCESSOR)
     if preprocessor.parameters["fingerprint"] != identity["preprocessor_fingerprint"]:
         raise ValueError("Preprocessor fingerprint differs from Gold manifest")
-    if len(preprocessor.parameters["component_order"]) != EXPECTED_FEATURE_DIM:
+    if len(preprocessor.parameters["component_order"]) != expected_feature_dim:
         raise ValueError(
-            f"Expected {EXPECTED_FEATURE_DIM} features, found {len(preprocessor.parameters['component_order'])}"
+            f"Expected {expected_feature_dim} features, found {len(preprocessor.parameters['component_order'])}"
         )
 
     model_dir = models_root / experiment_id
@@ -79,7 +80,7 @@ def create_release_manifest(
         "model_files": files,
         "model_bytes": sum(item["bytes"] for item in files.values()),
         "feature_version": identity["feature_version"],
-        "feature_dimension": EXPECTED_FEATURE_DIM,
+        "feature_dimension": expected_feature_dim,
         "preprocessor_fingerprint": identity["preprocessor_fingerprint"],
         "gold_fingerprint": identity["gold_fingerprint"],
         "threshold": float(threshold),
@@ -114,6 +115,7 @@ def load_and_verify_release(
     models_root: Path,
     gold_manifest_path: Path | None = None,
     spark_version: str | None = None,
+    expected_feature_dim: int | None = None,
 ) -> tuple[object, dict, Preprocessor, dict]:
     """Load and cryptographically verify locked release, Gold (if manifest given), preprocessor, and LR model."""
     if not release_path.is_file():
@@ -149,8 +151,9 @@ def load_and_verify_release(
     preprocessor = Preprocessor.load(gold_path / PREPROCESSOR)
     if preprocessor.parameters["fingerprint"] != manifest["preprocessor_fingerprint"]:
         raise ValueError("Loaded preprocessor fingerprint differs from locked release manifest")
-    if len(preprocessor.parameters["component_order"]) != EXPECTED_FEATURE_DIM:
-        raise ValueError("Loaded preprocessor feature dimension differs from 110")
+    required_dim = EXPECTED_FEATURE_DIM if expected_feature_dim is None else expected_feature_dim
+    if len(preprocessor.parameters["component_order"]) != required_dim:
+        raise ValueError(f"Loaded preprocessor feature dimension differs from {required_dim}")
 
     model_dir = models_root / manifest["fp006_experiment_id"]
     model, record = load_model(model_dir, identity)

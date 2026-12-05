@@ -159,8 +159,8 @@ def _render_validation_confusion_comparison(output: Path, val_metrics: dict, thr
     op = threshold_sel["optimal_f1"]
     default = threshold_sel["alternatives"]["default_0_5"]
     fig, axes = _canvas(
-        "Матрицы ошибок на validation: порог 0,5 против рабочего порога",
-        f"Временная validation · январь – июнь 2024 · n = {_n(val_metrics['rows'])} · Logistic Regression",
+        "Сравнение матриц ошибок на validation",
+        f"Временная validation · январь – июнь 2024 · n = {_n(val_metrics['rows'])} · Logistic Regression (0,5 против {op['threshold']:.3f})",
         columns=2,
     )
     _draw_confusion(

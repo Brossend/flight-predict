@@ -23,5 +23,45 @@
       "shuffle_partitions": "4",
       "max_partition_bytes": "134217728b"
     }
+  },
+  "test_phase": {
+    "timings": {
+      "test_transform_seconds": 31.95204869300005,
+      "test_metrics_seconds": 260.544415729,
+      "elapsed_seconds": 365.569056207,
+      "preprocessor_load_seconds": 11.13525478400004,
+      "model_load_seconds": 0.9655498360000365,
+      "first_single_prediction_seconds": 3.5750474019999956,
+      "warm_single_prediction_trials_seconds": [
+        1.5460103089999393,
+        1.482430882000017,
+        1.4318313969999963,
+        1.4101515060000338,
+        1.360112686999969,
+        1.3233211269999856,
+        1.4295226209999328
+      ],
+      "warm_single_prediction_median_seconds": 1.4295226209999328,
+      "batch_inference_rows": 25,
+      "batch_inference_seconds": 1.2607358269999622
+    },
+    "resources": {
+      "initial_free_bytes": 44233244672,
+      "min_free_bytes": 44181524480,
+      "peak_scratch_bytes": 257321599,
+      "peak_jvm_rss_bytes": 2839887872,
+      "peak_python_rss_bytes": 138645504,
+      "driver_max_heap_bytes": 2147483648,
+      "sample_interval_seconds": 1,
+      "initial_available_memory_bytes": 7122997248,
+      "minimum_available_memory_bytes": 4713037824,
+      "logical_cpus": 4
+    },
+    "spark": {
+      "master": "local[2]",
+      "driver_memory": "2g",
+      "shuffle_partitions": "4",
+      "max_partition_bytes": "134217728b"
+    }
   }
 }
