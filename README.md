@@ -109,6 +109,20 @@ python -m flight_predict.feature_figures
 
 [Отчёт FP-005](docs/FP-005.md) содержит методику, результаты и ограничения. [Ноутбук Feature Engineering](notebooks/05_feature_engineering.ipynb) показывает использование сохранённого препроцессора на одной записи.
 
+## Обучение моделей
+
+В настроенном окружении WSL2 с зависимостями `.[test,eda,notebook]` выполните:
+
+```bash
+python -m flight_predict.train --experiment suite
+FLIGHT_PREDICT_SPARK_DRIVER_MEMORY=3g python -m flight_predict.train --experiment gbt
+python -m flight_predict.train --verify
+```
+
+Первый запуск обучает Logistic Regression на полном train, запускает контрольную модель и пилот GBT. После оценки ресурсов отдельная команда GBT обучает ансамбль на полном train. Для обоснованного ресурсами обучения на подвыборке предусмотрен `--train-limit`. Параметры задаёт [конфигурация FP-006](configs/fp006.json). Модели сохраняются локально в `artifacts/models/`, сводные метрики и графики — в `docs/fp-006/`.
+
+[Отчёт FP-006](docs/FP-006.md) содержит измерения, а [ноутбук](notebooks/06_model_training.ipynb) показывает сравнение на validation и инференс после загрузки.
+
 ## Настройка Spark
 
 Для пользовательских параметров скопируйте `.env.example` в `.env` и загрузите файл в Bash.
@@ -124,4 +138,4 @@ set +a
 
 ## Текущий статус
 
-Реализованы FP-001–FP-005. Окружение описано в [FP-001](docs/FP-001.md), получение BTS — в [FP-002](docs/FP-002.md), качество и структура выборок — в [FP-003](docs/FP-003.md). Результаты типизации, хранения и измерений Spark приведены в [FP-004](docs/FP-004.md). Полный набор признаков и проверки Gold описаны в [FP-005](docs/FP-005.md). План этапов и порядок приёмки описаны в [контексте проекта](docs/PROJECT_CONTEXT.md).
+Реализованы FP-001–FP-006. План этапов и порядок приёмки описаны в [контексте проекта](docs/PROJECT_CONTEXT.md).

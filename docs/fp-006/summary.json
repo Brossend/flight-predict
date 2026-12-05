@@ -1,0 +1,15 @@
+{
+  "required_models_saved": true,
+  "comparison": [
+    "dummy",
+    "lr",
+    "gbt"
+  ],
+  "pilots": [
+    "gbt_pilot"
+  ],
+  "validation_rows": 3403465,
+  "test_scored": false,
+  "primary_metric": "pr_auc",
+  "auc_method": "Spark trapezoidal AUC on positive-class scores"
+}

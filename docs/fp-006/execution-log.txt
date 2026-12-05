@@ -1,0 +1,5 @@
+PASS dummy: train=6743403, validation=3403465, fit=0.000s, elapsed=34.211s, ROC-AUC=0.500000, PR-AUC=0.219966
+PASS lr: train=6743403, validation=3403465, fit=95.601s, elapsed=273.157s, ROC-AUC=0.643248, PR-AUC=0.322837
+PASS gbt: train=6743403, validation=3403465, fit=516.077s, elapsed=589.617s, ROC-AUC=0.630638, PR-AUC=0.311492
+PASS gbt_pilot: train=150000, validation=3403465, fit=13.202s, elapsed=132.556s, ROC-AUC=0.630767, PR-AUC=0.311471
+STOP gbt_pilot: TypeError; see local Spark log

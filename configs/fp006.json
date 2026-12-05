@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "max_experiments": 6,
+  "max_seconds": 3600,
+  "minimum_available_mib": 896,
+  "auc_bins": 1000,
+  "threshold": 0.5,
+  "sample_sizes": {"gbt_pilot": 150000},
+  "gbt_max_partition_bytes": 16777216,
+  "lr": {"family": "binomial", "maxIter": 30, "regParam": 0.01, "elasticNetParam": 0.0, "standardization": true, "fitIntercept": true, "tol": 0.000001},
+  "gbt": {"maxDepth": 3, "maxIter": 10, "maxBins": 32, "stepSize": 0.1, "subsamplingRate": 1.0, "maxMemoryInMB": 128}
+}

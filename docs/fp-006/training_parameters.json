@@ -1,0 +1,47 @@
+{
+  "dummy": {
+    "positive_share": 0.20563786562956418
+  },
+  "lr": {
+    "featuresCol": "features",
+    "labelCol": "label",
+    "family": "binomial",
+    "maxIter": 30,
+    "regParam": 0.01,
+    "elasticNetParam": 0.0,
+    "standardization": true,
+    "fitIntercept": true,
+    "tol": 1e-06,
+    "threshold": 0.5
+  },
+  "gbt": {
+    "featuresCol": "features",
+    "labelCol": "label",
+    "maxDepth": 3,
+    "maxIter": 10,
+    "maxBins": 32,
+    "stepSize": 0.1,
+    "subsamplingRate": 1.0,
+    "maxMemoryInMB": 128,
+    "seed": 42,
+    "thresholds": [
+      0.5,
+      0.5
+    ]
+  },
+  "gbt_pilot": {
+    "featuresCol": "features",
+    "labelCol": "label",
+    "maxDepth": 3,
+    "maxIter": 10,
+    "maxBins": 32,
+    "stepSize": 0.1,
+    "subsamplingRate": 1.0,
+    "maxMemoryInMB": 128,
+    "seed": 42,
+    "thresholds": [
+      0.5,
+      0.5
+    ]
+  }
+}

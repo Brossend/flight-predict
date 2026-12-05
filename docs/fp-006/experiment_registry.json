@@ -1,0 +1,592 @@
+{
+  "experiments": [
+    {
+      "id": "dummy",
+      "algorithm": "dummy",
+      "input": {
+        "feature_version": "fp005-v1",
+        "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+        "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+      },
+      "parameters": {
+        "positive_share": 0.20563786562956418
+      },
+      "train": {
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704
+      },
+      "threshold": 0.5,
+      "auc_bins": 1000,
+      "sample": null,
+      "metrics": {
+        "rows": 3403465,
+        "brier": 0.17178632654596881,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2654818,
+        "fn": 748647,
+        "accuracy": 0.780033877239813,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "specificity": 1.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.21996612276018704
+      },
+      "spark_version": "4.1.4",
+      "spark": {
+        "master": "local[2]",
+        "driver_memory": "2g",
+        "shuffle_partitions": "4"
+      },
+      "files": {},
+      "model_bytes": 0,
+      "reload": {
+        "parameters_verified": true
+      },
+      "timings": {
+        "input_seconds": 13.677227019999997,
+        "fit_seconds": 0.0,
+        "transform_seconds": 2.0428198720000026,
+        "metrics_seconds": 6.674577319999997,
+        "save_seconds": 0.0036600249999949597,
+        "reload_and_inference_seconds": 11.745723170000005,
+        "elapsed_seconds": 34.2113729
+      },
+      "resources": {
+        "initial_free_bytes": 45398081536,
+        "min_free_bytes": 45385244672,
+        "peak_scratch_bytes": 3455110,
+        "peak_jvm_rss_bytes": 1172631552,
+        "peak_python_rss_bytes": 104611840,
+        "driver_max_heap_bytes": 2147483648,
+        "sample_interval_seconds": 1,
+        "initial_available_memory_bytes": 7380463616,
+        "minimum_available_memory_bytes": 6526586880,
+        "logical_cpus": 4
+      }
+    },
+    {
+      "id": "lr",
+      "algorithm": "lr",
+      "input": {
+        "feature_version": "fp005-v1",
+        "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+        "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+      },
+      "parameters": {
+        "featuresCol": "features",
+        "labelCol": "label",
+        "family": "binomial",
+        "maxIter": 30,
+        "regParam": 0.01,
+        "elasticNetParam": 0.0,
+        "standardization": true,
+        "fitIntercept": true,
+        "tol": 1e-06,
+        "threshold": 0.5
+      },
+      "train": {
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704
+      },
+      "threshold": 0.5,
+      "auc_bins": 1000,
+      "sample": null,
+      "metrics": {
+        "rows": 3403465,
+        "brier": 0.1642190731506077,
+        "tp": 3531,
+        "fp": 4331,
+        "tn": 2650487,
+        "fn": 745116,
+        "accuracy": 0.7797988226704256,
+        "balanced_accuracy": 0.5015425674903647,
+        "precision": 0.4491223607224625,
+        "recall": 0.004716508581480991,
+        "f1": 0.009334984778766677,
+        "specificity": 0.9983686263992485,
+        "roc_auc": 0.6432480221082253,
+        "pr_auc": 0.32283650217367704
+      },
+      "spark_version": "4.1.4",
+      "spark": {
+        "master": "local[2]",
+        "driver_memory": "2g",
+        "shuffle_partitions": "4"
+      },
+      "files": {
+        "data/_SUCCESS": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "data/part-00000-3a252f46-8676-4920-ac00-8730bfe906c4-c000.snappy.parquet": {
+          "sha256": "d919a97d4f94df0308a3015c12ce007e43209062d84911d0f4d398736da8f2fa",
+          "bytes": 5566
+        },
+        "metadata/_SUCCESS": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "metadata/part-00000-4b0574ab-ef9a-49bb-ac72-c451c631c58e-c000.txt": {
+          "sha256": "1291f5e0fa3e79733ed606552d9077c04f0a2dab72cb033c96993a48ff4bd13e",
+          "bytes": 702
+        }
+      },
+      "model_bytes": 6268,
+      "reload": {
+        "rows": 64,
+        "max_absolute_score_difference": 0.0,
+        "tolerance": 1e-12
+      },
+      "timings": {
+        "input_seconds": 7.736888888999999,
+        "fit_seconds": 95.600722221,
+        "transform_seconds": 8.194394293000016,
+        "metrics_seconds": 70.531030956,
+        "save_seconds": 5.198365236000001,
+        "reload_and_inference_seconds": 85.80408413099997,
+        "elapsed_seconds": 273.157303884
+      },
+      "resources": {
+        "initial_free_bytes": 45410705408,
+        "min_free_bytes": 45367439360,
+        "peak_scratch_bytes": 503508365,
+        "peak_jvm_rss_bytes": 2802331648,
+        "peak_python_rss_bytes": 106708992,
+        "driver_max_heap_bytes": 2147483648,
+        "sample_interval_seconds": 1,
+        "initial_available_memory_bytes": 6517854208,
+        "minimum_available_memory_bytes": 4886888448,
+        "logical_cpus": 4
+      }
+    },
+    {
+      "id": "gbt",
+      "algorithm": "gbt",
+      "input": {
+        "feature_version": "fp005-v1",
+        "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+        "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+      },
+      "parameters": {
+        "featuresCol": "features",
+        "labelCol": "label",
+        "maxDepth": 3,
+        "maxIter": 10,
+        "maxBins": 32,
+        "stepSize": 0.1,
+        "subsamplingRate": 1.0,
+        "maxMemoryInMB": 128,
+        "seed": 42,
+        "thresholds": [
+          0.5,
+          0.5
+        ]
+      },
+      "train": {
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704
+      },
+      "threshold": 0.5,
+      "auc_bins": 1000,
+      "sample": null,
+      "metrics": {
+        "rows": 3403465,
+        "brier": 0.16568669972630753,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2654818,
+        "fn": 748647,
+        "accuracy": 0.780033877239813,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "specificity": 1.0,
+        "roc_auc": 0.6306384146111488,
+        "pr_auc": 0.3114918876054498
+      },
+      "spark_version": "4.1.4",
+      "spark": {
+        "master": "local[2]",
+        "driver_memory": "3g",
+        "shuffle_partitions": "4",
+        "max_partition_bytes": "16777216"
+      },
+      "files": {
+        "data/_SUCCESS": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "data/part-00000-cc008884-3f4f-4483-9692-f2255db71598-c000.snappy.parquet": {
+          "sha256": "900573ea94a36badc836d7447a207824f8d13a01abb7c6a980b82ee36f15ba41",
+          "bytes": 12139
+        },
+        "metadata/_SUCCESS": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "metadata/part-00000-603f2316-886c-4771-9ca3-7006d484f858-c000.txt": {
+          "sha256": "b23953900da713bd43fc45550d85d8119ec06cce3b167a392a88958624a09379",
+          "bytes": 881
+        },
+        "treesMetadata/_SUCCESS": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "treesMetadata/part-00000-9f71f47f-a63b-40d6-b2c5-617428f3847f-c000.snappy.parquet": {
+          "sha256": "7e370e2abefc02527d3258172b518641455ef91d12f98a2d2baceed151e6199d",
+          "bytes": 3120
+        }
+      },
+      "model_bytes": 16140,
+      "reload": {
+        "rows": 64,
+        "max_absolute_score_difference": 0.0,
+        "tolerance": 1e-12
+      },
+      "timings": {
+        "input_seconds": 15.912848212999961,
+        "fit_seconds": 516.0769953209999,
+        "transform_seconds": 12.410624957999971,
+        "metrics_seconds": 6.805248078999966,
+        "save_seconds": 7.7404858019999665,
+        "reload_and_inference_seconds": 30.58527674700008,
+        "elapsed_seconds": 589.6167305469999
+      },
+      "resources": {
+        "initial_free_bytes": 45105897472,
+        "min_free_bytes": 45063892992,
+        "peak_scratch_bytes": 376401912,
+        "peak_jvm_rss_bytes": 3849801728,
+        "peak_python_rss_bytes": 107929600,
+        "driver_max_heap_bytes": 3221225472,
+        "sample_interval_seconds": 1,
+        "initial_available_memory_bytes": 7375843328,
+        "minimum_available_memory_bytes": 3847024640,
+        "logical_cpus": 4
+      }
+    },
+    {
+      "id": "gbt_pilot",
+      "algorithm": "gbt",
+      "input": {
+        "feature_version": "fp005-v1",
+        "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+        "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+      },
+      "parameters": {
+        "featuresCol": "features",
+        "labelCol": "label",
+        "maxDepth": 3,
+        "maxIter": 10,
+        "maxBins": 32,
+        "stepSize": 0.1,
+        "subsamplingRate": 1.0,
+        "maxMemoryInMB": 128,
+        "seed": 42,
+        "thresholds": [
+          0.5,
+          0.5
+        ]
+      },
+      "train": {
+        "rows": 150000,
+        "positive": 30642,
+        "negative": 119358
+      },
+      "threshold": 0.5,
+      "auc_bins": 1000,
+      "sample": {
+        "seed": 42,
+        "limit": 150000,
+        "order": "xxhash64(seed, canonical row), canonical row"
+      },
+      "metrics": {
+        "rows": 3403465,
+        "brier": 0.16562060867511993,
+        "tp": 14,
+        "fp": 14,
+        "tn": 2654804,
+        "fn": 748633,
+        "accuracy": 0.780033877239813,
+        "balanced_accuracy": 0.5000067134855096,
+        "precision": 0.5,
+        "recall": 1.8700402192221436e-05,
+        "f1": 3.7399405616589306e-05,
+        "specificity": 0.9999947265688269,
+        "roc_auc": 0.6307673803196805,
+        "pr_auc": 0.31147089598913236
+      },
+      "spark_version": "4.1.4",
+      "spark": {
+        "master": "local[2]",
+        "driver_memory": "2g",
+        "shuffle_partitions": "4",
+        "max_partition_bytes": "134217728b"
+      },
+      "files": {
+        "data/_SUCCESS": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "data/part-00000-a5f6a315-49f2-43ad-b626-961cb25553d4-c000.snappy.parquet": {
+          "sha256": "96327dac3a0afceeae4501187cb9c47c2e3da75bc2ed67dabb819c27adab028b",
+          "bytes": 11956
+        },
+        "metadata/_SUCCESS": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "metadata/part-00000-a2133c27-c243-4c43-b635-7f09df8e8241-c000.txt": {
+          "sha256": "8cd023192bba1a337fe97a447f96856b462be214c78d253d69341b4d8b2f8992",
+          "bytes": 880
+        },
+        "treesMetadata/_SUCCESS": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "treesMetadata/part-00000-3dc103a2-f2ea-4b3f-b799-f29965f714ff-c000.snappy.parquet": {
+          "sha256": "78d51984fca2c859de7ff8ca50b8fd02e70ad7aca3bd4cfe3ccfa2f5994b6068",
+          "bytes": 3117
+        }
+      },
+      "model_bytes": 15953,
+      "reload": {
+        "rows": 64,
+        "max_absolute_score_difference": 0.0,
+        "tolerance": 1e-12
+      },
+      "timings": {
+        "input_seconds": 61.14402856700002,
+        "fit_seconds": 13.201842380000016,
+        "transform_seconds": 13.727981358000022,
+        "metrics_seconds": 4.736637794000046,
+        "save_seconds": 5.857489458999964,
+        "reload_and_inference_seconds": 33.806763639999986,
+        "elapsed_seconds": 132.555857695
+      },
+      "resources": {
+        "initial_free_bytes": 45130817536,
+        "min_free_bytes": 45110067200,
+        "peak_scratch_bytes": 84539652,
+        "peak_jvm_rss_bytes": 2202275840,
+        "peak_python_rss_bytes": 105783296,
+        "driver_max_heap_bytes": 2147483648,
+        "sample_interval_seconds": 1,
+        "initial_available_memory_bytes": 7367958528,
+        "minimum_available_memory_bytes": 5498855424,
+        "logical_cpus": 4
+      }
+    }
+  ],
+  "failures": [
+    {
+      "experiment": "gbt_pilot",
+      "parameters": {
+        "featuresCol": "features",
+        "labelCol": "label",
+        "maxDepth": 3,
+        "maxIter": 10,
+        "maxBins": 32,
+        "stepSize": 0.1,
+        "subsamplingRate": 1.0,
+        "maxMemoryInMB": 128,
+        "seed": 42,
+        "thresholds": [
+          0.5,
+          0.5
+        ]
+      },
+      "timings": {
+        "input_seconds": 44.59316592000005,
+        "fit_seconds": 3.430999998954576e-05
+      },
+      "resources": {
+        "initial_free_bytes": 45367943168,
+        "min_free_bytes": 45367021568,
+        "peak_scratch_bytes": 476363952,
+        "peak_jvm_rss_bytes": 2584621056,
+        "peak_python_rss_bytes": 106971136,
+        "driver_max_heap_bytes": 2147483648,
+        "sample_interval_seconds": 1,
+        "initial_available_memory_bytes": 5842649088,
+        "minimum_available_memory_bytes": 5105668096,
+        "logical_cpus": 4
+      },
+      "error_type": "TypeError",
+      "elapsed_seconds": 44.593372988,
+      "train_limit": 150000,
+      "train": {
+        "rows": 150000,
+        "positive": 30642,
+        "negative": 119358
+      },
+      "guard": null
+    }
+  ],
+  "attempts": [
+    {
+      "id": "lr",
+      "configuration": {
+        "seed": 42,
+        "max_experiments": 6,
+        "max_seconds": 3600,
+        "minimum_available_mib": 896,
+        "auc_bins": 1000,
+        "threshold": 0.5,
+        "sample_sizes": {
+          "gbt_pilot": 150000,
+          "gbt": 750000
+        },
+        "lr": {
+          "family": "binomial",
+          "maxIter": 30,
+          "regParam": 0.01,
+          "elasticNetParam": 0.0,
+          "standardization": true,
+          "fitIntercept": true,
+          "tol": 1e-06
+        },
+        "gbt": {
+          "maxDepth": 3,
+          "maxIter": 10,
+          "maxBins": 32,
+          "stepSize": 0.1,
+          "subsamplingRate": 1.0,
+          "maxMemoryInMB": 128
+        }
+      },
+      "explicit_train_limit": null,
+      "input": {
+        "feature_version": "fp005-v1",
+        "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+        "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+      }
+    },
+    {
+      "id": "gbt_pilot",
+      "configuration": {
+        "seed": 42,
+        "max_experiments": 6,
+        "max_seconds": 3600,
+        "minimum_available_mib": 896,
+        "auc_bins": 1000,
+        "threshold": 0.5,
+        "sample_sizes": {
+          "gbt_pilot": 150000,
+          "gbt": 750000
+        },
+        "lr": {
+          "family": "binomial",
+          "maxIter": 30,
+          "regParam": 0.01,
+          "elasticNetParam": 0.0,
+          "standardization": true,
+          "fitIntercept": true,
+          "tol": 1e-06
+        },
+        "gbt": {
+          "maxDepth": 3,
+          "maxIter": 10,
+          "maxBins": 32,
+          "stepSize": 0.1,
+          "subsamplingRate": 1.0,
+          "maxMemoryInMB": 128
+        }
+      },
+      "explicit_train_limit": null,
+      "input": {
+        "feature_version": "fp005-v1",
+        "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+        "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+      }
+    },
+    {
+      "id": "gbt_pilot",
+      "configuration": {
+        "seed": 42,
+        "max_experiments": 6,
+        "max_seconds": 3600,
+        "minimum_available_mib": 896,
+        "auc_bins": 1000,
+        "threshold": 0.5,
+        "sample_sizes": {
+          "gbt_pilot": 150000
+        },
+        "lr": {
+          "family": "binomial",
+          "maxIter": 30,
+          "regParam": 0.01,
+          "elasticNetParam": 0.0,
+          "standardization": true,
+          "fitIntercept": true,
+          "tol": 1e-06
+        },
+        "gbt": {
+          "maxDepth": 3,
+          "maxIter": 10,
+          "maxBins": 32,
+          "stepSize": 0.1,
+          "subsamplingRate": 1.0,
+          "maxMemoryInMB": 128
+        }
+      },
+      "explicit_train_limit": null,
+      "input": {
+        "feature_version": "fp005-v1",
+        "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+        "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+      }
+    },
+    {
+      "id": "gbt",
+      "configuration": {
+        "seed": 42,
+        "max_experiments": 6,
+        "max_seconds": 3600,
+        "minimum_available_mib": 896,
+        "auc_bins": 1000,
+        "threshold": 0.5,
+        "sample_sizes": {
+          "gbt_pilot": 150000
+        },
+        "gbt_max_partition_bytes": 16777216,
+        "lr": {
+          "family": "binomial",
+          "maxIter": 30,
+          "regParam": 0.01,
+          "elasticNetParam": 0.0,
+          "standardization": true,
+          "fitIntercept": true,
+          "tol": 1e-06
+        },
+        "gbt": {
+          "maxDepth": 3,
+          "maxIter": 10,
+          "maxBins": 32,
+          "stepSize": 0.1,
+          "subsamplingRate": 1.0,
+          "maxMemoryInMB": 128
+        }
+      },
+      "explicit_train_limit": null,
+      "input": {
+        "feature_version": "fp005-v1",
+        "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+        "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+      },
+      "spark": {
+        "master": "local[2]",
+        "driver_memory": "3g",
+        "shuffle_partitions": "4",
+        "max_partition_bytes": "16777216"
+      }
+    }
+  ]
+}

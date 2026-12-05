@@ -1,0 +1,50 @@
+{
+  "dummy": {
+    "initial_free_bytes": 45398081536,
+    "min_free_bytes": 45385244672,
+    "peak_scratch_bytes": 3455110,
+    "peak_jvm_rss_bytes": 1172631552,
+    "peak_python_rss_bytes": 104611840,
+    "driver_max_heap_bytes": 2147483648,
+    "sample_interval_seconds": 1,
+    "initial_available_memory_bytes": 7380463616,
+    "minimum_available_memory_bytes": 6526586880,
+    "logical_cpus": 4
+  },
+  "lr": {
+    "initial_free_bytes": 45410705408,
+    "min_free_bytes": 45367439360,
+    "peak_scratch_bytes": 503508365,
+    "peak_jvm_rss_bytes": 2802331648,
+    "peak_python_rss_bytes": 106708992,
+    "driver_max_heap_bytes": 2147483648,
+    "sample_interval_seconds": 1,
+    "initial_available_memory_bytes": 6517854208,
+    "minimum_available_memory_bytes": 4886888448,
+    "logical_cpus": 4
+  },
+  "gbt": {
+    "initial_free_bytes": 45105897472,
+    "min_free_bytes": 45063892992,
+    "peak_scratch_bytes": 376401912,
+    "peak_jvm_rss_bytes": 3849801728,
+    "peak_python_rss_bytes": 107929600,
+    "driver_max_heap_bytes": 3221225472,
+    "sample_interval_seconds": 1,
+    "initial_available_memory_bytes": 7375843328,
+    "minimum_available_memory_bytes": 3847024640,
+    "logical_cpus": 4
+  },
+  "gbt_pilot": {
+    "initial_free_bytes": 45130817536,
+    "min_free_bytes": 45110067200,
+    "peak_scratch_bytes": 84539652,
+    "peak_jvm_rss_bytes": 2202275840,
+    "peak_python_rss_bytes": 105783296,
+    "driver_max_heap_bytes": 2147483648,
+    "sample_interval_seconds": 1,
+    "initial_available_memory_bytes": 7367958528,
+    "minimum_available_memory_bytes": 5498855424,
+    "logical_cpus": 4
+  }
+}

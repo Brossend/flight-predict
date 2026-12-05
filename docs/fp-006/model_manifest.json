@@ -1,0 +1,127 @@
+{
+  "dummy": {
+    "input": {
+      "feature_version": "fp005-v1",
+      "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+      "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+    },
+    "files": {},
+    "model_bytes": 0,
+    "reload": {
+      "parameters_verified": true
+    },
+    "spark_version": "4.1.4"
+  },
+  "lr": {
+    "input": {
+      "feature_version": "fp005-v1",
+      "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+      "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+    },
+    "files": {
+      "data/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "data/part-00000-3a252f46-8676-4920-ac00-8730bfe906c4-c000.snappy.parquet": {
+        "sha256": "d919a97d4f94df0308a3015c12ce007e43209062d84911d0f4d398736da8f2fa",
+        "bytes": 5566
+      },
+      "metadata/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "metadata/part-00000-4b0574ab-ef9a-49bb-ac72-c451c631c58e-c000.txt": {
+        "sha256": "1291f5e0fa3e79733ed606552d9077c04f0a2dab72cb033c96993a48ff4bd13e",
+        "bytes": 702
+      }
+    },
+    "model_bytes": 6268,
+    "reload": {
+      "rows": 64,
+      "max_absolute_score_difference": 0.0,
+      "tolerance": 1e-12
+    },
+    "spark_version": "4.1.4"
+  },
+  "gbt": {
+    "input": {
+      "feature_version": "fp005-v1",
+      "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+      "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+    },
+    "files": {
+      "data/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "data/part-00000-cc008884-3f4f-4483-9692-f2255db71598-c000.snappy.parquet": {
+        "sha256": "900573ea94a36badc836d7447a207824f8d13a01abb7c6a980b82ee36f15ba41",
+        "bytes": 12139
+      },
+      "metadata/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "metadata/part-00000-603f2316-886c-4771-9ca3-7006d484f858-c000.txt": {
+        "sha256": "b23953900da713bd43fc45550d85d8119ec06cce3b167a392a88958624a09379",
+        "bytes": 881
+      },
+      "treesMetadata/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "treesMetadata/part-00000-9f71f47f-a63b-40d6-b2c5-617428f3847f-c000.snappy.parquet": {
+        "sha256": "7e370e2abefc02527d3258172b518641455ef91d12f98a2d2baceed151e6199d",
+        "bytes": 3120
+      }
+    },
+    "model_bytes": 16140,
+    "reload": {
+      "rows": 64,
+      "max_absolute_score_difference": 0.0,
+      "tolerance": 1e-12
+    },
+    "spark_version": "4.1.4"
+  },
+  "gbt_pilot": {
+    "input": {
+      "feature_version": "fp005-v1",
+      "gold_fingerprint": "b0e4b0efeb4b55a1e6a51167888bf75b25e9ea58d6dd3a1d3ae7d03e48159f27",
+      "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf"
+    },
+    "files": {
+      "data/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "data/part-00000-a5f6a315-49f2-43ad-b626-961cb25553d4-c000.snappy.parquet": {
+        "sha256": "96327dac3a0afceeae4501187cb9c47c2e3da75bc2ed67dabb819c27adab028b",
+        "bytes": 11956
+      },
+      "metadata/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "metadata/part-00000-a2133c27-c243-4c43-b635-7f09df8e8241-c000.txt": {
+        "sha256": "8cd023192bba1a337fe97a447f96856b462be214c78d253d69341b4d8b2f8992",
+        "bytes": 880
+      },
+      "treesMetadata/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "treesMetadata/part-00000-3dc103a2-f2ea-4b3f-b799-f29965f714ff-c000.snappy.parquet": {
+        "sha256": "78d51984fca2c859de7ff8ca50b8fd02e70ad7aca3bd4cfe3ccfa2f5994b6068",
+        "bytes": 3117
+      }
+    },
+    "model_bytes": 15953,
+    "reload": {
+      "rows": 64,
+      "max_absolute_score_difference": 0.0,
+      "tolerance": 1e-12
+    },
+    "spark_version": "4.1.4"
+  }
+}

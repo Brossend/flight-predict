@@ -72,26 +72,29 @@ class ResourceSampler:
     def _sample_loop(self):
         while not self.stopped.is_set():
             try:
-                # Stop Spark a GiB ahead of the hard floor to allow in-flight writes to finish.
-                free = min(require_space(root, GIB, FLOOR_BYTES, self.physical_volume) for root in self.scratch_roots)
-                self.metrics["min_free_bytes"] = min(free, self.metrics["min_free_bytes"])
-                size = 0
-                for root in self.scratch_roots:
-                    for directory, _, filenames in os.walk(root):
-                        for filename in filenames:
-                            try:
-                                size += (Path(directory) / filename).stat().st_size
-                            except FileNotFoundError:
-                                pass
-                self.metrics["peak_scratch_bytes"] = max(size, self.metrics["peak_scratch_bytes"])
-                for name, pid in (("jvm", self.jvm_pid), ("python", os.getpid())):
-                    metric = f"peak_{name}_rss_bytes"
-                    self.metrics[metric] = max(_rss_bytes(pid), self.metrics[metric])
+                self._sample()
             except (OSError, ValueError) as error:
                 self.failure = error
                 self.spark.sparkContext.cancelAllJobs()
                 return
             self.stopped.wait(self.metrics["sample_interval_seconds"])
+
+    def _sample(self):
+        # Stop Spark a GiB ahead of the hard floor to allow in-flight writes to finish.
+        free = min(require_space(root, GIB, FLOOR_BYTES, self.physical_volume) for root in self.scratch_roots)
+        self.metrics["min_free_bytes"] = min(free, self.metrics["min_free_bytes"])
+        size = 0
+        for root in self.scratch_roots:
+            for directory, _, filenames in os.walk(root):
+                for filename in filenames:
+                    try:
+                        size += (Path(directory) / filename).stat().st_size
+                    except FileNotFoundError:
+                        pass
+        self.metrics["peak_scratch_bytes"] = max(size, self.metrics["peak_scratch_bytes"])
+        for name, pid in (("jvm", self.jvm_pid), ("python", os.getpid())):
+            metric = f"peak_{name}_rss_bytes"
+            self.metrics[metric] = max(_rss_bytes(pid), self.metrics[metric])
 
     def check(self) -> None:
         if self.failure is not None:

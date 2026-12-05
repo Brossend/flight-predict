@@ -1,0 +1,74 @@
+[
+  {
+    "model_id": "dummy",
+    "Reporting_Airline": "AA",
+    "carrier_bucket": "AA",
+    "origin_bucket": "ATL",
+    "route_bucket": "OTHER",
+    "score": 0.20563786562956418,
+    "prediction": 0.0
+  },
+  {
+    "model_id": "dummy",
+    "Reporting_Airline": "UNSEEN",
+    "carrier_bucket": "OTHER",
+    "origin_bucket": "OTHER",
+    "route_bucket": "OTHER",
+    "score": 0.20563786562956418,
+    "prediction": 0.0
+  },
+  {
+    "model_id": "lr",
+    "Reporting_Airline": "AA",
+    "carrier_bucket": "AA",
+    "origin_bucket": "ATL",
+    "route_bucket": "OTHER",
+    "score": 0.12921546895066294,
+    "prediction": 0.0
+  },
+  {
+    "model_id": "lr",
+    "Reporting_Airline": "UNSEEN",
+    "carrier_bucket": "OTHER",
+    "origin_bucket": "OTHER",
+    "route_bucket": "OTHER",
+    "score": 0.10657784272083026,
+    "prediction": 0.0
+  },
+  {
+    "model_id": "gbt",
+    "Reporting_Airline": "AA",
+    "carrier_bucket": "AA",
+    "origin_bucket": "ATL",
+    "route_bucket": "OTHER",
+    "score": 0.16208532524636232,
+    "prediction": 0.0
+  },
+  {
+    "model_id": "gbt",
+    "Reporting_Airline": "UNSEEN",
+    "carrier_bucket": "OTHER",
+    "origin_bucket": "OTHER",
+    "route_bucket": "OTHER",
+    "score": 0.1931479467778101,
+    "prediction": 0.0
+  },
+  {
+    "model_id": "gbt_pilot",
+    "Reporting_Airline": "AA",
+    "carrier_bucket": "AA",
+    "origin_bucket": "ATL",
+    "route_bucket": "OTHER",
+    "score": 0.16429390508027375,
+    "prediction": 0.0
+  },
+  {
+    "model_id": "gbt_pilot",
+    "Reporting_Airline": "UNSEEN",
+    "carrier_bucket": "OTHER",
+    "origin_bucket": "OTHER",
+    "route_bucket": "OTHER",
+    "score": 0.1998702160417961,
+    "prediction": 0.0
+  }
+]
