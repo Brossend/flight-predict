@@ -1,0 +1,84 @@
+== Physical Plan ==
+AdaptiveSparkPlan (13)
++- == Final Plan ==
+   ResultQueryStage (8)
+   +- * HashAggregate (7)
+      +- ShuffleQueryStage (6), Statistics(sizeInBytes=48.0 B, rowCount=2)
+         +- Exchange (5)
+            +- * HashAggregate (4)
+               +- * Project (3)
+                  +- * ColumnarToRow (2)
+                     +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (12)
+   +- Exchange (11)
+      +- HashAggregate (10)
+         +- Project (9)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet
+Output [3]: [Flight_Number_Reporting_Airline#3502, year#3612, month#3613]
+Batched: true
+Location: InMemoryFileIndex [file:<local-storage>]
+PartitionFilters: [isnotnull(year#3612), isnotnull(month#3613), (year#3612 = 2023), (month#3613 = 1)]
+ReadSchema: struct<Flight_Number_Reporting_Airline:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [Flight_Number_Reporting_Airline#3502, year#3612, month#3613]
+
+(3) Project [codegen id : 1]
+Output [1]: [Flight_Number_Reporting_Airline#3502]
+Input [3]: [Flight_Number_Reporting_Airline#3502, year#3612, month#3613]
+
+(4) HashAggregate [codegen id : 1]
+Input [1]: [Flight_Number_Reporting_Airline#3502]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(length(Flight_Number_Reporting_Airline#3502))]
+Aggregate Attributes [2]: [count#4129L, sum#4130L]
+Results [2]: [count#4131L, sum#4132L]
+
+(5) Exchange
+Input [2]: [count#4131L, sum#4132L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3525]
+
+(6) ShuffleQueryStage
+Output [2]: [count#4131L, sum#4132L]
+Arguments: 0
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [count#4131L, sum#4132L]
+Keys: []
+Functions [2]: [count(1), sum(length(Flight_Number_Reporting_Airline#3502))]
+Aggregate Attributes [2]: [count(1)#4107L, sum(length(Flight_Number_Reporting_Airline#3502))#4108L]
+Results [2]: [count(1)#4107L AS rows#3985L, sum(length(Flight_Number_Reporting_Airline#3502))#4108L AS flight_number_characters#3986L]
+
+(8) ResultQueryStage
+Output [2]: [rows#3985L, flight_number_characters#3986L]
+Arguments: 1
+
+(9) Project
+Output [1]: [Flight_Number_Reporting_Airline#3502]
+Input [3]: [Flight_Number_Reporting_Airline#3502, year#3612, month#3613]
+
+(10) HashAggregate
+Input [1]: [Flight_Number_Reporting_Airline#3502]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(length(Flight_Number_Reporting_Airline#3502))]
+Aggregate Attributes [2]: [count#4129L, sum#4130L]
+Results [2]: [count#4131L, sum#4132L]
+
+(11) Exchange
+Input [2]: [count#4131L, sum#4132L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3508]
+
+(12) HashAggregate
+Input [2]: [count#4131L, sum#4132L]
+Keys: []
+Functions [2]: [count(1), sum(length(Flight_Number_Reporting_Airline#3502))]
+Aggregate Attributes [2]: [count(1)#4107L, sum(length(Flight_Number_Reporting_Airline#3502))#4108L]
+Results [2]: [count(1)#4107L AS rows#3985L, sum(length(Flight_Number_Reporting_Airline#3502))#4108L AS flight_number_characters#3986L]
+
+(13) AdaptiveSparkPlan
+Output [2]: [rows#3985L, flight_number_characters#3986L]
+Arguments: isFinalPlan=true

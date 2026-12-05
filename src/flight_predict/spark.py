@@ -17,6 +17,7 @@ class SparkConfig:
     temp_dir: Path = field(default_factory=lambda: Path(gettempdir()) / "flight-predict-spark")
     log_level: str = "WARN"
     app_name: str = "FlightPredict"
+    event_log_dir: Path | None = None
 
     def __post_init__(self) -> None:
         if self.threads < 1:
@@ -29,6 +30,7 @@ class SparkConfig:
     @classmethod
     def from_env(cls) -> "SparkConfig":
         defaults = cls()
+        event_log_dir = os.getenv("FLIGHT_PREDICT_SPARK_EVENT_LOG_DIR")
         return cls(
             threads=int(os.getenv("FLIGHT_PREDICT_SPARK_THREADS", defaults.threads)),
             driver_memory=os.getenv("FLIGHT_PREDICT_SPARK_DRIVER_MEMORY", defaults.driver_memory),
@@ -39,6 +41,7 @@ class SparkConfig:
             temp_dir=Path(os.getenv("FLIGHT_PREDICT_SPARK_TEMP_DIR", str(defaults.temp_dir))),
             log_level=os.getenv("FLIGHT_PREDICT_SPARK_LOG_LEVEL", defaults.log_level).upper(),
             app_name=os.getenv("FLIGHT_PREDICT_SPARK_APP_NAME", defaults.app_name),
+            event_log_dir=Path(event_log_dir) if event_log_dir else None,
         )
 
 
@@ -48,7 +51,7 @@ def create_local_session(config: SparkConfig | None = None) -> SparkSession:
     temp_dir = config.temp_dir.expanduser().resolve()
     temp_dir.mkdir(parents=True, exist_ok=True)
 
-    spark = (
+    builder = (
         SparkSession.builder.appName(config.app_name)
         .master(f"local[{config.threads}]")
         .config("spark.driver.memory", config.driver_memory)
@@ -58,7 +61,16 @@ def create_local_session(config: SparkConfig | None = None) -> SparkSession:
         .config("spark.sql.shuffle.partitions", str(config.shuffle_partitions))
         .config("spark.sql.parquet.compression.codec", config.parquet_codec)
         .config("spark.ui.enabled", "false")
-        .getOrCreate()
     )
+    if config.event_log_dir is not None:
+        event_log_dir = config.event_log_dir.expanduser().resolve()
+        event_log_dir.mkdir(parents=True, exist_ok=True)
+        builder = (
+            builder.config("spark.eventLog.enabled", "true")
+            .config("spark.eventLog.dir", event_log_dir.as_uri())
+            .config("spark.eventLog.compress", "false")
+            .config("spark.eventLog.rolling.enabled", "false")
+        )
+    spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel(config.log_level)
     return spark

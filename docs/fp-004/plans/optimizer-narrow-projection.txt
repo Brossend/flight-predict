@@ -1,0 +1,84 @@
+== Physical Plan ==
+AdaptiveSparkPlan (13)
++- == Final Plan ==
+   ResultQueryStage (8)
+   +- * HashAggregate (7)
+      +- ShuffleQueryStage (6), Statistics(sizeInBytes=32.0 B, rowCount=2)
+         +- Exchange (5)
+            +- * HashAggregate (4)
+               +- * Project (3)
+                  +- * ColumnarToRow (2)
+                     +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (12)
+   +- Exchange (11)
+      +- HashAggregate (10)
+         +- Project (9)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet
+Output [4]: [Origin#3506, Dest#3515, year#3612, month#3613]
+Batched: true
+Location: InMemoryFileIndex [file:<local-storage>]
+PartitionFilters: [isnotnull(year#3612), isnotnull(month#3613), (year#3612 = 2023), (month#3613 = 1)]
+ReadSchema: struct<Origin:string,Dest:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [Origin#3506, Dest#3515, year#3612, month#3613]
+
+(3) Project [codegen id : 1]
+Output [2]: [Origin#3506, Dest#3515]
+Input [4]: [Origin#3506, Dest#3515, year#3612, month#3613]
+
+(4) HashAggregate [codegen id : 1]
+Input [2]: [Origin#3506, Dest#3515]
+Keys: []
+Functions [1]: [partial_sum((length(Origin#3506) + length(Dest#3515)))]
+Aggregate Attributes [1]: [sum#4115L]
+Results [1]: [sum#4116L]
+
+(5) Exchange
+Input [1]: [sum#4116L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3421]
+
+(6) ShuffleQueryStage
+Output [1]: [sum#4116L]
+Arguments: 0
+
+(7) HashAggregate [codegen id : 2]
+Input [1]: [sum#4116L]
+Keys: []
+Functions [1]: [sum((length(Origin#3506) + length(Dest#3515)))]
+Aggregate Attributes [1]: [sum((length(Origin#3506) + length(Dest#3515)))#3858L]
+Results [1]: [sum((length(Origin#3506) + length(Dest#3515)))#3858L AS airport_code_characters#3737L]
+
+(8) ResultQueryStage
+Output [1]: [airport_code_characters#3737L]
+Arguments: 1
+
+(9) Project
+Output [2]: [Origin#3506, Dest#3515]
+Input [4]: [Origin#3506, Dest#3515, year#3612, month#3613]
+
+(10) HashAggregate
+Input [2]: [Origin#3506, Dest#3515]
+Keys: []
+Functions [1]: [partial_sum((length(Origin#3506) + length(Dest#3515)))]
+Aggregate Attributes [1]: [sum#4115L]
+Results [1]: [sum#4116L]
+
+(11) Exchange
+Input [1]: [sum#4116L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3404]
+
+(12) HashAggregate
+Input [1]: [sum#4116L]
+Keys: []
+Functions [1]: [sum((length(Origin#3506) + length(Dest#3515)))]
+Aggregate Attributes [1]: [sum((length(Origin#3506) + length(Dest#3515)))#3858L]
+Results [1]: [sum((length(Origin#3506) + length(Dest#3515)))#3858L AS airport_code_characters#3737L]
+
+(13) AdaptiveSparkPlan
+Output [1]: [airport_code_characters#3737L]
+Arguments: isFinalPlan=true

@@ -1,0 +1,99 @@
+== Physical Plan ==
+AdaptiveSparkPlan (16)
++- == Final Plan ==
+   ResultQueryStage (10)
+   +- * HashAggregate (9)
+      +- AQEShuffleRead (8)
+         +- ShuffleQueryStage (7), Statistics(sizeInBytes=624.0 B, rowCount=13)
+            +- Exchange (6)
+               +- * HashAggregate (5)
+                  +- * Project (4)
+                     +- * Filter (3)
+                        +- * ColumnarToRow (2)
+                           +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (15)
+   +- Exchange (14)
+      +- HashAggregate (13)
+         +- Project (12)
+            +- Filter (11)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet
+Output [3]: [Reporting_Airline#1239, Origin#1240, ArrDel15#1244]
+Batched: true
+Location: InMemoryFileIndex [file:<local-storage>]
+PushedFilters: [IsNotNull(Origin), EqualTo(Origin,ATL)]
+ReadSchema: struct<Reporting_Airline:string,Origin:string,ArrDel15:int>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [Reporting_Airline#1239, Origin#1240, ArrDel15#1244]
+
+(3) Filter [codegen id : 1]
+Input [3]: [Reporting_Airline#1239, Origin#1240, ArrDel15#1244]
+Condition : (isnotnull(Origin#1240) AND (Origin#1240 = ATL))
+
+(4) Project [codegen id : 1]
+Output [2]: [Reporting_Airline#1239, ArrDel15#1244]
+Input [3]: [Reporting_Airline#1239, Origin#1240, ArrDel15#1244]
+
+(5) HashAggregate [codegen id : 1]
+Input [2]: [Reporting_Airline#1239, ArrDel15#1244]
+Keys [1]: [Reporting_Airline#1239]
+Functions [3]: [partial_count(1), partial_count(ArrDel15#1244), partial_sum(ArrDel15#1244)]
+Aggregate Attributes [3]: [count#1263L, count#1264L, sum#1265L]
+Results [4]: [Reporting_Airline#1239, count#1266L, count#1267L, sum#1268L]
+
+(6) Exchange
+Input [4]: [Reporting_Airline#1239, count#1266L, count#1267L, sum#1268L]
+Arguments: hashpartitioning(Reporting_Airline#1239, 4), ENSURE_REQUIREMENTS, [plan_id=800]
+
+(7) ShuffleQueryStage
+Output [4]: [Reporting_Airline#1239, count#1266L, count#1267L, sum#1268L]
+Arguments: 0
+
+(8) AQEShuffleRead
+Input [4]: [Reporting_Airline#1239, count#1266L, count#1267L, sum#1268L]
+Arguments: coalesced
+
+(9) HashAggregate [codegen id : 2]
+Input [4]: [Reporting_Airline#1239, count#1266L, count#1267L, sum#1268L]
+Keys [1]: [Reporting_Airline#1239]
+Functions [3]: [count(1), count(ArrDel15#1244), sum(ArrDel15#1244)]
+Aggregate Attributes [3]: [count(1)#1260L, count(ArrDel15#1244)#1261L, sum(ArrDel15#1244)#1262L]
+Results [4]: [Reporting_Airline#1239, count(1)#1260L AS flights#1248L, count(ArrDel15#1244)#1261L AS known#1249L, sum(ArrDel15#1244)#1262L AS delayed#1250L]
+
+(10) ResultQueryStage
+Output [4]: [Reporting_Airline#1239, flights#1248L, known#1249L, delayed#1250L]
+Arguments: 1
+
+(11) Filter
+Input [3]: [Reporting_Airline#1239, Origin#1240, ArrDel15#1244]
+Condition : (isnotnull(Origin#1240) AND (Origin#1240 = ATL))
+
+(12) Project
+Output [2]: [Reporting_Airline#1239, ArrDel15#1244]
+Input [3]: [Reporting_Airline#1239, Origin#1240, ArrDel15#1244]
+
+(13) HashAggregate
+Input [2]: [Reporting_Airline#1239, ArrDel15#1244]
+Keys [1]: [Reporting_Airline#1239]
+Functions [3]: [partial_count(1), partial_count(ArrDel15#1244), partial_sum(ArrDel15#1244)]
+Aggregate Attributes [3]: [count#1263L, count#1264L, sum#1265L]
+Results [4]: [Reporting_Airline#1239, count#1266L, count#1267L, sum#1268L]
+
+(14) Exchange
+Input [4]: [Reporting_Airline#1239, count#1266L, count#1267L, sum#1268L]
+Arguments: hashpartitioning(Reporting_Airline#1239, 4), ENSURE_REQUIREMENTS, [plan_id=778]
+
+(15) HashAggregate
+Input [4]: [Reporting_Airline#1239, count#1266L, count#1267L, sum#1268L]
+Keys [1]: [Reporting_Airline#1239]
+Functions [3]: [count(1), count(ArrDel15#1244), sum(ArrDel15#1244)]
+Aggregate Attributes [3]: [count(1)#1260L, count(ArrDel15#1244)#1261L, sum(ArrDel15#1244)#1262L]
+Results [4]: [Reporting_Airline#1239, count(1)#1260L AS flights#1248L, count(ArrDel15#1244)#1261L AS known#1249L, sum(ArrDel15#1244)#1262L AS delayed#1250L]
+
+(16) AdaptiveSparkPlan
+Output [4]: [Reporting_Airline#1239, flights#1248L, known#1249L, delayed#1250L]
+Arguments: isFinalPlan=true

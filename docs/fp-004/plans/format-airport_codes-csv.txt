@@ -1,0 +1,69 @@
+== Physical Plan ==
+AdaptiveSparkPlan (10)
++- == Final Plan ==
+   ResultQueryStage (6)
+   +- * HashAggregate (5)
+      +- ShuffleQueryStage (4), Statistics(sizeInBytes=32.0 B, rowCount=2)
+         +- Exchange (3)
+            +- * HashAggregate (2)
+               +- Scan csv  (1)
++- == Initial Plan ==
+   HashAggregate (9)
+   +- Exchange (8)
+      +- HashAggregate (7)
+         +- Scan csv  (1)
+
+
+(1) Scan csv
+Output [2]: [Origin#1805, Dest#1806]
+Batched: false
+Location: InMemoryFileIndex [file:<local-storage>]
+ReadSchema: struct<Origin:string,Dest:string>
+
+(2) HashAggregate [codegen id : 1]
+Input [2]: [Origin#1805, Dest#1806]
+Keys: []
+Functions [1]: [partial_sum((length(Origin#1805) + length(Dest#1806)))]
+Aggregate Attributes [1]: [sum#1824L]
+Results [1]: [sum#1825L]
+
+(3) Exchange
+Input [1]: [sum#1825L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1414]
+
+(4) ShuffleQueryStage
+Output [1]: [sum#1825L]
+Arguments: 0
+
+(5) HashAggregate [codegen id : 2]
+Input [1]: [sum#1825L]
+Keys: []
+Functions [1]: [sum((length(Origin#1805) + length(Dest#1806)))]
+Aggregate Attributes [1]: [sum((length(Origin#1805) + length(Dest#1806)))#1822L]
+Results [1]: [sum((length(Origin#1805) + length(Dest#1806)))#1822L AS airport_code_characters#1812L]
+
+(6) ResultQueryStage
+Output [1]: [airport_code_characters#1812L]
+Arguments: 1
+
+(7) HashAggregate
+Input [2]: [Origin#1805, Dest#1806]
+Keys: []
+Functions [1]: [partial_sum((length(Origin#1805) + length(Dest#1806)))]
+Aggregate Attributes [1]: [sum#1824L]
+Results [1]: [sum#1825L]
+
+(8) Exchange
+Input [1]: [sum#1825L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1405]
+
+(9) HashAggregate
+Input [1]: [sum#1825L]
+Keys: []
+Functions [1]: [sum((length(Origin#1805) + length(Dest#1806)))]
+Aggregate Attributes [1]: [sum((length(Origin#1805) + length(Dest#1806)))#1822L]
+Results [1]: [sum((length(Origin#1805) + length(Dest#1806)))#1822L AS airport_code_characters#1812L]
+
+(10) AdaptiveSparkPlan
+Output [1]: [airport_code_characters#1812L]
+Arguments: isFinalPlan=true

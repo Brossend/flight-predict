@@ -1,0 +1,96 @@
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- == Final Plan ==
+   ResultQueryStage (11)
+   +- * HashAggregate (10)
+      +- ShuffleQueryStage (9), Statistics(sizeInBytes=40.0 B, rowCount=1)
+         +- Exchange (8)
+            +- * HashAggregate (7)
+               +- TableCacheQueryStage (6), Statistics(sizeInBytes=8.7 MiB, rowCount=5.39E+5)
+                  +- InMemoryTableScan (1)
+                        +- InMemoryRelation (2)
+                              +- * Project (5)
+                                 +- * ColumnarToRow (4)
+                                    +- Scan parquet  (3)
++- == Initial Plan ==
+   HashAggregate (14)
+   +- Exchange (13)
+      +- HashAggregate (12)
+         +- InMemoryTableScan (1)
+               +- InMemoryRelation (2)
+                     +- * Project (5)
+                        +- * ColumnarToRow (4)
+                           +- Scan parquet  (3)
+
+
+(1) InMemoryTableScan
+Output [3]: [Origin#2908, Reporting_Airline#2907, ArrDel15#2912]
+Arguments: [Origin#2908, Reporting_Airline#2907, ArrDel15#2912]
+
+(2) InMemoryRelation
+Arguments: [Origin#2908, Reporting_Airline#2907, ArrDel15#2912], StorageLevel(disk, memory, 1 replicas)
+
+(3) Scan parquet
+Output [3]: [Reporting_Airline#2907, Origin#2908, ArrDel15#2912]
+Batched: true
+Location: InMemoryFileIndex [file:<local-storage>]
+ReadSchema: struct<Reporting_Airline:string,Origin:string,ArrDel15:int>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [3]: [Reporting_Airline#2907, Origin#2908, ArrDel15#2912]
+
+(5) Project [codegen id : 1]
+Output [3]: [Origin#2908, Reporting_Airline#2907, ArrDel15#2912]
+Input [3]: [Reporting_Airline#2907, Origin#2908, ArrDel15#2912]
+
+(6) TableCacheQueryStage
+Output [3]: [Origin#2908, Reporting_Airline#2907, ArrDel15#2912]
+Arguments: 0
+
+(7) HashAggregate [codegen id : 1]
+Input [3]: [Origin#2908, Reporting_Airline#2907, ArrDel15#2912]
+Keys: []
+Functions [4]: [partial_count(1), partial_sum(length(Origin#2908)), partial_sum(length(Reporting_Airline#2907)), partial_sum(ArrDel15#2912)]
+Aggregate Attributes [4]: [count#3063L, sum#3064L, sum#3065L, sum#3066L]
+Results [4]: [count#3067L, sum#3068L, sum#3069L, sum#3070L]
+
+(8) Exchange
+Input [4]: [count#3067L, sum#3068L, sum#3069L, sum#3070L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3067]
+
+(9) ShuffleQueryStage
+Output [4]: [count#3067L, sum#3068L, sum#3069L, sum#3070L]
+Arguments: 1
+
+(10) HashAggregate [codegen id : 2]
+Input [4]: [count#3067L, sum#3068L, sum#3069L, sum#3070L]
+Keys: []
+Functions [4]: [count(1), sum(length(Origin#2908)), sum(length(Reporting_Airline#2907)), sum(ArrDel15#2912)]
+Aggregate Attributes [4]: [count(1)#3014L, sum(length(Origin#2908))#3015L, sum(length(Reporting_Airline#2907))#3016L, sum(ArrDel15#2912)#3017L]
+Results [4]: [count(1)#3014L AS rows#3007L, sum(length(Origin#2908))#3015L AS origin_characters#3008L, sum(length(Reporting_Airline#2907))#3016L AS airline_characters#3009L, sum(ArrDel15#2912)#3017L AS delayed#3010L]
+
+(11) ResultQueryStage
+Output [4]: [rows#3007L, origin_characters#3008L, airline_characters#3009L, delayed#3010L]
+Arguments: 2
+
+(12) HashAggregate
+Input [3]: [Origin#2908, Reporting_Airline#2907, ArrDel15#2912]
+Keys: []
+Functions [4]: [partial_count(1), partial_sum(length(Origin#2908)), partial_sum(length(Reporting_Airline#2907)), partial_sum(ArrDel15#2912)]
+Aggregate Attributes [4]: [count#3063L, sum#3064L, sum#3065L, sum#3066L]
+Results [4]: [count#3067L, sum#3068L, sum#3069L, sum#3070L]
+
+(13) Exchange
+Input [4]: [count#3067L, sum#3068L, sum#3069L, sum#3070L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3043]
+
+(14) HashAggregate
+Input [4]: [count#3067L, sum#3068L, sum#3069L, sum#3070L]
+Keys: []
+Functions [4]: [count(1), sum(length(Origin#2908)), sum(length(Reporting_Airline#2907)), sum(ArrDel15#2912)]
+Aggregate Attributes [4]: [count(1)#3014L, sum(length(Origin#2908))#3015L, sum(length(Reporting_Airline#2907))#3016L, sum(ArrDel15#2912)#3017L]
+Results [4]: [count(1)#3014L AS rows#3007L, sum(length(Origin#2908))#3015L AS origin_characters#3008L, sum(length(Reporting_Airline#2907))#3016L AS airline_characters#3009L, sum(ArrDel15#2912)#3017L AS delayed#3010L]
+
+(15) AdaptiveSparkPlan
+Output [4]: [rows#3007L, origin_characters#3008L, airline_characters#3009L, delayed#3010L]
+Arguments: isFinalPlan=true

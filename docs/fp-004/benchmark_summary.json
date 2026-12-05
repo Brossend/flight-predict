@@ -1,0 +1,850 @@
+{
+  "spark": {
+    "version": "4.1.4",
+    "master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 4,
+    "adaptive": "true"
+  },
+  "format_month": "2023-01",
+  "format_columns": [
+    "FlightDate",
+    "Reporting_Airline",
+    "Origin",
+    "Dest",
+    "Flight_Number_Reporting_Airline",
+    "ArrDelay",
+    "ArrDel15",
+    "year",
+    "month"
+  ],
+  "format_rows": 538837,
+  "partition_months": [
+    "2023-01",
+    "2023-02",
+    "2024-01"
+  ],
+  "partition_file_sizes_bytes": {
+    "flat": {
+      "available_files": 3,
+      "bytes": 5620666
+    },
+    "partitioned": {
+      "available_files": 3,
+      "bytes": 5609134
+    }
+  },
+  "cache": {
+    "storage_level": "MEMORY_AND_DISK",
+    "storage": [
+      {
+        "memory_bytes": 573785,
+        "disk_bytes": 0,
+        "cached_partitions": 1,
+        "partitions": 1
+      }
+    ],
+    "materialized_rows": 538837,
+    "materialization_seconds": 2.814796,
+    "uncached_median_seconds": 0.247722,
+    "cached_median_seconds": 0.320273,
+    "break_even_repetitions": null,
+    "speedup": 0.7734713822270376,
+    "result": [
+      {
+        "Reporting_Airline": "9E",
+        "flights": 2099,
+        "known": 2073,
+        "delayed": 347
+      },
+      {
+        "Reporting_Airline": "AA",
+        "flights": 648,
+        "known": 635,
+        "delayed": 138
+      },
+      {
+        "Reporting_Airline": "AS",
+        "flights": 67,
+        "known": 67,
+        "delayed": 13
+      },
+      {
+        "Reporting_Airline": "B6",
+        "flights": 227,
+        "known": 226,
+        "delayed": 74
+      },
+      {
+        "Reporting_Airline": "DL",
+        "flights": 16957,
+        "known": 16834,
+        "delayed": 3537
+      },
+      {
+        "Reporting_Airline": "F9",
+        "flights": 706,
+        "known": 674,
+        "delayed": 327
+      },
+      {
+        "Reporting_Airline": "MQ",
+        "flights": 127,
+        "known": 126,
+        "delayed": 29
+      },
+      {
+        "Reporting_Airline": "NK",
+        "flights": 1311,
+        "known": 1282,
+        "delayed": 411
+      },
+      {
+        "Reporting_Airline": "OH",
+        "flights": 54,
+        "known": 54,
+        "delayed": 4
+      },
+      {
+        "Reporting_Airline": "OO",
+        "flights": 878,
+        "known": 863,
+        "delayed": 198
+      },
+      {
+        "Reporting_Airline": "UA",
+        "flights": 545,
+        "known": 538,
+        "delayed": 152
+      },
+      {
+        "Reporting_Airline": "WN",
+        "flights": 2758,
+        "known": 2705,
+        "delayed": 444
+      },
+      {
+        "Reporting_Airline": "YX",
+        "flights": 205,
+        "known": 201,
+        "delayed": 32
+      }
+    ]
+  },
+  "format": {
+    "volume": {
+      "result": [
+        {
+          "rows": 538837,
+          "flight_number_characters": 2006801
+        }
+      ],
+      "scan_metrics": {
+        "csv": {
+          "selected_files": 1,
+          "selected_partitions": null,
+          "selected_file_bytes": 22042802,
+          "scans": [
+            {
+              "operator": "Scan csv ",
+              "metrics": {
+                "numOutputRows": 538837,
+                "numFiles": 1,
+                "metadataTime": 0,
+                "filesSize": 22042802
+              }
+            }
+          ]
+        },
+        "parquet": {
+          "selected_files": 1,
+          "selected_partitions": null,
+          "selected_file_bytes": 1883421,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 1,
+                "scanTime": 3,
+                "metadataTime": 0,
+                "filesSize": 1883421,
+                "numOutputRows": 538837
+              }
+            }
+          ]
+        }
+      },
+      "speedup": 2.9575786572938854
+    },
+    "carriers_atl": {
+      "result": [
+        {
+          "Reporting_Airline": "9E",
+          "flights": 2099,
+          "known": 2073,
+          "delayed": 347
+        },
+        {
+          "Reporting_Airline": "AA",
+          "flights": 648,
+          "known": 635,
+          "delayed": 138
+        },
+        {
+          "Reporting_Airline": "AS",
+          "flights": 67,
+          "known": 67,
+          "delayed": 13
+        },
+        {
+          "Reporting_Airline": "B6",
+          "flights": 227,
+          "known": 226,
+          "delayed": 74
+        },
+        {
+          "Reporting_Airline": "DL",
+          "flights": 16957,
+          "known": 16834,
+          "delayed": 3537
+        },
+        {
+          "Reporting_Airline": "F9",
+          "flights": 706,
+          "known": 674,
+          "delayed": 327
+        },
+        {
+          "Reporting_Airline": "MQ",
+          "flights": 127,
+          "known": 126,
+          "delayed": 29
+        },
+        {
+          "Reporting_Airline": "NK",
+          "flights": 1311,
+          "known": 1282,
+          "delayed": 411
+        },
+        {
+          "Reporting_Airline": "OH",
+          "flights": 54,
+          "known": 54,
+          "delayed": 4
+        },
+        {
+          "Reporting_Airline": "OO",
+          "flights": 878,
+          "known": 863,
+          "delayed": 198
+        },
+        {
+          "Reporting_Airline": "UA",
+          "flights": 545,
+          "known": 538,
+          "delayed": 152
+        },
+        {
+          "Reporting_Airline": "WN",
+          "flights": 2758,
+          "known": 2705,
+          "delayed": 444
+        },
+        {
+          "Reporting_Airline": "YX",
+          "flights": 205,
+          "known": 201,
+          "delayed": 32
+        }
+      ],
+      "scan_metrics": {
+        "csv": {
+          "selected_files": 1,
+          "selected_partitions": null,
+          "selected_file_bytes": 22042802,
+          "scans": [
+            {
+              "operator": "Scan csv ",
+              "metrics": {
+                "numOutputRows": 26582,
+                "numFiles": 1,
+                "metadataTime": 0,
+                "filesSize": 22042802
+              }
+            }
+          ]
+        },
+        "parquet": {
+          "selected_files": 1,
+          "selected_partitions": null,
+          "selected_file_bytes": 1883421,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 1,
+                "scanTime": 10,
+                "metadataTime": 0,
+                "filesSize": 1883421,
+                "numOutputRows": 538837
+              }
+            }
+          ]
+        }
+      },
+      "speedup": 2.786722414159155
+    },
+    "delay_rate": {
+      "result": [
+        {
+          "known": 527197,
+          "delayed": 116713,
+          "delay_rate": 0.2213840367073409
+        }
+      ],
+      "scan_metrics": {
+        "csv": {
+          "selected_files": 1,
+          "selected_partitions": null,
+          "selected_file_bytes": 22042802,
+          "scans": [
+            {
+              "operator": "Scan csv ",
+              "metrics": {
+                "numOutputRows": 538837,
+                "numFiles": 1,
+                "metadataTime": 0,
+                "filesSize": 22042802
+              }
+            }
+          ]
+        },
+        "parquet": {
+          "selected_files": 1,
+          "selected_partitions": null,
+          "selected_file_bytes": 1883421,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 1,
+                "scanTime": 5,
+                "metadataTime": 0,
+                "filesSize": 1883421,
+                "numOutputRows": 538837
+              }
+            }
+          ]
+        }
+      },
+      "speedup": 3.322016752316595
+    },
+    "airport_codes": {
+      "result": [
+        {
+          "airport_code_characters": 3233022
+        }
+      ],
+      "scan_metrics": {
+        "csv": {
+          "selected_files": 1,
+          "selected_partitions": null,
+          "selected_file_bytes": 22042802,
+          "scans": [
+            {
+              "operator": "Scan csv ",
+              "metrics": {
+                "numOutputRows": 538837,
+                "numFiles": 1,
+                "metadataTime": 0,
+                "filesSize": 22042802
+              }
+            }
+          ]
+        },
+        "parquet": {
+          "selected_files": 1,
+          "selected_partitions": null,
+          "selected_file_bytes": 1883421,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 1,
+                "scanTime": 4,
+                "metadataTime": 0,
+                "filesSize": 1883421,
+                "numOutputRows": 538837
+              }
+            }
+          ]
+        }
+      },
+      "speedup": 3.9121139497095276
+    }
+  },
+  "partition": {
+    "month": {
+      "result": [
+        {
+          "rows": 538837,
+          "flight_number_characters": 2006801
+        }
+      ],
+      "scan_metrics": {
+        "flat": {
+          "selected_files": 3,
+          "selected_partitions": null,
+          "selected_file_bytes": 5620666,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 3,
+                "scanTime": 18,
+                "metadataTime": 0,
+                "filesSize": 5620666,
+                "numOutputRows": 538837
+              }
+            }
+          ]
+        },
+        "partitioned": {
+          "selected_files": 1,
+          "selected_partitions": 1,
+          "selected_file_bytes": 1879572,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 1,
+                "scanTime": 4,
+                "pruningTime": 0,
+                "metadataTime": 0,
+                "filesSize": 1879572,
+                "numOutputRows": 538837,
+                "numPartitions": 1
+              }
+            }
+          ]
+        }
+      },
+      "speedup": 1.1345638922121575
+    },
+    "year": {
+      "result": [
+        {
+          "rows": 1041586,
+          "flight_number_characters": 3880506
+        }
+      ],
+      "scan_metrics": {
+        "flat": {
+          "selected_files": 3,
+          "selected_partitions": null,
+          "selected_file_bytes": 5620666,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 3,
+                "scanTime": 37,
+                "metadataTime": 0,
+                "filesSize": 5620666,
+                "numOutputRows": 1041586
+              }
+            }
+          ]
+        },
+        "partitioned": {
+          "selected_files": 2,
+          "selected_partitions": 2,
+          "selected_file_bytes": 3662650,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 2,
+                "scanTime": 9,
+                "pruningTime": 0,
+                "metadataTime": 0,
+                "filesSize": 3662650,
+                "numOutputRows": 1041586,
+                "numPartitions": 2
+              }
+            }
+          ]
+        }
+      },
+      "speedup": 1.5046219192197554
+    },
+    "all": {
+      "result": [
+        {
+          "rows": 1588857,
+          "flight_number_characters": 5934605
+        }
+      ],
+      "scan_metrics": {
+        "flat": {
+          "selected_files": 3,
+          "selected_partitions": null,
+          "selected_file_bytes": 5620666,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 3,
+                "scanTime": 12,
+                "metadataTime": 0,
+                "filesSize": 5620666,
+                "numOutputRows": 1588857
+              }
+            }
+          ]
+        },
+        "partitioned": {
+          "selected_files": 3,
+          "selected_partitions": 3,
+          "selected_file_bytes": 5609134,
+          "scans": [
+            {
+              "operator": "Scan parquet ",
+              "metrics": {
+                "numFiles": 3,
+                "scanTime": 45,
+                "pruningTime": 0,
+                "metadataTime": 0,
+                "filesSize": 5609134,
+                "numOutputRows": 1588857,
+                "numPartitions": 3
+              }
+            }
+          ]
+        }
+      },
+      "speedup": 0.8920556338124478
+    },
+    "full_silver_month": {
+      "result": [
+        {
+          "rows": 538837,
+          "flight_number_characters": 2006801
+        }
+      ],
+      "seconds": 5.402255,
+      "selected_files": 1,
+      "selected_partitions": 1,
+      "selected_file_bytes": 18879451,
+      "scans": [
+        {
+          "operator": "Scan parquet ",
+          "metrics": {
+            "numFiles": 1,
+            "scanTime": 113,
+            "pruningTime": 0,
+            "metadataTime": 1,
+            "filesSize": 18879451,
+            "numOutputRows": 538837,
+            "numPartitions": 1
+          }
+        }
+      ]
+    }
+  },
+  "full_silver_validation": {
+    "rows": 13926960,
+    "months": 24
+  },
+  "aggregates": [
+    {
+      "experiment": "format",
+      "workload": "volume",
+      "variant": "csv",
+      "trials_seconds": [
+        0.708863,
+        0.549305,
+        0.64288
+      ],
+      "min_seconds": 0.549305,
+      "median_seconds": 0.64288,
+      "max_seconds": 0.708863
+    },
+    {
+      "experiment": "format",
+      "workload": "volume",
+      "variant": "parquet",
+      "trials_seconds": [
+        0.197361,
+        0.264515,
+        0.217367
+      ],
+      "min_seconds": 0.197361,
+      "median_seconds": 0.217367,
+      "max_seconds": 0.264515
+    },
+    {
+      "experiment": "format",
+      "workload": "carriers_atl",
+      "variant": "csv",
+      "trials_seconds": [
+        0.663708,
+        1.2918,
+        1.155063
+      ],
+      "min_seconds": 0.663708,
+      "median_seconds": 1.155063,
+      "max_seconds": 1.2918
+    },
+    {
+      "experiment": "format",
+      "workload": "carriers_atl",
+      "variant": "parquet",
+      "trials_seconds": [
+        0.284782,
+        0.414488,
+        0.423579
+      ],
+      "min_seconds": 0.284782,
+      "median_seconds": 0.414488,
+      "max_seconds": 0.423579
+    },
+    {
+      "experiment": "format",
+      "workload": "delay_rate",
+      "variant": "csv",
+      "trials_seconds": [
+        0.781896,
+        0.566405,
+        0.656776
+      ],
+      "min_seconds": 0.566405,
+      "median_seconds": 0.656776,
+      "max_seconds": 0.781896
+    },
+    {
+      "experiment": "format",
+      "workload": "delay_rate",
+      "variant": "parquet",
+      "trials_seconds": [
+        0.197704,
+        0.158064,
+        0.198326
+      ],
+      "min_seconds": 0.158064,
+      "median_seconds": 0.197704,
+      "max_seconds": 0.198326
+    },
+    {
+      "experiment": "format",
+      "workload": "airport_codes",
+      "variant": "csv",
+      "trials_seconds": [
+        0.719872,
+        0.588107,
+        0.761204
+      ],
+      "min_seconds": 0.588107,
+      "median_seconds": 0.719872,
+      "max_seconds": 0.761204
+    },
+    {
+      "experiment": "format",
+      "workload": "airport_codes",
+      "variant": "parquet",
+      "trials_seconds": [
+        0.157271,
+        0.184011,
+        0.296383
+      ],
+      "min_seconds": 0.157271,
+      "median_seconds": 0.184011,
+      "max_seconds": 0.296383
+    },
+    {
+      "experiment": "partition",
+      "workload": "month",
+      "variant": "flat",
+      "trials_seconds": [
+        0.32694,
+        0.27881,
+        0.246416
+      ],
+      "min_seconds": 0.246416,
+      "median_seconds": 0.27881,
+      "max_seconds": 0.32694
+    },
+    {
+      "experiment": "partition",
+      "workload": "month",
+      "variant": "partitioned",
+      "trials_seconds": [
+        0.234106,
+        0.245742,
+        0.280995
+      ],
+      "min_seconds": 0.234106,
+      "median_seconds": 0.245742,
+      "max_seconds": 0.280995
+    },
+    {
+      "experiment": "partition",
+      "workload": "year",
+      "variant": "flat",
+      "trials_seconds": [
+        0.502309,
+        0.622695,
+        0.320845
+      ],
+      "min_seconds": 0.320845,
+      "median_seconds": 0.502309,
+      "max_seconds": 0.622695
+    },
+    {
+      "experiment": "partition",
+      "workload": "year",
+      "variant": "partitioned",
+      "trials_seconds": [
+        0.345098,
+        0.270169,
+        0.333844
+      ],
+      "min_seconds": 0.270169,
+      "median_seconds": 0.333844,
+      "max_seconds": 0.345098
+    },
+    {
+      "experiment": "partition",
+      "workload": "all",
+      "variant": "flat",
+      "trials_seconds": [
+        0.549317,
+        0.32614,
+        0.318633
+      ],
+      "min_seconds": 0.318633,
+      "median_seconds": 0.32614,
+      "max_seconds": 0.549317
+    },
+    {
+      "experiment": "partition",
+      "workload": "all",
+      "variant": "partitioned",
+      "trials_seconds": [
+        0.529464,
+        0.365605,
+        0.285441
+      ],
+      "min_seconds": 0.285441,
+      "median_seconds": 0.365605,
+      "max_seconds": 0.529464
+    },
+    {
+      "experiment": "cache",
+      "workload": "carriers_atl",
+      "variant": "uncached",
+      "trials_seconds": [
+        0.198077,
+        0.247722,
+        0.317766
+      ],
+      "min_seconds": 0.198077,
+      "median_seconds": 0.247722,
+      "max_seconds": 0.317766
+    },
+    {
+      "experiment": "cache",
+      "workload": "carriers_atl",
+      "variant": "cached",
+      "trials_seconds": [
+        0.303757,
+        0.348444,
+        0.320273
+      ],
+      "min_seconds": 0.303757,
+      "median_seconds": 0.320273,
+      "max_seconds": 0.348444
+    }
+  ],
+  "dag_result": [
+    {
+      "Reporting_Airline": "9E",
+      "flights": 2099,
+      "known": 2073,
+      "delayed": 347
+    },
+    {
+      "Reporting_Airline": "AA",
+      "flights": 648,
+      "known": 635,
+      "delayed": 138
+    },
+    {
+      "Reporting_Airline": "AS",
+      "flights": 67,
+      "known": 67,
+      "delayed": 13
+    },
+    {
+      "Reporting_Airline": "B6",
+      "flights": 227,
+      "known": 226,
+      "delayed": 74
+    },
+    {
+      "Reporting_Airline": "DL",
+      "flights": 16957,
+      "known": 16834,
+      "delayed": 3537
+    },
+    {
+      "Reporting_Airline": "F9",
+      "flights": 706,
+      "known": 674,
+      "delayed": 327
+    },
+    {
+      "Reporting_Airline": "MQ",
+      "flights": 127,
+      "known": 126,
+      "delayed": 29
+    },
+    {
+      "Reporting_Airline": "NK",
+      "flights": 1311,
+      "known": 1282,
+      "delayed": 411
+    },
+    {
+      "Reporting_Airline": "OH",
+      "flights": 54,
+      "known": 54,
+      "delayed": 4
+    },
+    {
+      "Reporting_Airline": "OO",
+      "flights": 878,
+      "known": 863,
+      "delayed": 198
+    },
+    {
+      "Reporting_Airline": "UA",
+      "flights": 545,
+      "known": 538,
+      "delayed": 152
+    },
+    {
+      "Reporting_Airline": "WN",
+      "flights": 2758,
+      "known": 2705,
+      "delayed": 444
+    },
+    {
+      "Reporting_Airline": "YX",
+      "flights": 205,
+      "known": 201,
+      "delayed": 32
+    }
+  ],
+  "elapsed_seconds": 128.098
+}

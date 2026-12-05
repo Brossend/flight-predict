@@ -1,0 +1,73 @@
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- == Final Plan ==
+   ResultQueryStage (7)
+   +- * HashAggregate (6)
+      +- ShuffleQueryStage (5), Statistics(sizeInBytes=48.0 B, rowCount=2)
+         +- Exchange (4)
+            +- * HashAggregate (3)
+               +- * ColumnarToRow (2)
+                  +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (10)
+   +- Exchange (9)
+      +- HashAggregate (8)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet
+Output [1]: [Flight_Number_Reporting_Airline#2485]
+Batched: true
+Location: InMemoryFileIndex [file:<local-storage>]
+ReadSchema: struct<Flight_Number_Reporting_Airline:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [1]: [Flight_Number_Reporting_Airline#2485]
+
+(3) HashAggregate [codegen id : 1]
+Input [1]: [Flight_Number_Reporting_Airline#2485]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(length(Flight_Number_Reporting_Airline#2485))]
+Aggregate Attributes [2]: [count#2504L, sum#2505L]
+Results [2]: [count#2506L, sum#2507L]
+
+(4) Exchange
+Input [2]: [count#2506L, sum#2507L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2515]
+
+(5) ShuffleQueryStage
+Output [2]: [count#2506L, sum#2507L]
+Arguments: 0
+
+(6) HashAggregate [codegen id : 2]
+Input [2]: [count#2506L, sum#2507L]
+Keys: []
+Functions [2]: [count(1), sum(length(Flight_Number_Reporting_Airline#2485))]
+Aggregate Attributes [2]: [count(1)#2501L, sum(length(Flight_Number_Reporting_Airline#2485))#2502L]
+Results [2]: [count(1)#2501L AS rows#2490L, sum(length(Flight_Number_Reporting_Airline#2485))#2502L AS flight_number_characters#2491L]
+
+(7) ResultQueryStage
+Output [2]: [rows#2490L, flight_number_characters#2491L]
+Arguments: 1
+
+(8) HashAggregate
+Input [1]: [Flight_Number_Reporting_Airline#2485]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(length(Flight_Number_Reporting_Airline#2485))]
+Aggregate Attributes [2]: [count#2504L, sum#2505L]
+Results [2]: [count#2506L, sum#2507L]
+
+(9) Exchange
+Input [2]: [count#2506L, sum#2507L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2502]
+
+(10) HashAggregate
+Input [2]: [count#2506L, sum#2507L]
+Keys: []
+Functions [2]: [count(1), sum(length(Flight_Number_Reporting_Airline#2485))]
+Aggregate Attributes [2]: [count(1)#2501L, sum(length(Flight_Number_Reporting_Airline#2485))#2502L]
+Results [2]: [count(1)#2501L AS rows#2490L, sum(length(Flight_Number_Reporting_Airline#2485))#2502L AS flight_number_characters#2491L]
+
+(11) AdaptiveSparkPlan
+Output [2]: [rows#2490L, flight_number_characters#2491L]
+Arguments: isFinalPlan=true

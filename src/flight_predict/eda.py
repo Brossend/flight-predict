@@ -45,10 +45,11 @@ def _rss_bytes(pid: int) -> int:
 class ResourceSampler:
     """Track local process memory, scratch area and both storage limits."""
 
-    def __init__(self, spark: SparkSession, scratch: Path, physical_volume: Path | None, initial_free: int):
+    def __init__(self, spark: SparkSession, scratch: Path, physical_volume: Path | None, initial_free: int,
+                 additional_scratch: tuple[Path, ...] = ()):
         self.spark = spark
-        self.scratch = scratch
         self.physical_volume = physical_volume
+        self.scratch_roots = (scratch, *additional_scratch)
         self.jvm_pid = spark.sparkContext._jvm.java.lang.ProcessHandle.current().pid()
         self.stopped = threading.Event()
         self.worker = threading.Thread(target=self._sample_loop, daemon=True)
@@ -72,15 +73,16 @@ class ResourceSampler:
         while not self.stopped.is_set():
             try:
                 # Stop Spark a GiB ahead of the hard floor to allow in-flight writes to finish.
-                free = require_space(self.scratch, GIB, FLOOR_BYTES, self.physical_volume)
+                free = min(require_space(root, GIB, FLOOR_BYTES, self.physical_volume) for root in self.scratch_roots)
                 self.metrics["min_free_bytes"] = min(free, self.metrics["min_free_bytes"])
                 size = 0
-                for directory, _, filenames in os.walk(self.scratch):
-                    for filename in filenames:
-                        try:
-                            size += (Path(directory) / filename).stat().st_size
-                        except FileNotFoundError:
-                            pass
+                for root in self.scratch_roots:
+                    for directory, _, filenames in os.walk(root):
+                        for filename in filenames:
+                            try:
+                                size += (Path(directory) / filename).stat().st_size
+                            except FileNotFoundError:
+                                pass
                 self.metrics["peak_scratch_bytes"] = max(size, self.metrics["peak_scratch_bytes"])
                 for name, pid in (("jvm", self.jvm_pid), ("python", os.getpid())):
                     metric = f"peak_{name}_rss_bytes"
@@ -93,7 +95,7 @@ class ResourceSampler:
 
     def check(self) -> None:
         if self.failure is not None:
-            raise RuntimeError(f"Resource guard stopped EDA: {self.failure}")
+            raise RuntimeError(f"Spark resource guard stopped processing: {self.failure}")
 
 
 def _read_manifest(path: Path, start: str, end: str) -> tuple[list[str], list[dict]]:

@@ -1,0 +1,83 @@
+{
+  "source": "Spark event log: SparkListenerJobStart and SparkListenerStageCompleted",
+  "job_group": "fp004-dag-demo",
+  "jobs": [
+    186,
+    187
+  ],
+  "stages": [
+    {
+      "id": 257,
+      "parents": [],
+      "tasks": 2
+    },
+    {
+      "id": 258,
+      "parents": [],
+      "tasks": 2
+    },
+    {
+      "id": 259,
+      "parents": [
+        258
+      ],
+      "tasks": 1
+    }
+  ],
+  "rdds": [
+    {
+      "id": 624,
+      "parents": [
+        623
+      ],
+      "partitions": 2,
+      "stage": 258
+    },
+    {
+      "id": 622,
+      "parents": [
+        621
+      ],
+      "partitions": 2,
+      "stage": 258
+    },
+    {
+      "id": 623,
+      "parents": [
+        622
+      ],
+      "partitions": 2,
+      "stage": 258
+    },
+    {
+      "id": 621,
+      "parents": [],
+      "partitions": 2,
+      "stage": 258
+    },
+    {
+      "id": 627,
+      "parents": [
+        626
+      ],
+      "partitions": 1,
+      "stage": 259
+    },
+    {
+      "id": 625,
+      "parents": [
+        624
+      ],
+      "partitions": 1,
+      "stage": 259
+    },
+    {
+      "id": 626,
+      "parents": [
+        625
+      ],
+      "partitions": 1,
+      "stage": 259
+    }
+  ]
+}

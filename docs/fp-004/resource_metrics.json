@@ -1,0 +1,10 @@
+{
+  "initial_free_bytes": 47856713728,
+  "min_free_bytes": 46177542144,
+  "peak_scratch_bytes": 1593003156,
+  "peak_jvm_rss_bytes": 1608146944,
+  "peak_python_rss_bytes": 108490752,
+  "driver_max_heap_bytes": 2147483648,
+  "sample_interval_seconds": 1,
+  "final_free_bytes": 46177046528
+}

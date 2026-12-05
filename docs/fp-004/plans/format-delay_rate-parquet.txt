@@ -1,0 +1,73 @@
+== Physical Plan ==
+AdaptiveSparkPlan (11)
++- == Final Plan ==
+   ResultQueryStage (7)
+   +- * HashAggregate (6)
+      +- ShuffleQueryStage (5), Statistics(sizeInBytes=40.0 B, rowCount=1)
+         +- Exchange (4)
+            +- * HashAggregate (3)
+               +- * ColumnarToRow (2)
+                  +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (10)
+   +- Exchange (9)
+      +- HashAggregate (8)
+         +- Scan parquet  (1)
+
+
+(1) Scan parquet
+Output [1]: [ArrDel15#1550]
+Batched: true
+Location: InMemoryFileIndex [file:<local-storage>]
+ReadSchema: struct<ArrDel15:int>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [1]: [ArrDel15#1550]
+
+(3) HashAggregate [codegen id : 1]
+Input [1]: [ArrDel15#1550]
+Keys: []
+Functions [3]: [partial_count(ArrDel15#1550), partial_sum(ArrDel15#1550), partial_avg(ArrDel15#1550)]
+Aggregate Attributes [4]: [count#1569L, sum#1570L, sum#1571, count#1572L]
+Results [4]: [count#1573L, sum#1574L, sum#1575, count#1576L]
+
+(4) Exchange
+Input [4]: [count#1573L, sum#1574L, sum#1575, count#1576L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1167]
+
+(5) ShuffleQueryStage
+Output [4]: [count#1573L, sum#1574L, sum#1575, count#1576L]
+Arguments: 0
+
+(6) HashAggregate [codegen id : 2]
+Input [4]: [count#1573L, sum#1574L, sum#1575, count#1576L]
+Keys: []
+Functions [3]: [count(ArrDel15#1550), sum(ArrDel15#1550), avg(ArrDel15#1550)]
+Aggregate Attributes [3]: [count(ArrDel15#1550)#1565L, sum(ArrDel15#1550)#1566L, avg(ArrDel15#1550)#1567]
+Results [3]: [count(ArrDel15#1550)#1565L AS known#1553L, sum(ArrDel15#1550)#1566L AS delayed#1554L, avg(ArrDel15#1550)#1567 AS delay_rate#1555]
+
+(7) ResultQueryStage
+Output [3]: [known#1553L, delayed#1554L, delay_rate#1555]
+Arguments: 1
+
+(8) HashAggregate
+Input [1]: [ArrDel15#1550]
+Keys: []
+Functions [3]: [partial_count(ArrDel15#1550), partial_sum(ArrDel15#1550), partial_avg(ArrDel15#1550)]
+Aggregate Attributes [4]: [count#1569L, sum#1570L, sum#1571, count#1572L]
+Results [4]: [count#1573L, sum#1574L, sum#1575, count#1576L]
+
+(9) Exchange
+Input [4]: [count#1573L, sum#1574L, sum#1575, count#1576L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1154]
+
+(10) HashAggregate
+Input [4]: [count#1573L, sum#1574L, sum#1575, count#1576L]
+Keys: []
+Functions [3]: [count(ArrDel15#1550), sum(ArrDel15#1550), avg(ArrDel15#1550)]
+Aggregate Attributes [3]: [count(ArrDel15#1550)#1565L, sum(ArrDel15#1550)#1566L, avg(ArrDel15#1550)#1567]
+Results [3]: [count(ArrDel15#1550)#1565L AS known#1553L, sum(ArrDel15#1550)#1566L AS delayed#1554L, avg(ArrDel15#1550)#1567 AS delay_rate#1555]
+
+(11) AdaptiveSparkPlan
+Output [3]: [known#1553L, delayed#1554L, delay_rate#1555]
+Arguments: isFinalPlan=true

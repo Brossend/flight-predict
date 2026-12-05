@@ -1,0 +1,121 @@
+source,name,spark_sql_type,nullable,conversion,purpose,unit
+Year,year,int,False,"Точное INT32, допускается дробная запись с нулевой дробной частью",Календарь рейса,
+Quarter,Quarter,int,True,"Точное INT32, допускается дробная запись с нулевой дробной частью",Календарь рейса,
+Month,month,int,False,"Точное INT32, допускается дробная запись с нулевой дробной частью",Календарь рейса,
+DayofMonth,DayofMonth,int,True,"Точное INT32, допускается дробная запись с нулевой дробной частью",Календарь рейса,
+DayOfWeek,DayOfWeek,int,True,"Точное INT32, допускается дробная запись с нулевой дробной частью",Календарь рейса,
+FlightDate,FlightDate,date,False,"Дата ISO yyyy-MM-dd, ошибки в conversion_errors",Исходная дата рейса,
+Reporting_Airline,Reporting_Airline,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+DOT_ID_Reporting_Airline,DOT_ID_Reporting_Airline,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+IATA_CODE_Reporting_Airline,IATA_CODE_Reporting_Airline,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Tail_Number,Tail_Number,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Flight_Number_Reporting_Airline,Flight_Number_Reporting_Airline,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+OriginAirportID,OriginAirportID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+OriginAirportSeqID,OriginAirportSeqID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+OriginCityMarketID,OriginCityMarketID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Origin,Origin,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+OriginCityName,OriginCityName,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+OriginState,OriginState,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+OriginStateFips,OriginStateFips,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+OriginStateName,OriginStateName,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+OriginWac,OriginWac,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+DestAirportID,DestAirportID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+DestAirportSeqID,DestAirportSeqID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+DestCityMarketID,DestCityMarketID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Dest,Dest,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+DestCityName,DestCityName,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+DestState,DestState,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+DestStateFips,DestStateFips,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+DestStateName,DestStateName,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+DestWac,DestWac,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+CRSDepTime,CRSDepTime,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+DepTime,DepTime,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+DepDelay,DepDelay,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+DepDelayMinutes,DepDelayMinutes,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+DepDel15,DepDel15,int,True,"Точное целое 0/1, ошибки в conversion_errors",Индикатор BTS,
+DepartureDelayGroups,DepartureDelayGroups,int,True,"Точное INT32, допускается дробная запись с нулевой дробной частью",Числовая категория или счётчик BTS,
+DepTimeBlk,DepTimeBlk,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+TaxiOut,TaxiOut,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+WheelsOff,WheelsOff,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+WheelsOn,WheelsOn,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+TaxiIn,TaxiIn,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+CRSArrTime,CRSArrTime,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+ArrTime,ArrTime,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+ArrDelay,ArrDelay,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+ArrDelayMinutes,ArrDelayMinutes,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+ArrDel15,ArrDel15,int,True,"Точное целое 0/1, ошибки в conversion_errors",Целевая переменная задержки ≥15 минут,
+ArrivalDelayGroups,ArrivalDelayGroups,int,True,"Точное INT32, допускается дробная запись с нулевой дробной частью",Числовая категория или счётчик BTS,
+ArrTimeBlk,ArrTimeBlk,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Cancelled,Cancelled,int,True,"Точное целое 0/1, ошибки в conversion_errors",Индикатор BTS,
+CancellationCode,CancellationCode,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Diverted,Diverted,int,True,"Точное целое 0/1, ошибки в conversion_errors",Индикатор BTS,
+CRSElapsedTime,CRSElapsedTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+ActualElapsedTime,ActualElapsedTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+AirTime,AirTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Flights,Flights,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,рейсы
+Distance,Distance,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мили
+DistanceGroup,DistanceGroup,int,True,"Точное INT32, допускается дробная запись с нулевой дробной частью",Числовая категория или счётчик BTS,
+CarrierDelay,CarrierDelay,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+WeatherDelay,WeatherDelay,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+NASDelay,NASDelay,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+SecurityDelay,SecurityDelay,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+LateAircraftDelay,LateAircraftDelay,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+FirstDepTime,FirstDepTime,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+TotalAddGTime,TotalAddGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+LongestAddGTime,LongestAddGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+DivAirportLandings,DivAirportLandings,int,True,"Точное INT32, допускается дробная запись с нулевой дробной частью",Числовая категория или счётчик BTS,
+DivReachedDest,DivReachedDest,int,True,"Точное целое 0/1, ошибки в conversion_errors",Индикатор BTS,
+DivActualElapsedTime,DivActualElapsedTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+DivArrDelay,DivArrDelay,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+DivDistance,DivDistance,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мили
+Div1Airport,Div1Airport,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div1AirportID,Div1AirportID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div1AirportSeqID,Div1AirportSeqID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div1WheelsOn,Div1WheelsOn,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div1TotalGTime,Div1TotalGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div1LongestGTime,Div1LongestGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div1WheelsOff,Div1WheelsOff,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div1TailNum,Div1TailNum,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div2Airport,Div2Airport,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div2AirportID,Div2AirportID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div2AirportSeqID,Div2AirportSeqID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div2WheelsOn,Div2WheelsOn,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div2TotalGTime,Div2TotalGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div2LongestGTime,Div2LongestGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div2WheelsOff,Div2WheelsOff,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div2TailNum,Div2TailNum,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div3Airport,Div3Airport,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div3AirportID,Div3AirportID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div3AirportSeqID,Div3AirportSeqID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div3WheelsOn,Div3WheelsOn,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div3TotalGTime,Div3TotalGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div3LongestGTime,Div3LongestGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div3WheelsOff,Div3WheelsOff,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div3TailNum,Div3TailNum,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div4Airport,Div4Airport,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div4AirportID,Div4AirportID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div4AirportSeqID,Div4AirportSeqID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div4WheelsOn,Div4WheelsOn,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div4TotalGTime,Div4TotalGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div4LongestGTime,Div4LongestGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div4WheelsOff,Div4WheelsOff,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div4TailNum,Div4TailNum,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div5Airport,Div5Airport,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+Div5AirportID,Div5AirportID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div5AirportSeqID,Div5AirportSeqID,string,True,"Исходный текст, пробельное значение → null",Идентификатор BTS. Сохраняет ведущие нули,
+Div5WheelsOn,Div5WheelsOn,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div5TotalGTime,Div5TotalGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div5LongestGTime,Div5LongestGTime,double,True,"Конечное десятичное значение, знак сохраняется",Числовое измерение BTS,мин
+Div5WheelsOff,Div5WheelsOff,string,True,"Исходный текст HHMM, пробельное значение → null",Исходное локальное время для аудита,HHMM
+Div5TailNum,Div5TailNum,string,True,"Исходный текст, пробельное значение → null",Код категории или текстовое поле BTS,
+CRSDepTime,scheduled_departure_hour,int,True,"HHMM → компонента, 2400 → 0, некорректное время → null",Нормализованное местное плановое время,ч
+CRSDepTime,scheduled_departure_minute,int,True,"HHMM → компонента, 2400 → 0, некорректное время → null",Нормализованное местное плановое время,мин
+CRSArrTime,scheduled_arrival_hour,int,True,"HHMM → компонента, 2400 → 0, некорректное время → null",Нормализованное местное плановое время,ч
+CRSArrTime,scheduled_arrival_minute,int,True,"HHMM → компонента, 2400 → 0, некорректное время → null",Нормализованное местное плановое время,мин
+CRSDepTime,scheduled_departure_is_2400,boolean,False,Исходный HHMM равен 2400,Флаг качества или обозначения полночи,
+CRSDepTime,scheduled_departure_invalid,boolean,False,Непустое значение вне допустимого HHMM,Флаг качества или обозначения полночи,
+CRSArrTime,scheduled_arrival_is_2400,boolean,False,Исходный HHMM равен 2400,Флаг качества или обозначения полночи,
+CRSArrTime,scheduled_arrival_invalid,boolean,False,Непустое значение вне допустимого HHMM,Флаг качества или обозначения полночи,
+CRSElapsedTime,scheduled_duration_quality,string,False,"missing, invalid, nonpositive, over_24h или valid",Флаг качества плановой длительности,
+"Cancelled,Diverted,ArrDel15",ml_eligible,boolean,False,"Cancelled=0, Diverted=0 и ArrDel15 в {0,1}","Фильтр обучения, исключён из признаков",
+,conversion_errors,"map<string,string>",False,"Имя поля → исходное непустое значение, не поддавшееся типизации",Аудит ошибок преобразования,

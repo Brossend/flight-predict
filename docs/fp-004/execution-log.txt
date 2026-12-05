@@ -1,0 +1,33 @@
+Start 2023-01..2024-12: 24 months, available=47856713728 B, reserve=16106127360 B
+2023-01: rows=538837, files=1, extract=1.806s write=62.787s check=6.037s total=77.782s
+2023-02: rows=502749, files=1, extract=4.200s write=66.001s check=5.029s total=81.848s
+2023-03: rows=580322, files=1, extract=3.691s write=52.711s check=3.151s total=67.355s
+2023-04: rows=561441, files=1, extract=2.397s write=57.059s check=3.040s total=68.918s
+2023-05: rows=579958, files=1, extract=3.171s write=56.112s check=3.387s total=72.311s
+2023-06: rows=577262, files=1, extract=3.220s write=36.737s check=2.455s total=48.688s
+2023-07: rows=601866, files=1, extract=2.248s write=38.080s check=2.317s total=47.150s
+2023-08: rows=602987, files=1, extract=2.142s write=40.501s check=2.412s total=49.967s
+2023-09: rows=569338, files=1, extract=2.306s write=36.222s check=2.457s total=46.431s
+2023-10: rows=598968, files=1, extract=2.619s write=39.673s check=2.215s total=50.071s
+2023-11: rows=563777, files=1, extract=1.867s write=35.479s check=2.276s total=44.583s
+2023-12: rows=570394, files=1, extract=2.513s write=33.762s check=2.175s total=43.608s
+2024-01: rows=547271, files=1, extract=1.801s write=36.754s check=2.316s total=45.824s
+2024-02: rows=519221, files=1, extract=2.023s write=37.508s check=3.431s total=48.868s
+2024-03: rows=591767, files=1, extract=2.383s write=40.535s check=2.741s total=51.376s
+2024-04: rows=582185, files=1, extract=2.130s write=37.716s check=2.401s total=48.808s
+2024-05: rows=609743, files=1, extract=2.315s write=44.546s check=2.501s total=55.178s
+2024-06: rows=611132, files=1, extract=2.362s write=40.024s check=2.708s total=50.258s
+2024-07: rows=634613, files=1, extract=2.744s write=44.758s check=3.806s total=55.916s
+2024-08: rows=619025, files=1, extract=4.325s write=49.974s check=2.651s total=67.111s
+2024-09: rows=582622, files=1, extract=2.228s write=39.370s check=2.147s total=49.254s
+2024-10: rows=615497, files=1, extract=2.086s write=37.475s check=2.249s total=46.635s
+2024-11: rows=575404, files=1, extract=2.073s write=36.185s check=2.377s total=45.623s
+2024-12: rows=590581, files=1, extract=2.313s write=37.010s check=1.805s total=46.026s
+PASS: 13926960 rows, 24 months, 24 files, 486095011 B, elapsed=1324.356s
+
+Idempotent replay: 24 verified partitions, 0 rewrites, 39.212s
+Benchmarks: 48 timed queries, 128.098s; executed DAG: 2 jobs, 3 stages, 7 RDDs
+pytest -q --durations=8: 37 passed in 80.27s
+PNG and SVG rendering: 2.213s
+Notebook executed: 4 code cells, 4 embedded figures, elapsed=30.551s
+Artefact audit: 24 source and output digests, all codecs, class totals, plans, plot sizes and notebook verified.

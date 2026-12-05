@@ -1,0 +1,43 @@
+{
+  "period": {
+    "from": "2023-01",
+    "to": "2024-12"
+  },
+  "rows": 13926960,
+  "named_source_fields": 109,
+  "technical_fields": 11,
+  "partitions": 24,
+  "newly_processed": 24,
+  "skipped": 0,
+  "file_count": 24,
+  "parquet_bytes": 486095011,
+  "file_sizes_bytes": {
+    "min": 17513603,
+    "mean": 20253958.791666668,
+    "median": 20229565.0,
+    "max": 23964527
+  },
+  "zip_bytes": 694112854,
+  "csv_bytes": 6297339126,
+  "elapsed_seconds": 1324.356,
+  "partition_times_seconds": {
+    "extraction_seconds": 60.963,
+    "write_seconds": 1036.979,
+    "validation_seconds": 68.084,
+    "elapsed_seconds": 1309.589
+  },
+  "configuration": {
+    "master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 4,
+    "codec": "snappy",
+    "target_files_per_month": 1,
+    "writer_partitioning": "repartition",
+    "partition_columns": [
+      "year",
+      "month"
+    ],
+    "spark_version": "4.1.4"
+  },
+  "schema_version": "fp004-v1"
+}

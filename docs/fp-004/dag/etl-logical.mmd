@@ -1,0 +1,6 @@
+flowchart LR
+  RAW["BTS ZIP · SHA-256"] --> CSV["Месячный временный CSV"]
+  CSV --> SQL["Spark SQL · явная схема и типизация"]
+  SQL --> STAGE["Временный Parquet · Snappy"]
+  STAGE --> CHECK["Проверка строк, схемы и кодека"]
+  CHECK --> SILVER["Silver · year/month"]

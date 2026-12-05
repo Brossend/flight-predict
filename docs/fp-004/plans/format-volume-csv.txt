@@ -1,0 +1,69 @@
+== Physical Plan ==
+AdaptiveSparkPlan (10)
++- == Final Plan ==
+   ResultQueryStage (6)
+   +- * HashAggregate (5)
+      +- ShuffleQueryStage (4), Statistics(sizeInBytes=48.0 B, rowCount=2)
+         +- Exchange (3)
+            +- * HashAggregate (2)
+               +- Scan csv  (1)
++- == Initial Plan ==
+   HashAggregate (9)
+   +- Exchange (8)
+      +- HashAggregate (7)
+         +- Scan csv  (1)
+
+
+(1) Scan csv
+Output [1]: [Flight_Number_Reporting_Airline#954]
+Batched: false
+Location: InMemoryFileIndex [file:<local-storage>]
+ReadSchema: struct<Flight_Number_Reporting_Airline:string>
+
+(2) HashAggregate [codegen id : 1]
+Input [1]: [Flight_Number_Reporting_Airline#954]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(length(Flight_Number_Reporting_Airline#954))]
+Aggregate Attributes [2]: [count#973L, sum#974L]
+Results [2]: [count#975L, sum#976L]
+
+(3) Exchange
+Input [2]: [count#975L, sum#976L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=410]
+
+(4) ShuffleQueryStage
+Output [2]: [count#975L, sum#976L]
+Arguments: 0
+
+(5) HashAggregate [codegen id : 2]
+Input [2]: [count#975L, sum#976L]
+Keys: []
+Functions [2]: [count(1), sum(length(Flight_Number_Reporting_Airline#954))]
+Aggregate Attributes [2]: [count(1)#970L, sum(length(Flight_Number_Reporting_Airline#954))#971L]
+Results [2]: [count(1)#970L AS rows#959L, sum(length(Flight_Number_Reporting_Airline#954))#971L AS flight_number_characters#960L]
+
+(6) ResultQueryStage
+Output [2]: [rows#959L, flight_number_characters#960L]
+Arguments: 1
+
+(7) HashAggregate
+Input [1]: [Flight_Number_Reporting_Airline#954]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(length(Flight_Number_Reporting_Airline#954))]
+Aggregate Attributes [2]: [count#973L, sum#974L]
+Results [2]: [count#975L, sum#976L]
+
+(8) Exchange
+Input [2]: [count#975L, sum#976L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=401]
+
+(9) HashAggregate
+Input [2]: [count#975L, sum#976L]
+Keys: []
+Functions [2]: [count(1), sum(length(Flight_Number_Reporting_Airline#954))]
+Aggregate Attributes [2]: [count(1)#970L, sum(length(Flight_Number_Reporting_Airline#954))#971L]
+Results [2]: [count(1)#970L AS rows#959L, sum(length(Flight_Number_Reporting_Airline#954))#971L AS flight_number_characters#960L]
+
+(10) AdaptiveSparkPlan
+Output [2]: [rows#959L, flight_number_characters#960L]
+Arguments: isFinalPlan=true

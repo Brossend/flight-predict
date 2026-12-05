@@ -1,0 +1,95 @@
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- == Final Plan ==
+   ResultQueryStage (9)
+   +- * HashAggregate (8)
+      +- AQEShuffleRead (7)
+         +- ShuffleQueryStage (6), Statistics(sizeInBytes=720.0 B, rowCount=15)
+            +- Exchange (5)
+               +- * HashAggregate (4)
+                  +- * Project (3)
+                     +- * Filter (2)
+                        +- Scan csv  (1)
++- == Initial Plan ==
+   HashAggregate (14)
+   +- Exchange (13)
+      +- HashAggregate (12)
+         +- Project (11)
+            +- Filter (10)
+               +- Scan csv  (1)
+
+
+(1) Scan csv
+Output [3]: [Reporting_Airline#1201, Origin#1202, ArrDel15#1206]
+Batched: false
+Location: InMemoryFileIndex [file:<local-storage>]
+PushedFilters: [IsNotNull(Origin), EqualTo(Origin,ATL)]
+ReadSchema: struct<Reporting_Airline:string,Origin:string,ArrDel15:int>
+
+(2) Filter [codegen id : 1]
+Input [3]: [Reporting_Airline#1201, Origin#1202, ArrDel15#1206]
+Condition : (isnotnull(Origin#1202) AND (Origin#1202 = ATL))
+
+(3) Project [codegen id : 1]
+Output [2]: [Reporting_Airline#1201, ArrDel15#1206]
+Input [3]: [Reporting_Airline#1201, Origin#1202, ArrDel15#1206]
+
+(4) HashAggregate [codegen id : 1]
+Input [2]: [Reporting_Airline#1201, ArrDel15#1206]
+Keys [1]: [Reporting_Airline#1201]
+Functions [3]: [partial_count(1), partial_count(ArrDel15#1206), partial_sum(ArrDel15#1206)]
+Aggregate Attributes [3]: [count#1225L, count#1226L, sum#1227L]
+Results [4]: [Reporting_Airline#1201, count#1228L, count#1229L, sum#1230L]
+
+(5) Exchange
+Input [4]: [Reporting_Airline#1201, count#1228L, count#1229L, sum#1230L]
+Arguments: hashpartitioning(Reporting_Airline#1201, 4), ENSURE_REQUIREMENTS, [plan_id=743]
+
+(6) ShuffleQueryStage
+Output [4]: [Reporting_Airline#1201, count#1228L, count#1229L, sum#1230L]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [4]: [Reporting_Airline#1201, count#1228L, count#1229L, sum#1230L]
+Arguments: coalesced
+
+(8) HashAggregate [codegen id : 2]
+Input [4]: [Reporting_Airline#1201, count#1228L, count#1229L, sum#1230L]
+Keys [1]: [Reporting_Airline#1201]
+Functions [3]: [count(1), count(ArrDel15#1206), sum(ArrDel15#1206)]
+Aggregate Attributes [3]: [count(1)#1222L, count(ArrDel15#1206)#1223L, sum(ArrDel15#1206)#1224L]
+Results [4]: [Reporting_Airline#1201, count(1)#1222L AS flights#1210L, count(ArrDel15#1206)#1223L AS known#1211L, sum(ArrDel15#1206)#1224L AS delayed#1212L]
+
+(9) ResultQueryStage
+Output [4]: [Reporting_Airline#1201, flights#1210L, known#1211L, delayed#1212L]
+Arguments: 1
+
+(10) Filter
+Input [3]: [Reporting_Airline#1201, Origin#1202, ArrDel15#1206]
+Condition : (isnotnull(Origin#1202) AND (Origin#1202 = ATL))
+
+(11) Project
+Output [2]: [Reporting_Airline#1201, ArrDel15#1206]
+Input [3]: [Reporting_Airline#1201, Origin#1202, ArrDel15#1206]
+
+(12) HashAggregate
+Input [2]: [Reporting_Airline#1201, ArrDel15#1206]
+Keys [1]: [Reporting_Airline#1201]
+Functions [3]: [partial_count(1), partial_count(ArrDel15#1206), partial_sum(ArrDel15#1206)]
+Aggregate Attributes [3]: [count#1225L, count#1226L, sum#1227L]
+Results [4]: [Reporting_Airline#1201, count#1228L, count#1229L, sum#1230L]
+
+(13) Exchange
+Input [4]: [Reporting_Airline#1201, count#1228L, count#1229L, sum#1230L]
+Arguments: hashpartitioning(Reporting_Airline#1201, 4), ENSURE_REQUIREMENTS, [plan_id=727]
+
+(14) HashAggregate
+Input [4]: [Reporting_Airline#1201, count#1228L, count#1229L, sum#1230L]
+Keys [1]: [Reporting_Airline#1201]
+Functions [3]: [count(1), count(ArrDel15#1206), sum(ArrDel15#1206)]
+Aggregate Attributes [3]: [count(1)#1222L, count(ArrDel15#1206)#1223L, sum(ArrDel15#1206)#1224L]
+Results [4]: [Reporting_Airline#1201, count(1)#1222L AS flights#1210L, count(ArrDel15#1206)#1223L AS known#1211L, sum(ArrDel15#1206)#1224L AS delayed#1212L]
+
+(15) AdaptiveSparkPlan
+Output [4]: [Reporting_Airline#1201, flights#1210L, known#1211L, delayed#1212L]
+Arguments: isFinalPlan=true
