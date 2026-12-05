@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flight-predict"
+version = "0.1.0"
+description = "Flight arrival delay prediction with Apache Spark"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = ["pyspark==4.1.4"]
+
+[project.optional-dependencies]
+test = ["pyarrow==26.0.1", "pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: starts a local Spark session"]
