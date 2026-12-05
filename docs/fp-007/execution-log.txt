@@ -1,0 +1,1 @@
+LOCK fp007-v1: model=lr, threshold=0.225, rule='score > threshold', val_f1=0.406764, val_ece=0.010663, config_fingerprint=a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c, locked_at=2026-12-05T22:40:22.522186+00:00

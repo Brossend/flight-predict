@@ -1,0 +1,27 @@
+{
+  "validation_phase": {
+    "timings": {
+      "lr_transform_seconds": 10.759125779999977,
+      "lr_metrics_seconds": 88.97297016599998,
+      "elapsed_seconds": 171.58519798199998
+    },
+    "resources": {
+      "initial_free_bytes": 44270108672,
+      "min_free_bytes": 44242501632,
+      "peak_scratch_bytes": 123108519,
+      "peak_jvm_rss_bytes": 2537910272,
+      "peak_python_rss_bytes": 143020032,
+      "driver_max_heap_bytes": 2147483648,
+      "sample_interval_seconds": 1,
+      "initial_available_memory_bytes": 7368781824,
+      "minimum_available_memory_bytes": 5133279232,
+      "logical_cpus": 4
+    },
+    "spark": {
+      "master": "local[2]",
+      "driver_memory": "2g",
+      "shuffle_partitions": "4",
+      "max_partition_bytes": "134217728b"
+    }
+  }
+}

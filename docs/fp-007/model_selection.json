@@ -1,0 +1,47 @@
+{
+  "selected_model": "lr",
+  "algorithm": "Logistic Regression",
+  "selection_basis": [
+    "Highest PR-AUC on validation (0.322837 vs 0.311492 GBT and 0.219966 Dummy)",
+    "Highest ROC-AUC on validation (0.643248 vs 0.630638 GBT and 0.500000 Dummy)",
+    "Lowest Brier score on validation (0.164219 vs 0.165687 GBT and 0.171786 Dummy)",
+    "Faster training (95.601s vs 516.077s GBT) and smaller serialized size (6268 B vs 16140 B)"
+  ],
+  "optimizer_note": "Logistic Regression reached maxIter=30; full optimizer convergence is not claimed.",
+  "candidates": {
+    "lr": {
+      "train_rows": 6743403,
+      "roc_auc": 0.6432480221082253,
+      "pr_auc": 0.32283650217367704,
+      "brier": 0.1642190731506077,
+      "fit_seconds": 95.600722221,
+      "model_bytes": 6268,
+      "roc_auc_fine_curve": 0.6432485048096612,
+      "pr_auc_fine_curve": 0.32289201365007275,
+      "average_precision": 0.3228651102012055
+    },
+    "gbt": {
+      "train_rows": 6743403,
+      "roc_auc": 0.6306384146111488,
+      "pr_auc": 0.3114918876054498,
+      "brier": 0.16568669972630753,
+      "fit_seconds": 516.0769953209999,
+      "model_bytes": 16140,
+      "roc_auc_fine_curve": 0.63063305445689,
+      "pr_auc_fine_curve": 0.31147871772530766,
+      "average_precision": 0.31064739100146965
+    },
+    "dummy": {
+      "train_rows": 6743403,
+      "constant_score": 0.20563786562956418,
+      "roc_auc": 0.5,
+      "pr_auc": 0.21996612276018704,
+      "brier": 0.17178632654596881,
+      "fit_seconds": 0.0,
+      "model_bytes": 0,
+      "roc_auc_fine_curve": 0.5,
+      "pr_auc_fine_curve": 0.21996612276018704,
+      "average_precision": 0.21996612276018704
+    }
+  }
+}

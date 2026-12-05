@@ -1,0 +1,35 @@
+{
+  "release_id": "fp007-v1",
+  "selected_model": "lr",
+  "operating_threshold": 0.225,
+  "classification_rule": "score > threshold",
+  "validation_rows": 3403465,
+  "validation_positive": 748647,
+  "validation_negative": 2654818,
+  "validation_positive_share": 0.21996612276018704,
+  "validation_aucs": {
+    "lr": {
+      "spark_roc_auc": 0.6432484281732599,
+      "spark_pr_auc": 0.3228364997806516,
+      "roc_auc_curve": 0.6432485048096612,
+      "pr_auc_curve": 0.32289201365007275,
+      "average_precision": 0.3228651102012055
+    },
+    "gbt": {
+      "spark_roc_auc": 0.6306384146111482,
+      "spark_pr_auc": 0.3114918876054496,
+      "roc_auc_curve": 0.63063305445689,
+      "pr_auc_curve": 0.31147871772530766,
+      "average_precision": 0.31064739100146965
+    },
+    "dummy": {
+      "spark_roc_auc": 0.5,
+      "spark_pr_auc": 0.21996612276018704,
+      "roc_auc_curve": 0.5,
+      "pr_auc_curve": 0.21996612276018704,
+      "average_precision": 0.21996612276018704
+    }
+  },
+  "test_evaluated": false,
+  "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c"
+}
