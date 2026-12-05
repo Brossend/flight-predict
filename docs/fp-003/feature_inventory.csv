@@ -1,0 +1,110 @@
+column,expected_type,classification,reason
+Year,integer,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+Quarter,integer,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+Month,integer,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+DayofMonth,integer,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+DayOfWeek,integer,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+FlightDate,date,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+Reporting_Airline,string,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+DOT_ID_Reporting_Airline,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+IATA_CODE_Reporting_Airline,string,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+Tail_Number,string,availability_uncertain,Фактический борт может отличаться от назначенного до вылета
+Flight_Number_Reporting_Airline,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+OriginAirportID,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+OriginAirportSeqID,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+OriginCityMarketID,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+Origin,string,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+OriginCityName,string,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+OriginState,string,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+OriginStateFips,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+OriginStateName,string,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+OriginWac,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+DestAirportID,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+DestAirportSeqID,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+DestCityMarketID,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+Dest,string,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+DestCityName,string,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+DestState,string,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+DestStateFips,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+DestStateName,string,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+DestWac,integer,identifier_or_metadata,"Идентификатор или справочный дубль, доступность сверять на дату прогноза"
+CRSDepTime,HHMM,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+DepTime,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+DepDelay,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+DepDelayMinutes,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+DepDel15,binary,post_outcome,Значение зависит от фактического выполнения рейса
+DepartureDelayGroups,integer,post_outcome,Значение зависит от фактического выполнения рейса
+DepTimeBlk,string,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+TaxiOut,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+WheelsOff,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+WheelsOn,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+TaxiIn,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+CRSArrTime,HHMM,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+ArrTime,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+ArrDelay,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+ArrDelayMinutes,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+ArrDel15,binary,target,Индикатор фактической задержки прибытия от 15 минут
+ArrivalDelayGroups,integer,post_outcome,Значение зависит от фактического выполнения рейса
+ArrTimeBlk,string,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+Cancelled,binary,filter_or_quality,Итоговый статус или служебное поле для отбора и контроля
+CancellationCode,string,filter_or_quality,Итоговый статус или служебное поле для отбора и контроля
+Diverted,binary,filter_or_quality,Итоговый статус или служебное поле для отбора и контроля
+CRSElapsedTime,decimal,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+ActualElapsedTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+AirTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Flights,decimal,filter_or_quality,Итоговый статус или служебное поле для отбора и контроля
+Distance,decimal,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+DistanceGroup,integer,known_before_departure,"Опубликованное расписание, календарь или характеристики маршрута"
+CarrierDelay,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+WeatherDelay,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+NASDelay,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+SecurityDelay,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+LateAircraftDelay,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+FirstDepTime,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+TotalAddGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+LongestAddGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+DivAirportLandings,integer,post_outcome,Значение зависит от фактического выполнения рейса
+DivReachedDest,binary,post_outcome,Значение зависит от фактического выполнения рейса
+DivActualElapsedTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+DivArrDelay,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+DivDistance,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div1Airport,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div1AirportID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div1AirportSeqID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div1WheelsOn,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div1TotalGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div1LongestGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div1WheelsOff,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div1TailNum,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div2Airport,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div2AirportID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div2AirportSeqID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div2WheelsOn,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div2TotalGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div2LongestGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div2WheelsOff,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div2TailNum,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div3Airport,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div3AirportID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div3AirportSeqID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div3WheelsOn,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div3TotalGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div3LongestGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div3WheelsOff,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div3TailNum,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div4Airport,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div4AirportID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div4AirportSeqID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div4WheelsOn,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div4TotalGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div4LongestGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div4WheelsOff,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div4TailNum,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div5Airport,string,post_outcome,Значение зависит от фактического выполнения рейса
+Div5AirportID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div5AirportSeqID,integer,post_outcome,Значение зависит от фактического выполнения рейса
+Div5WheelsOn,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div5TotalGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div5LongestGTime,decimal,post_outcome,Значение зависит от фактического выполнения рейса
+Div5WheelsOff,HHMM,post_outcome,Значение зависит от фактического выполнения рейса
+Div5TailNum,string,post_outcome,Значение зависит от фактического выполнения рейса

@@ -1,0 +1,34 @@
+Start 2023-01..2024-12: 24 ZIP, free=49358589952 B, floor=16106127360 B
+2023-01 rows=538837 exact_extra=0 key_extra=0 elapsed=61.549s
+2023-02 rows=502749 exact_extra=0 key_extra=0 elapsed=42.483s
+2023-03 rows=580322 exact_extra=0 key_extra=0 elapsed=37.235s
+2023-04 rows=561441 exact_extra=0 key_extra=0 elapsed=35.855s
+2023-05 rows=579958 exact_extra=0 key_extra=0 elapsed=51.464s
+2023-06 rows=577262 exact_extra=0 key_extra=0 elapsed=39.798s
+2023-07 rows=601866 exact_extra=0 key_extra=0 elapsed=38.776s
+2023-08 rows=602987 exact_extra=0 key_extra=0 elapsed=37.689s
+2023-09 rows=569338 exact_extra=0 key_extra=0 elapsed=37.183s
+2023-10 rows=598968 exact_extra=0 key_extra=0 elapsed=41.567s
+2023-11 rows=563777 exact_extra=0 key_extra=0 elapsed=44.263s
+2023-12 rows=570394 exact_extra=0 key_extra=0 elapsed=35.581s
+2024-01 rows=547271 exact_extra=0 key_extra=0 elapsed=33.739s
+2024-02 rows=519221 exact_extra=0 key_extra=0 elapsed=31.296s
+2024-03 rows=591767 exact_extra=0 key_extra=0 elapsed=36.849s
+2024-04 rows=582185 exact_extra=0 key_extra=0 elapsed=36.242s
+2024-05 rows=609743 exact_extra=0 key_extra=0 elapsed=35.538s
+2024-06 rows=611132 exact_extra=0 key_extra=0 elapsed=37.256s
+2024-07 rows=634613 exact_extra=0 key_extra=0 elapsed=37.722s
+2024-08 rows=619025 exact_extra=0 key_extra=0 elapsed=36.880s
+2024-09 rows=582622 exact_extra=0 key_extra=0 elapsed=34.941s
+2024-10 rows=615497 exact_extra=0 key_extra=0 elapsed=36.739s
+2024-11 rows=575404 exact_extra=0 key_extra=0 elapsed=40.192s
+2024-12 rows=590581 exact_extra=0 key_extra=0 elapsed=44.990s
+Monthly profiles complete; calculating aggregate tables
+Temporary CSV, profiles and Spark scratch removed
+PASS rows=13926960 eligible=13708650 elapsed=1112.819s
+
+pytest -q --durations=8
+32 passed in 65.58s
+Artifact audit: reconciliation by month and class, grouped totals, 109 field profiles, PNG/SVG dimensions and notebook outputs confirmed.
+PNG and SVG rendering: 9.338s
+Notebook executed: 4 code cells, 3 embedded figures, elapsed=4.387s
