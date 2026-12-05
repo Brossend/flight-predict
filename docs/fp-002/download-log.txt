@@ -1,0 +1,123 @@
+Control (2023-01)
+INFO 2023-01 source ZIP 27068766 B
+INFO Planned ZIP downloads: 27068766 B (0 missing lengths), reserve: 24696061952 B
+INFO 2023-01 progress 16777216/27068766 B
+INFO 2023-01 verified: ZIP=27068766 B CSV=243337180 B rows=538837 download=32.946s validation=8.044s
+INFO Complete: verified 1/1 months, 538837 rows, ZIP=27068766 B, CSV=243337180 B, elapsed=42.124s
+
+Preflight (2023-01 through 2024-12)
+INFO 2023-01 cached, SHA-256 verified
+INFO 2023-02 source ZIP 24730977 B
+INFO 2023-03 source ZIP 28954576 B
+INFO 2023-04 source ZIP 27994592 B
+INFO 2023-05 source ZIP 28333534 B
+INFO 2023-06 source ZIP 29075972 B
+INFO 2023-07 source ZIP 30208166 B
+INFO 2023-08 source ZIP 29539237 B
+INFO 2023-09 source ZIP 28047499 B
+INFO 2023-10 source ZIP 29452902 B
+INFO 2023-11 source ZIP 27573257 B
+INFO 2023-12 source ZIP 28818502 B
+INFO 2024-01 source ZIP 27573265 B
+INFO 2024-02 source ZIP 25086854 B
+INFO 2024-03 source ZIP 29313663 B
+INFO 2024-04 source ZIP 28540589 B
+INFO 2024-05 source ZIP 31139902 B
+INFO 2024-06 source ZIP 31226761 B
+INFO 2024-07 source ZIP 34427174 B
+INFO 2024-08 source ZIP 30854511 B
+INFO 2024-09 source ZIP 28433978 B
+INFO 2024-10 source ZIP 29418453 B
+INFO 2024-11 source ZIP 28149354 B
+INFO 2024-12 source ZIP 30150370 B
+INFO Planned ZIP downloads: 667044088 B (0 missing lengths), reserve: 24696061952 B
+INFO Plan: verified 1/24 months, 538837 rows, ZIP=27068766 B, CSV=243337180 B, elapsed=19.907s
+
+Download (2023-01 through 2024-12, 3 workers)
+INFO 2023-01 cached, SHA-256 verified
+INFO 2023-02 source ZIP 24730977 B
+INFO 2023-03 source ZIP 28954576 B
+INFO 2023-04 source ZIP 27994592 B
+INFO 2023-05 source ZIP 28333534 B
+INFO 2023-06 source ZIP 29075972 B
+INFO 2023-07 source ZIP 30208166 B
+INFO 2023-08 source ZIP 29539237 B
+INFO 2023-09 source ZIP 28047499 B
+INFO 2023-10 source ZIP 29452902 B
+INFO 2023-11 source ZIP 27573257 B
+INFO 2023-12 source ZIP 28818502 B
+INFO 2024-01 source ZIP 27573265 B
+INFO 2024-02 source ZIP 25086854 B
+INFO 2024-03 source ZIP 29313663 B
+INFO 2024-04 source ZIP 28540589 B
+INFO 2024-05 source ZIP 31139902 B
+INFO 2024-06 source ZIP 31226761 B
+INFO 2024-07 source ZIP 34427174 B
+INFO 2024-08 source ZIP 30854511 B
+INFO 2024-09 source ZIP 28433978 B
+INFO 2024-10 source ZIP 29418453 B
+INFO 2024-11 source ZIP 28149354 B
+INFO 2024-12 source ZIP 30150370 B
+INFO Planned ZIP downloads: 667044088 B (0 missing lengths), reserve: 24698159104 B
+INFO 2023-02 verified: ZIP=24730977 B CSV=226716225 B rows=502749 download=30.668s validation=21.128s
+INFO 2023-04 verified: ZIP=27994592 B CSV=253747038 B rows=561441 download=34.303s validation=25.140s
+INFO 2023-03 verified: ZIP=28954576 B CSV=262501619 B rows=580322 download=36.352s validation=24.592s
+INFO 2023-05 verified: ZIP=28333534 B CSV=261941056 B rows=579958 download=40.482s validation=33.255s
+INFO 2023-06 verified: ZIP=29075972 B CSV=261294258 B rows=577262 download=40.456s validation=33.811s
+INFO 2023-07 verified: ZIP=30208166 B CSV=272552351 B rows=601866 download=42.013s validation=33.366s
+INFO 2023-09 verified: ZIP=28047499 B CSV=257034132 B rows=569338 download=39.642s validation=32.827s
+INFO 2023-08 verified: ZIP=29539237 B CSV=272521635 B rows=602987 download=40.657s validation=33.904s
+INFO 2023-10 verified: ZIP=29452902 B CSV=270920278 B rows=598968 download=40.961s validation=33.807s
+INFO 2023-11 verified: ZIP=27573257 B CSV=254852138 B rows=563777 download=34.144s validation=35.226s
+INFO 2024-01 verified: ZIP=27573265 B CSV=246830488 B rows=547271 download=39.314s validation=37.188s
+INFO 2023-12 verified: ZIP=28818502 B CSV=258033353 B rows=570394 download=41.449s validation=36.552s
+INFO 2024-02 verified: ZIP=25086854 B CSV=234405431 B rows=519221 download=31.233s validation=39.247s
+INFO 2024-04 verified: ZIP=28540589 B CSV=263178177 B rows=582185 download=40.306s validation=43.669s
+INFO 2024-03 verified: ZIP=29313663 B CSV=267667796 B rows=591767 download=40.823s validation=43.715s
+INFO 2024-06 verified: ZIP=31226761 B CSV=276835835 B rows=611132 download=43.033s validation=31.481s
+INFO 2024-05 verified: ZIP=31139902 B CSV=276385363 B rows=609743 download=43.264s validation=31.377s
+INFO 2024-07 verified: ZIP=34427174 B CSV=287485513 B rows=634613 download=42.194s validation=33.065s
+INFO 2024-08 verified: ZIP=30854511 B CSV=279954110 B rows=619025 download=37.656s validation=29.000s
+INFO 2024-09 verified: ZIP=28433978 B CSV=262990818 B rows=582622 download=40.147s validation=28.942s
+INFO 2024-10 verified: ZIP=29418453 B CSV=277978726 B rows=615497 download=39.471s validation=29.661s
+INFO 2024-12 verified: ZIP=30150370 B CSV=267887743 B rows=590581 download=37.343s validation=16.586s
+INFO 2024-11 verified: ZIP=28149354 B CSV=260287863 B rows=575404 download=39.968s validation=15.630s
+INFO Complete: verified 24/24 months, 13926960 rows, ZIP=694112854 B, CSV=6297339126 B, elapsed=595.549s
+
+Repeat (all archives already present)
+INFO 2023-01 cached, SHA-256 verified
+INFO 2023-02 cached, SHA-256 verified
+INFO 2023-03 cached, SHA-256 verified
+INFO 2023-04 cached, SHA-256 verified
+INFO 2023-05 cached, SHA-256 verified
+INFO 2023-06 cached, SHA-256 verified
+INFO 2023-07 cached, SHA-256 verified
+INFO 2023-08 cached, SHA-256 verified
+INFO 2023-09 cached, SHA-256 verified
+INFO 2023-10 cached, SHA-256 verified
+INFO 2023-11 cached, SHA-256 verified
+INFO 2023-12 cached, SHA-256 verified
+INFO 2024-01 cached, SHA-256 verified
+INFO 2024-02 cached, SHA-256 verified
+INFO 2024-03 cached, SHA-256 verified
+INFO 2024-04 cached, SHA-256 verified
+INFO 2024-05 cached, SHA-256 verified
+INFO 2024-06 cached, SHA-256 verified
+INFO 2024-07 cached, SHA-256 verified
+INFO 2024-08 cached, SHA-256 verified
+INFO 2024-09 cached, SHA-256 verified
+INFO 2024-10 cached, SHA-256 verified
+INFO 2024-11 cached, SHA-256 verified
+INFO 2024-12 cached, SHA-256 verified
+INFO Complete: verified 24/24 months, 13926960 rows, ZIP=694112854 B, CSV=6297339126 B, elapsed=8.137s
+
+pytest -q --durations=6
+........................                                                 [100%]
+============================= slowest 6 durations ==============================
+38.10s call     tests/test_smoke.py::test_smoke_checks_snappy_parquet_and_removes_work_files
+0.02s call     tests/test_ingestion.py::test_ingestion_retries_then_reuses_verified_archive
+0.02s call     tests/test_ingestion.py::test_parallel_batch_preserves_verified_months_when_one_archive_fails
+0.01s call     tests/test_ingestion.py::test_short_response_is_retried_without_publishing_partial_file
+0.01s call     tests/test_ingestion.py::test_bad_zip_does_not_publish_archive
+0.01s setup    tests/test_ingestion.py::test_http_404_is_not_retried
+24 passed in 39.42s
