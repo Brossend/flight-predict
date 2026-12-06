@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "date": "2026-12-06",
+  "pytest": {
+    "command": "python -m pytest -q",
+    "passed": 90,
+    "duration_seconds": 206.95,
+    "environment": "isolated WSL2 checkout with restored fp007-v1 bundle",
+    "regression_cases_added": 3
+  },
+  "pipeline": {
+    "plan": {
+      "status": "PASS",
+      "skipped_count": 9,
+      "run_count": 0,
+      "blocked_count": 0
+    },
+    "verify": {
+      "status": "PASS",
+      "checked_groups": [
+        "bronze",
+        "eda",
+        "silver",
+        "gold",
+        "training",
+        "validation",
+        "release_lock",
+        "test_evaluation"
+      ],
+      "bronze_sha256": true
+    },
+    "run": {
+      "status": "SUCCESS",
+      "run_id": "run-20261206T124711Z-168ad0",
+      "config_fingerprint": "a96ac445dbe420534de91a2ae204b5c628d0c137a629e09924f9e2609f9bab20",
+      "started_at": "2026-12-06T12:47:11.257645+00:00",
+      "finished_at": "2026-12-06T12:47:33.016329+00:00",
+      "stages": {
+        "ingestion": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        },
+        "eda": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        },
+        "etl": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        },
+        "features": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        },
+        "training": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        },
+        "validation": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        },
+        "release_lock": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        },
+        "test_evaluation": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        },
+        "release_verification": {
+          "status": "SKIPPED",
+          "skip_reason": "verified_artifacts_and_config"
+        }
+      },
+      "executed_count": 0
+    },
+    "monitor": {
+      "status": "PASS",
+      "silver_rows": 13926960,
+      "eligible_rows": 13708650,
+      "splits": [
+        "train",
+        "validation",
+        "test"
+      ],
+      "engineering_alerts": [
+        "IMPUTED_DURATION_UNDERREPRESENTED"
+      ]
+    }
+  },
+  "inference": {
+    "single": "PASS",
+    "batch": "PASS",
+    "score_from_restored_package_delta": 0.0,
+    "verification_source": "release_verification.json"
+  },
+  "dashboard": {
+    "status": "PASS",
+    "browser": "Chromium 145.0.7632.6",
+    "mechanism": "Playwright",
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "checks": [
+      "Обзор: реальные KPI, графики, Spark ещё не запущен",
+      "Аналитика: год, разрез аэропорта и отдельные вкладки распределений",
+      "Качество: модели, слайдер validation, неизменный рабочий порог, калибровка",
+      "Единичный прогноз, исходный порог, невалидный ввод и все пять предупреждений",
+      "Холодный и прогретый прогнозы и CSV переиспользуют одну JVM",
+      "CSV: две валидные записи, ошибка третьей, предупреждения и скачивание",
+      "DAG, локальный статус, исторические агрегаты и предупреждения сессии",
+      "Все пять разделов при 1920×1080 и 1366×768"
+    ],
+    "page_errors": [],
+    "critical_server_errors": [],
+    "screenshots": [
+      "01-overview.png",
+      "02-flight-analytics.png",
+      "03-model-comparison.png",
+      "04-threshold-analysis.png",
+      "05-prediction-result.png",
+      "06-prediction-warning.png",
+      "07-batch-prediction.png",
+      "08-pipeline.png",
+      "09-monitoring.png"
+    ]
+  },
+  "notebook": {
+    "status": "PASS",
+    "code_cells_executed": 3,
+    "preview_inspected": true
+  },
+  "real_data_recomputed": false,
+  "real_models_retrained": false
+}

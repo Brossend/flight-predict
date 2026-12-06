@@ -14,7 +14,8 @@ from pyspark.sql import Row, SparkSession, functions as F
 from pyspark.sql.types import DateType, DoubleType, IntegerType, StringType, StructField, StructType
 
 from flight_predict.features import ALLOWLIST
-from flight_predict.release import CLASSIFICATION_RULE, load_and_verify_release
+from flight_predict.model_registry import read_json
+from flight_predict.release import CLASSIFICATION_RULE, RELEASE_ID, load_and_verify_release, verify_inference_files
 from flight_predict.spark import SparkConfig, create_local_session
 from flight_predict.training_metrics import classify
 
@@ -285,6 +286,8 @@ def main() -> None:
     parser.add_argument("--release", type=Path, default=Path("artifacts/releases/fp007-v1/release_manifest.json"))
     parser.add_argument("--gold", type=Path, default=Path("data/processed/ml_ready"))
     parser.add_argument("--models", type=Path, default=Path("artifacts/models"))
+    parser.add_argument("--gold-metadata", type=Path, default=Path("docs/fp-005/feature_manifest.json"))
+    parser.add_argument("--trusted-checkpoint", type=Path, default=Path("configs/fp007_v1_trusted.json"))
     parser.add_argument("--flight-date", required=True, help="Scheduled flight date YYYY-MM-DD")
     parser.add_argument("--carrier", help="Reporting_Airline code")
     parser.add_argument("--origin", help="Origin IATA code")
@@ -295,6 +298,26 @@ def main() -> None:
     parser.add_argument("--duration", type=float, default=None, help="Scheduled duration CRSElapsedTime in minutes")
     args = parser.parse_args()
 
+    record = {
+        "FlightDate": args.flight_date,
+        "Reporting_Airline": args.carrier,
+        "Origin": args.origin,
+        "Dest": args.dest,
+        "CRSDepTime": args.dep_time,
+        "CRSArrTime": args.arr_time,
+        "Distance": args.distance,
+        "CRSElapsedTime": args.duration,
+    }
+    try:
+        normalize_flight_record(record)
+        if args.release.parent.name == RELEASE_ID or read_json(args.release).get("release_id") == RELEASE_ID:
+            verify_inference_files(
+                args.release, gold_path=args.gold, models_root=args.models,
+                gold_metadata=args.gold_metadata, trusted_checkpoint=args.trusted_checkpoint,
+            )
+    except (OSError, ValueError, KeyError) as error:
+        parser.error(str(error))
+
     spark = create_local_session(SparkConfig.from_env())
     try:
         service = FlightPredictionService.from_release(
@@ -303,16 +326,7 @@ def main() -> None:
             gold_path=args.gold,
             models_root=args.models,
         )
-        result = service.predict_one({
-            "FlightDate": args.flight_date,
-            "Reporting_Airline": args.carrier,
-            "Origin": args.origin,
-            "Dest": args.dest,
-            "CRSDepTime": args.dep_time,
-            "CRSArrTime": args.arr_time,
-            "Distance": args.distance,
-            "CRSElapsedTime": args.duration,
-        })
+        result = service.predict_one(record)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     finally:
         spark.stop()

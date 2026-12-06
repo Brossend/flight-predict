@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "test_environment": "fresh git archive of 4215f6c overlaid with FP-011.1 source and test changes, isolated WSL2 runtime",
+  "setup": {
+    "command": "bash scripts/setup-wsl.sh",
+    "status": "PASS",
+    "python": "3.11.18",
+    "java": "Temurin 17.0.21.1+2",
+    "dependency_check_packages": 81
+  },
+  "smoke": {
+    "status": "PASS",
+    "spark": "4.1.4",
+    "rows": 3,
+    "codec": "SNAPPY",
+    "seconds": 16.22
+  },
+  "cli_help": {
+    "status": "PASS",
+    "modules": [
+      "ingestion",
+      "eda",
+      "etl",
+      "gold",
+      "train",
+      "evaluate",
+      "inference",
+      "pipeline",
+      "portable"
+    ]
+  },
+  "without_local_models": {
+    "status": "PASS",
+    "pages": [
+      "Обзор проекта",
+      "Аналитика рейсов",
+      "Качество моделей",
+      "ML Pipeline",
+      "Прогнозирование"
+    ],
+    "fallback": "published FP-008",
+    "spark_started": false,
+    "missing_model_message": "Релиз fp007-v1 недоступен. Восстановите проверенные файлы релиза, модели LR и препроцессора из локальных артефактов FP-005–FP-007. В WSL запустите bash scripts/dashboard-wsl.sh, затем повторите проверку."
+  },
+  "with_restored_release": {
+    "status": "PASS",
+    "browser": "Chromium 145.0.7632.6",
+    "mechanism": "Playwright",
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "checks": [
+      "Обзор: реальные KPI, графики, Spark ещё не запущен",
+      "Аналитика: год, разрез аэропорта и отдельные вкладки распределений",
+      "Качество: модели, слайдер validation, неизменный рабочий порог, калибровка",
+      "Единичный прогноз, исходный порог, невалидный ввод и все пять предупреждений",
+      "Холодный и прогретый прогнозы и CSV переиспользуют одну JVM",
+      "CSV: две валидные записи, ошибка третьей, предупреждения и скачивание",
+      "DAG, локальный статус, исторические агрегаты и предупреждения сессии",
+      "Все пять разделов при 1920×1080 и 1366×768"
+    ],
+    "page_errors": [],
+    "critical_server_errors": [],
+    "screenshots": [
+      "01-overview.png",
+      "02-flight-analytics.png",
+      "03-model-comparison.png",
+      "04-threshold-analysis.png",
+      "05-prediction-result.png",
+      "06-prediction-warning.png",
+      "07-batch-prediction.png",
+      "08-pipeline.png",
+      "09-monitoring.png"
+    ]
+  },
+  "windows_checkout": {
+    "core_autocrlf": true,
+    "prior_test_metrics_sha256": "b4acf9eb59329a204669517699f7ab9e5dcbabe5a6e050aec407402822db4e1a",
+    "fixed_test_metrics_sha256": "87ba524ae4d8d3cd835b6a23466187542d6283621dd6b36abcb4da4dad6f57a2",
+    "fix": "docs/fp-007/test_metrics.json forces LF in .gitattributes"
+  },
+  "recovery_mode": {
+    "bundle_contains_dataset_partitions": false,
+    "requires_build_from_raw": false,
+    "accepted_scores_tolerance": 1e-09
+  },
+  "original_computations": {
+    "recipe": "../FP-002.md through ../FP-007.md",
+    "full_dataset_reprocessed": false,
+    "real_models_retrained": false,
+    "raw_archives_redownloaded": false
+  },
+  "notebook": {
+    "status": "PASS",
+    "path": "notebooks/10_datasphere_release_check.ipynb",
+    "executed_code_cells": 3,
+    "checked_in_browser_preview": true,
+    "environment": "local Spark 4.1.4",
+    "datasphere_execution": "pending_access"
+  }
+}

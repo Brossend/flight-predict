@@ -1,19 +1,16 @@
 """Lazily reuse one verified inference service per Streamlit process."""
 
-import hashlib
 import logging
 import time
 from threading import RLock
 
 import streamlit as st
 
-from flight_predict.features import fingerprint
 from flight_predict.inference import FlightPredictionService
-from flight_predict.model_registry import model_files
-from flight_predict.release import compute_release_fingerprint
+from flight_predict.release import verify_inference_files
 from flight_predict.spark import SparkConfig, create_local_session
 
-from dashboard.services.artifacts import GOLD, LOCAL_RELEASE, MODELS, RELEASE, read, report
+from dashboard.services.artifacts import GOLD, LOCAL_RELEASE, MODELS, ROOT, report
 
 LOGGER = logging.getLogger(__name__)
 
@@ -23,21 +20,13 @@ class InferenceError(RuntimeError):
 
 
 def verify_files():
-    trusted = read("configs/fp007_v1_trusted.json")
-    manifest = read(LOCAL_RELEASE)
-    digest = hashlib.sha256(LOCAL_RELEASE.read_bytes()).hexdigest()
-    if (manifest["release_id"] != RELEASE or digest != trusted["release_manifest_sha256"]
-            or compute_release_fingerprint(manifest) != trusted["config_fingerprint"]
-            or manifest != report(7, "release_manifest.json")):
-        raise ValueError("Release differs from the accepted checkpoint")
-    gold = report(5, "feature_manifest.json")
-    if fingerprint(gold) != manifest["gold_fingerprint"]:
-        raise ValueError("Gold manifest differs from the accepted checkpoint")
-    files = model_files(GOLD / "_preprocessor")
-    if {name: file["sha256"] for name, file in files.items()} != gold["pipeline_files"]:
-        raise ValueError("Preprocessor inventory differs")
-    if model_files(MODELS / "lr" / "model") != manifest["model_files"]:
-        raise ValueError("Model inventory differs")
+    manifest = verify_inference_files(
+        LOCAL_RELEASE, gold_path=GOLD, models_root=MODELS,
+        gold_metadata=ROOT / "docs/fp-005/feature_manifest.json",
+        trusted_checkpoint=ROOT / "configs/fp007_v1_trusted.json",
+    )
+    if manifest != report(7, "release_manifest.json"):
+        raise ValueError("Published release differs from the accepted checkpoint")
     return manifest
 
 

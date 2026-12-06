@@ -334,15 +334,42 @@ def test_trusted_checkpoint_and_simultaneous_tamper_detection(tmp_path):
         verify_test_report_integrity_receipt(copy_rel, copy_metrics, manifest, trusted_checkpoint=trusted)
 
 
-def test_material_config_change_invalidates_skip():
-    base_cfg = resolve_pipeline_config(Path("configs/pipeline.json"))
-    # Baseline passes on real training & validation artifacts.
+def test_material_config_change_invalidates_skip(tmp_path):
+    models = tmp_path / "models"
+    training = tmp_path / "training"
+    paths = {"models_dir": models, "training_report": training}
+    base_cfg = resolve_pipeline_config(path_overrides=paths)
+    validation = json.loads(
+        (base_cfg.path("evaluation_report") / "validation_metrics.json").read_text(encoding="utf-8"),
+    )
+    training.mkdir()
+    records = []
+    for model_id in ("dummy", "lr"):
+        directory = models / model_id
+        directory.mkdir(parents=True)
+        if model_id == "lr":
+            (directory / "model").mkdir()
+            (directory / "model" / "fixture").write_bytes(b"model payload for checksum verification")
+        record = {
+            "id": model_id, "algorithm": model_id, "files": model_files(directory / "model"),
+            "auc_bins": base_cfg.training_config["auc_bins"],
+            "threshold": base_cfg.training_config["threshold"],
+            "parameters": base_cfg.training_config["lr"] if model_id == "lr" else {},
+            "metrics": {"pr_auc": validation["pr_auc"]},
+        }
+        _write_json(directory / "experiment.json", record)
+        _write_json(directory / "evaluation.json", record["metrics"])
+        records.append(record)
+    _write_json(models / "model_registry.json", {"experiments": records})
+    _write_json(training / "model_manifest.json", {item["id"]: {"files": item["files"]} for item in records})
+
     training_info = verify_training(base_cfg)
     verify_validation(base_cfg, training_info)
 
     # Changing material training parameter (regParam) must fail verify_training even if files exist.
     changed_lr_cfg = resolve_pipeline_config(
         Path("configs/pipeline.json"),
+        path_overrides=paths,
         config_overrides={"training_config": {**base_cfg.training_config, "lr": {**base_cfg.training_config["lr"], "regParam": 0.05}}},
     )
     with pytest.raises(ValueError, match="regParam"):
@@ -351,6 +378,7 @@ def test_material_config_change_invalidates_skip():
     # Changing material validation rule must fail verify_validation even if files exist.
     changed_rule_cfg = resolve_pipeline_config(
         Path("configs/pipeline.json"),
+        path_overrides=paths,
         config_overrides={"threshold_selection_rule": "max balanced_accuracy"},
     )
     with pytest.raises(ValueError, match="threshold_selection_rule"):

@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 from pathlib import Path
 
+from flight_predict.etl import _file_sha256
 from flight_predict.features import VERSION, Preprocessor, fingerprint
 from flight_predict.gold import PREPROCESSOR
 from flight_predict.ingestion import _write_json
@@ -31,6 +32,31 @@ def compute_release_fingerprint(manifest: dict) -> str:
     """Compute canonical SHA-256 over all locked release manifest fields."""
     payload = {key: value for key, value in manifest.items() if key != "config_fingerprint"}
     return fingerprint(payload)
+
+
+def verify_inference_files(
+    release_path: Path, *, gold_path: Path, models_root: Path,
+    gold_metadata: Path, trusted_checkpoint: Path,
+) -> dict:
+    """Verify the accepted inference payload without reading Gold data partitions."""
+    trusted = read_json(trusted_checkpoint)
+    manifest = read_json(release_path)
+    if (
+        trusted.get("release_id") != RELEASE_ID or manifest.get("release_id") != RELEASE_ID
+        or _file_sha256(release_path) != trusted.get("release_manifest_sha256")
+        or compute_release_fingerprint(manifest) != trusted.get("config_fingerprint")
+        or manifest.get("config_fingerprint") != trusted.get("config_fingerprint")
+    ):
+        raise ValueError("Release differs from the accepted checkpoint")
+    gold = read_json(gold_metadata)
+    if fingerprint(gold) != manifest["gold_fingerprint"]:
+        raise ValueError("Gold manifest differs from the accepted checkpoint")
+    files = model_files(gold_path / PREPROCESSOR)
+    if {name: file["sha256"] for name, file in files.items()} != gold["pipeline_files"]:
+        raise ValueError("Preprocessor inventory differs")
+    if model_files(models_root / manifest["fp006_experiment_id"] / "model") != manifest["model_files"]:
+        raise ValueError("Model inventory differs")
+    return manifest
 
 
 def create_release_manifest(

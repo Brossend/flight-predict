@@ -1,0 +1,38 @@
+{
+  "stage": "FP-011.1",
+  "status": "PASS",
+  "review_status": "pending_technical_review",
+  "date": "2026-12-06",
+  "base_commit": "4215f6ccb54aec816013e5779f3f4ad57cd113bb",
+  "release": {
+    "id": "fp007-v1",
+    "threshold": 0.225,
+    "unchanged": true,
+    "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c"
+  },
+  "archive": {
+    "local_path": "artifacts/fp010-local/fp007-v1-portable.zip",
+    "bytes": 31916,
+    "sha256": "cee291c413e5fb6e915a98e89e4eb48cc98527b9597c7264518dd5c7fd999e59"
+  },
+  "restoration": {
+    "status": "PASS",
+    "score_tolerance": 1e-09,
+    "maximum_absolute_delta": 0,
+    "scored_cases": 5,
+    "rejected_cases": 3
+  },
+  "pytest": {
+    "passed": 90,
+    "seconds": 206.95
+  },
+  "pipeline": {
+    "plan": "PASS",
+    "verify": "PASS",
+    "run": "SUCCESS",
+    "skipped": 9,
+    "executed": 0
+  },
+  "fp010_status": "pending_university_organization_access",
+  "cloud_resources_created": false
+}

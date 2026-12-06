@@ -1,0 +1,383 @@
+{
+  "date": "2026-12-06",
+  "scope": {
+    "source": "docs/fp-002/manifest.json",
+    "value": "US BTS Reporting Carrier, 2023-01 to 2024-12"
+  },
+  "bronze": {
+    "sources": [
+      "docs/fp-002/manifest.json",
+      "docs/fp-004/summary.json"
+    ],
+    "values": {
+      "files": 24,
+      "rows": 13926960,
+      "zip_bytes": 694112854,
+      "expanded_csv_bytes": 6297339126
+    }
+  },
+  "silver": {
+    "source": "docs/fp-004/summary.json",
+    "values": {
+      "rows": 13926960,
+      "parquet_bytes": 486095011,
+      "file_count": 24,
+      "named_source_fields": 109,
+      "technical_fields": 11,
+      "elapsed_seconds": 1324.356,
+      "partition_times_seconds": {
+        "extraction_seconds": 60.963,
+        "write_seconds": 1036.979,
+        "validation_seconds": 68.084,
+        "elapsed_seconds": 1309.589
+      }
+    }
+  },
+  "gold": {
+    "source": "docs/fp-005/summary.json",
+    "values": {
+      "rows": 13708650,
+      "parquet_bytes": 235052527,
+      "files": 24,
+      "dimension": 110,
+      "numeric_components": 17,
+      "categorical_components": 93,
+      "sparse_share": 1.0,
+      "mean_nnz": 19.049451477716623
+    }
+  },
+  "splits": {
+    "source": "docs/fp-005/split_statistics.csv",
+    "values": [
+      {
+        "split": "train",
+        "first_date": "2023-01-01",
+        "last_date": "2023-12-31",
+        "rows": 6743403,
+        "positive": 1386699,
+        "negative": 5356704,
+        "imputed": 1,
+        "dimension": 110,
+        "positive_share": 0.20563786562956418
+      },
+      {
+        "split": "validation",
+        "first_date": "2024-01-01",
+        "last_date": "2024-06-30",
+        "rows": 3403465,
+        "positive": 748647,
+        "negative": 2654818,
+        "imputed": 0,
+        "dimension": 110,
+        "positive_share": 0.21996612276018704
+      },
+      {
+        "split": "test",
+        "first_date": "2024-07-01",
+        "last_date": "2024-12-31",
+        "rows": 3561782,
+        "positive": 701319,
+        "negative": 2860463,
+        "imputed": 0,
+        "dimension": 110,
+        "positive_share": 0.1969011579035438
+      }
+    ]
+  },
+  "storage_comparison": {
+    "source": "docs/fp-004/summary.json",
+    "values": {
+      "silver_reduction_vs_expanded_csv": 0.9228094594758212,
+      "silver_reduction_vs_zip": 0.2996887923934053
+    }
+  },
+  "spark_benchmarks": {
+    "source": "docs/fp-004/benchmark_summary.json",
+    "values": {
+      "format_month": "2023-01",
+      "format_rows": 538837,
+      "format_columns": [
+        "FlightDate",
+        "Reporting_Airline",
+        "Origin",
+        "Dest",
+        "Flight_Number_Reporting_Airline",
+        "ArrDelay",
+        "ArrDel15",
+        "year",
+        "month"
+      ],
+      "csv_to_parquet_speedup": {
+        "volume": 2.9575786572938854,
+        "carriers_atl": 2.786722414159155,
+        "delay_rate": 3.322016752316595,
+        "airport_codes": 3.9121139497095276
+      },
+      "partition_comparison_months": [
+        "2023-01",
+        "2023-02",
+        "2024-01"
+      ],
+      "partition_speedup": {
+        "month": 1.1345638922121575,
+        "year": 1.5046219192197554,
+        "all": 0.8920556338124478
+      },
+      "partition_month_selected_files": {
+        "flat": 3,
+        "partitioned": 1
+      },
+      "cache": {
+        "materialization_seconds": 2.814796,
+        "uncached_median_seconds": 0.247722,
+        "cached_median_seconds": 0.320273,
+        "speedup": 0.7734713822270376,
+        "break_even_repetitions": null
+      }
+    }
+  },
+  "model_comparison": {
+    "source": "docs/fp-006/validation_metrics.csv",
+    "values": [
+      {
+        "id": "dummy",
+        "roc_auc": 0.5,
+        "pr_auc": 0.21996612276018704,
+        "brier": 0.17178632654596881,
+        "threshold": 0.5
+      },
+      {
+        "id": "lr",
+        "roc_auc": 0.6432480221082253,
+        "pr_auc": 0.32283650217367704,
+        "brier": 0.1642190731506077,
+        "threshold": 0.5
+      },
+      {
+        "id": "gbt",
+        "roc_auc": 0.6306384146111488,
+        "pr_auc": 0.3114918876054498,
+        "brier": 0.16568669972630753,
+        "threshold": 0.5
+      },
+      {
+        "id": "gbt_pilot",
+        "roc_auc": 0.6307673803196805,
+        "pr_auc": 0.31147089598913236,
+        "brier": 0.16562060867511993,
+        "threshold": 0.5
+      }
+    ]
+  },
+  "training": {
+    "source": "docs/fp-006/experiment_results.csv",
+    "values": [
+      {
+        "id": "dummy",
+        "role": "comparison",
+        "train_rows": 6743403,
+        "model_bytes": 0,
+        "fit_seconds": 0.0,
+        "elapsed_seconds": 34.2113729
+      },
+      {
+        "id": "lr",
+        "role": "comparison",
+        "train_rows": 6743403,
+        "model_bytes": 6268,
+        "fit_seconds": 95.600722221,
+        "elapsed_seconds": 273.157303884
+      },
+      {
+        "id": "gbt",
+        "role": "comparison",
+        "train_rows": 6743403,
+        "model_bytes": 16140,
+        "fit_seconds": 516.0769953209999,
+        "elapsed_seconds": 589.6167305469999
+      },
+      {
+        "id": "gbt_pilot",
+        "role": "pilot",
+        "train_rows": 150000,
+        "model_bytes": 15953,
+        "fit_seconds": 13.201842380000016,
+        "elapsed_seconds": 132.555857695
+      }
+    ]
+  },
+  "accepted_release": {
+    "source": "docs/fp-007/release_manifest.json",
+    "values": {
+      "release_id": "fp007-v1",
+      "algorithm": "Logistic Regression",
+      "threshold": 0.225,
+      "classification_rule": "score > threshold",
+      "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
+      "feature_dimension": 110,
+      "spark_version": "4.1.4",
+      "model_bytes": 6268
+    }
+  },
+  "validation": {
+    "source": "docs/fp-007/validation_metrics.json",
+    "values": {
+      "rows": 3403465,
+      "threshold": 0.225,
+      "roc_auc": 0.6432484281732599,
+      "pr_auc": 0.3228364997806516,
+      "brier": 0.1642190731506039,
+      "ece": 0.010663008031569679,
+      "precision": 0.2993664542239537,
+      "recall": 0.6343283283042609,
+      "f1": 0.40676380764185377,
+      "accuracy": 0.5930085956517843,
+      "balanced_accuracy": 0.6078424705369749,
+      "tp": 474888,
+      "fp": 1111422,
+      "tn": 1543396,
+      "fn": 273759
+    }
+  },
+  "test": {
+    "source": "docs/fp-007/test_metrics.json",
+    "values": {
+      "rows": 3561782,
+      "threshold": 0.225,
+      "roc_auc": 0.6466303865517365,
+      "pr_auc": 0.31179421563110454,
+      "brier": 0.15099243521322933,
+      "ece": 0.0109703332046799,
+      "precision": 0.3082974445161387,
+      "recall": 0.46872250716150565,
+      "f1": 0.37194913935759444,
+      "accuracy": 0.6883225868399582,
+      "balanced_accuracy": 0.6054429630802289,
+      "tp": 328724,
+      "fp": 737532,
+      "tn": 2122931,
+      "fn": 372595
+    }
+  },
+  "resources": {
+    "etl": {
+      "source": "docs/fp-004/resource_metrics.json",
+      "values": {
+        "peak_jvm_rss_bytes": 1608146944,
+        "peak_python_rss_bytes": 108490752,
+        "peak_scratch_bytes": 1593003156
+      }
+    },
+    "gold": {
+      "source": "docs/fp-005/resource_metrics.json",
+      "values": {
+        "peak_jvm_rss_bytes": 2832977920,
+        "peak_python_rss_bytes": 107122688,
+        "fit_seconds": 53.252
+      }
+    },
+    "models": {
+      "source": "docs/fp-006/resource_metrics.json",
+      "values": {
+        "dummy": {
+          "peak_jvm_rss_bytes": 1172631552,
+          "peak_python_rss_bytes": 104611840
+        },
+        "lr": {
+          "peak_jvm_rss_bytes": 2802331648,
+          "peak_python_rss_bytes": 106708992
+        },
+        "gbt": {
+          "peak_jvm_rss_bytes": 3849801728,
+          "peak_python_rss_bytes": 107929600
+        },
+        "gbt_pilot": {
+          "peak_jvm_rss_bytes": 2202275840,
+          "peak_python_rss_bytes": 105783296
+        }
+      }
+    }
+  },
+  "inference_performance": {
+    "source": "docs/fp-009/performance_metrics.json",
+    "values": {
+      "first_prediction_server": {
+        "verification_seconds": 1.493,
+        "spark_init_seconds": 6.083,
+        "release_and_components_load_seconds": 15.84,
+        "inference_seconds": 4.326
+      },
+      "browser_first_prediction_seconds": 28.11764874800008,
+      "warm_prediction_server_median_seconds": 1.687,
+      "batch_server": {
+        "valid_rows": 2,
+        "invalid_rows": 1,
+        "inference_seconds": 1.713
+      },
+      "rss_mib": {
+        "analytics": {
+          "python_rss_mib": 188.7265625,
+          "jvm_rss_mib": 0.0
+        },
+        "warm": {
+          "python_rss_mib": 205.42578125,
+          "jvm_rss_mib": 564.28125
+        },
+        "peak_samples": {
+          "python_rss_mib": 206.05078125,
+          "jvm_rss_mib": 679.80859375
+        }
+      }
+    }
+  },
+  "automation": {
+    "source": "docs/fp-011/final_test_results.json",
+    "run_id": "run-20261206T124711Z-168ad0",
+    "verify_status": "PASS",
+    "skipped_count": 9,
+    "stages": {
+      "ingestion": "SKIPPED",
+      "eda": "SKIPPED",
+      "etl": "SKIPPED",
+      "features": "SKIPPED",
+      "training": "SKIPPED",
+      "validation": "SKIPPED",
+      "release_lock": "SKIPPED",
+      "test_evaluation": "SKIPPED",
+      "release_verification": "SKIPPED"
+    },
+    "historical_recovery_source": "docs/fp-008/recovery_test.json"
+  },
+  "testing_source": "docs/fp-011/final_test_results.json",
+  "technology": {
+    "sources": [
+      "requirements.txt",
+      "scripts/setup-wsl.sh",
+      "dashboard/requirements.txt"
+    ],
+    "values": [
+      "Python 3.11.18",
+      "Temurin 17.0.21.1+2",
+      "Spark 4.1.4",
+      "Parquet/Snappy",
+      "Streamlit 1.56.0",
+      "Plotly 6.6.0",
+      "pytest 9.2.0"
+    ]
+  },
+  "limitations": {
+    "sources": [
+      "docs/FP-005.md",
+      "docs/FP-007.md",
+      "docs/FP-009.md",
+      "docs/FP-011.md"
+    ],
+    "values": [
+      "BTS 2023–2024, состоявшиеся рейсы",
+      "Плановый вход без оперативной погоды и обстановки",
+      "Единственная импутация длительности в train",
+      "Ограниченная гранулярность опубликованных агрегатов",
+      "Yandex Cloud ожидает доступа"
+    ]
+  }
+}
