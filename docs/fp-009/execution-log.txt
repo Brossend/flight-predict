@@ -1,0 +1,33 @@
+FP-009 · Проверки 6 декабря 2026 года · Екатеринбург
+
+Исходный коммит main и origin/main до начала работ
+2c58c47cc7c2cca3dbba52910bf002c46434cba6
+
+Зависимости UI и браузерных проверок установлены в проектной среде Ubuntu WSL2.
+uv pip check · Checked 81 packages. All installed packages are compatible.
+Среда Chromium потребовала libnspr4 и libnss3. Системные библиотеки установлены из Ubuntu.
+Первая проверка сбора браузерных таймингов выявила раннее считывание виджетов при rerun.
+В окончательном прогоне проверялась свежая выдача каждого запроса и завершение рендера.
+
+bash scripts/dashboard-wsl.sh
+GET http://127.0.0.1:8501/_stcore/health · ok
+HTTP-готовность · 1,191 с
+
+PYTHONPATH=. python scripts/check_dashboard_browser.py --runtime-evidence <runtime-evidence>
+Browser checks passed: 8
+Chromium 145.0.7632.6 · 1920×1080 и 1366×768
+Критические ошибки страницы и приложения · 0
+Скриншоты · 9 PNG, каждый 1920×1080
+
+python -m flight_predict.inference --flight-date 2024-07-12 --carrier AA --origin JFK --dest LAX --dep-time 0800 --arr-time 1115 --distance 2475 --duration 375
+CLI parity and release invariants: PASS
+UI · score 0,171678, prediction 0, рабочий порог 0,225
+CLI и CSV · score 0,17167808633143455, prediction 0, разница score 0
+CSV · 2 прогноза, 1 ошибка ввода, 1 прогноз с предупреждениями
+Проверка файлов релиза и препроцессора до и после · PASS
+Отпечаток · a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c
+
+python -m pytest -q
+........................................................................ [ 82%]
+...............                                                          [100%]
+87 passed in 190.59s (0:03:10)

@@ -1,0 +1,42 @@
+{
+  "stage": "FP-009",
+  "status": "PASS",
+  "review_status": "pending_technical_review",
+  "date": "2026-12-06",
+  "base_commit": "2c58c47cc7c2cca3dbba52910bf002c46434cba6",
+  "release_id": "fp007-v1",
+  "release_unchanged": true,
+  "threshold": 0.225,
+  "classification_rule": "score > threshold",
+  "test_suite": {
+    "passed": 87,
+    "duration_seconds": 190.59,
+    "new_dashboard_cases": 18
+  },
+  "browser": {
+    "status": "PASS",
+    "scenario_groups": 8,
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "screenshots": 9
+  },
+  "inference": {
+    "status": "PASS",
+    "cli_batch_score_delta": 0,
+    "single_prediction": 0,
+    "batch_scored_rows": 2,
+    "batch_invalid_rows": 1,
+    "batch_warned_rows": 1,
+    "spark_jvm_reused": true
+  },
+  "documentation": "../FP-009.md",
+  "manifest": "dashboard_manifest.json"
+}

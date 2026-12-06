@@ -1,0 +1,108 @@
+{
+  "version": "fp009-v1",
+  "base_commit": "2c58c47cc7c2cca3dbba52910bf002c46434cba6",
+  "environment": {
+    "runtime": "WSL2 Ubuntu 24.04",
+    "python": "3.11.18",
+    "java": "Temurin 17.0.21.1+2",
+    "pyspark": "4.1.4",
+    "streamlit": "1.56.0",
+    "plotly": "6.6.0",
+    "pandas": "2.3.3",
+    "graphviz": "0.21",
+    "playwright": "1.58.0",
+    "psutil": "7.2.2",
+    "pytest": "9.2.0"
+  },
+  "launch": {
+    "command": "bash scripts/dashboard-wsl.sh",
+    "default_url": "http://127.0.0.1:8501"
+  },
+  "pages": [
+    {
+      "name": "Обзор проекта",
+      "sources": [
+        "docs/fp-002/manifest.json",
+        "docs/fp-003/monthly_statistics.csv",
+        "docs/fp-004/summary.json",
+        "docs/fp-005/summary.json",
+        "docs/fp-005/split_statistics.csv",
+        "docs/fp-006/experiment_results.csv",
+        "docs/fp-007/test_metrics.json",
+        "configs/pipeline.json"
+      ]
+    },
+    {
+      "name": "Аналитика рейсов",
+      "sources": [
+        "docs/fp-003/monthly_statistics.csv",
+        "docs/fp-003/arrival_delay_histogram.csv",
+        "docs/fp-003/summary.json",
+        "docs/fp-003/cancellation_analysis.csv",
+        "docs/fp-003/airline_statistics.csv",
+        "docs/fp-003/airport_statistics.csv",
+        "docs/fp-003/hourly_statistics.csv"
+      ]
+    },
+    {
+      "name": "Качество моделей",
+      "sources": [
+        "docs/fp-006/validation_metrics.csv",
+        "docs/fp-006/experiment_results.csv",
+        "docs/fp-006/confusion_matrices.csv",
+        "docs/fp-006/gbt_feature_importance.csv",
+        "docs/fp-007/{roc_curve,precision_recall_curve,threshold_metrics,calibration_statistics,monthly_test_metrics,error_analysis}.csv",
+        "docs/fp-007/{release_manifest,validation_metrics,test_metrics}.json"
+      ]
+    },
+    {
+      "name": "Прогнозирование",
+      "sources": [
+        "docs/fp-005/{feature_manifest,preprocessing_parameters}.json",
+        "configs/fp007_v1_trusted.json",
+        "artifacts/releases/fp007-v1/release_manifest.json",
+        "artifacts/models/lr/",
+        "data/processed/ml_ready/_preprocessor/"
+      ]
+    },
+    {
+      "name": "ML Pipeline",
+      "sources": [
+        "configs/pipeline.json",
+        "src/flight_predict/pipeline.py",
+        "artifacts/pipeline/latest_run.json",
+        "artifacts/pipeline/runs/<run_id>/{manifest,stages,metrics}.json",
+        "docs/fp-008/{summary,pipeline_run_manifest,resource_metrics,recovery_test,artifact_verification,release_integrity,monitoring_report}.json",
+        "docs/fp-008/stage_results.csv",
+        "docs/fp-007/calibration_statistics.csv"
+      ]
+    }
+  ],
+  "release": {
+    "id": "fp007-v1",
+    "experiment": "lr",
+    "feature_version": "fp005-v1",
+    "feature_dimension": 110,
+    "classification_rule": "score > threshold",
+    "threshold": 0.225,
+    "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
+    "verification": "inference_verification.json"
+  },
+  "benchmarks": "performance_metrics.json",
+  "acceptance": {
+    "browser_scenarios": "ui_test_results.json",
+    "cli_parity": "inference_verification.json",
+    "automated_tests": "execution-log.txt"
+  },
+  "csv": {
+    "maximum_bytes": 5242880,
+    "maximum_rows": 1000
+  },
+  "additional_aggregates": [],
+  "limitations": [
+    "Месячные, категориальные и часовые фильтры применяются на доступной гранулярности отдельных агрегатов FP-003.",
+    "Историческая доля входных предупреждений не измерялась. Интерфейс выводит её для прогнозов текущей сессии.",
+    "Инференс зависит от наличия принятых локальных файлов, аналитика читает опубликованные отчёты.",
+    "Данные 2023–2024 характеризуют исторический период BTS. В прогноз входят плановые характеристики состоявшихся рейсов."
+  ]
+}

@@ -1,0 +1,254 @@
+"""Run FP-009 browser acceptance and capture evidence from the live local app."""
+
+import argparse
+import csv
+import io
+import json
+import re
+import statistics
+import threading
+import time
+from pathlib import Path
+
+import psutil
+from playwright.sync_api import expect, sync_playwright
+
+from dashboard.services.inputs import EXAMPLE
+
+DOCS = Path("docs/fp-009")
+PAGES = ("Обзор проекта", "Аналитика рейсов", "Качество моделей", "Прогнозирование", "ML Pipeline")
+
+
+def dump(filename, payload):
+    (DOCS / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def rss(process):
+    result = {"python_rss_mib": process.memory_info().rss / 2**20, "jvm_rss_mib": 0.0}
+    for child in process.children(recursive=True):
+        try:
+            if child.name() == "java":
+                result["jvm_rss_mib"] += child.memory_info().rss / 2**20
+        except psutil.NoSuchProcess:
+            continue
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", default="http://127.0.0.1:8501")
+    parser.add_argument("--runtime-evidence", type=Path, required=True)
+    args = parser.parse_args()
+    screenshots = DOCS / "screenshots"
+    screenshots.mkdir(parents=True, exist_ok=True)
+    timing = args.runtime_evidence
+    process = psutil.Process(int((timing / "server.pid").read_text()))
+    performance = {"http_ready_seconds": float((timing / "healthy").read_text()) - float((timing / "start").read_text()),
+                   "browser_page_seconds": {}, "rss_mib": {}}
+    snapshots = performance["rss_mib"]
+    browser_errors, checks, samples = [], [], []
+    finish = threading.Event()
+
+    def poll_rss():
+        while not finish.wait(0.2):
+            samples.append(rss(process))
+
+    sampler = threading.Thread(target=poll_rss, daemon=True)
+    sampler.start()
+
+    def capture(page, filename):
+        expect(page.get_by_test_id("stApp")).to_have_attribute("data-test-script-state", "notRunning")
+        page.get_by_test_id("stMain").evaluate("el => el.scrollTo(0, 0)")
+        page.mouse.move(1100, 70)
+        page.screenshot(path=screenshots / filename, animations="disabled")
+
+    def open_page(page, name):
+        start = time.perf_counter()
+        page.get_by_test_id("stSidebar").get_by_text(name, exact=True).click()
+        expect(page.get_by_role("heading", name=name, exact=True)).to_be_visible()
+        if name in {"Обзор проекта", "Аналитика рейсов", "Качество моделей"}:
+            expect(page.locator(".js-plotly-plot:visible").first).to_be_visible()
+        expect(page.get_by_test_id("stApp")).to_have_attribute("data-test-script-state", "notRunning")
+        expect(page.get_by_test_id("stException")).to_have_count(0)
+        return time.perf_counter() - start
+
+    def inference_timings(page):
+        expect(page.get_by_test_id("stApp")).to_have_attribute("data-test-script-state", "notRunning")
+        panel = page.get_by_text("Время обработки на сервере", exact=True)
+        panel.click()
+        match = re.findall(
+            r"(Проверка файлов|Инициализация Spark|Загрузка модели и препроцессора|Инференс) · ([0-9.]+) с",
+            page.get_by_test_id("stMain").inner_text(),
+        )
+        panel.click()
+        data = dict(match)
+        keys = {"Проверка файлов": "verification_seconds", "Инициализация Spark": "spark_init_seconds",
+                "Загрузка модели и препроцессора": "release_and_components_load_seconds",
+                "Инференс": "inference_seconds"}
+        return {keys[key]: float(value) for key, value in data.items()}
+
+    def score(page):
+        return float(page.get_by_test_id("stMetric").filter(has_text="Модельный score")
+                     .get_by_test_id("stMetricValue").inner_text())
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(viewport={"width": 1920, "height": 1080})
+        page.set_default_timeout(35_000)
+        page.on("pageerror", lambda error: browser_errors.append(str(error)))
+        start = time.perf_counter()
+        page.goto(args.url)
+        expect(page.get_by_role("heading", name=PAGES[0])).to_be_visible(timeout=45_000)
+        expect(page.locator(".js-plotly-plot:visible").first).to_be_visible()
+        performance["browser_first_overview_seconds"] = time.perf_counter() - start
+        browser_version = browser.version
+        snapshots["analytics"] = rss(process)
+        assert snapshots["analytics"]["jvm_rss_mib"] == 0
+        expect(page.get_by_text("13 926 960", exact=True)).to_be_visible()
+        capture(page, "01-overview.png")
+        checks.append("Обзор: реальные KPI, графики, Spark ещё не запущен")
+
+        performance["browser_page_seconds"][PAGES[1]] = open_page(page, PAGES[1])
+        page.get_by_test_id("stSelectbox").filter(has_text="Год").click()
+        page.get_by_role("option", name="2024", exact=True).click()
+        expect(page.get_by_test_id("stSelectbox").filter(has_text="Год")).to_contain_text("2024")
+        expect(page.locator(".js-plotly-plot:visible").first).to_be_visible()
+        capture(page, "02-flight-analytics.png")
+        page.get_by_role("tab", name="Распределение и отмены").click()
+        expect(page.get_by_role("heading", name="Отмены и перенаправления")).to_be_visible()
+        page.get_by_role("tab", name="Категории и часы").click()
+        page.get_by_test_id("stSelectbox").filter(has_text="Разрез").click()
+        page.get_by_role("option", name="Аэропорт назначения").click()
+        expect(page.get_by_role("heading", name="Доля задержек по плановому часу вылета")).to_be_visible()
+        checks.append("Аналитика: год, разрез аэропорта и отдельные вкладки распределений")
+
+        performance["browser_page_seconds"][PAGES[2]] = open_page(page, PAGES[2])
+        expect(page.get_by_role("heading", name="Сравнение экспериментов")).to_be_visible()
+        capture(page, "03-model-comparison.png")
+        page.get_by_role("button", name="Анализ порога", exact=True).click()
+        slider = page.get_by_role("slider")
+        expect(slider).to_have_attribute("aria-valuenow", "0.225")
+        slider.focus()
+        slider.press("ArrowRight")
+        expect(slider).to_have_attribute("aria-valuenow", "0.226")
+        expect(page.get_by_text("Рабочий порог fp007-v1", exact=False)).to_contain_text("0.225")
+        expect(page.locator(".js-plotly-plot:visible").first).to_be_visible()
+        capture(page, "04-threshold-analysis.png")
+        page.get_by_role("button", name="Принятая модель", exact=True).click()
+        expect(page.get_by_role("heading", name="Калибровка · validation и test")).to_be_visible()
+        checks.append("Качество: модели, слайдер validation, неизменный рабочий порог, калибровка")
+
+        performance["browser_page_seconds"][PAGES[3]] = open_page(page, PAGES[3])
+        page.get_by_role("textbox", name="Расстояние, мили").fill("-1")
+        page.get_by_role("button", name="Получить прогноз").click()
+        expect(page.get_by_text("Расстояние должно быть конечным числом больше нуля.")).to_be_visible()
+        assert rss(process)["jvm_rss_mib"] == 0
+        page.get_by_role("textbox", name="Расстояние, мили").fill("2475")
+        start = time.perf_counter()
+        page.get_by_role("button", name="Получить прогноз").click()
+        first_metric = page.get_by_test_id("stMetric").filter(has_text="Модельный score")
+        expect(first_metric).to_be_visible(timeout=75_000)
+        performance["browser_first_prediction_seconds"] = time.perf_counter() - start
+        first_score = score(page)
+        first_class = int(page.get_by_test_id("stMetric").filter(has_text="Бинарный прогноз")
+                          .get_by_test_id("stMetricValue").inner_text())
+        expect(page.get_by_test_id("stMetric").filter(has_text="Рабочий порог")).to_contain_text("0.225")
+        capture(page, "05-prediction-result.png")
+        performance["first_prediction_server"] = inference_timings(page)
+        snapshots["warm"] = rss(process)
+        jvm_pids = [child.pid for child in process.children(recursive=True) if child.name() == "java"]
+        assert len(jvm_pids) == 1
+
+        page.get_by_role("textbox", name="Длительность, мин").fill("")
+        page.get_by_role("textbox", name="Код перевозчика").fill("ZZ")
+        page.get_by_role("textbox", name="Аэропорт отправления").fill("AAA")
+        page.get_by_role("textbox", name="Аэропорт назначения").fill("BBB")
+        page.get_by_role("button", name="Получить прогноз").click()
+        expect(page.get_by_text("Отсутствует плановая длительность", exact=False)).to_be_visible()
+        expect(page.get_by_text("UNKNOWN_DESTINATION", exact=False)).to_be_visible()
+        warning_codes = page.get_by_text("UNKNOWN_DESTINATION", exact=False).inner_text().split(" · ")
+        assert len(warning_codes) == 5
+        capture(page, "06-prediction-warning.png")
+
+        warmed = []
+        score_value = first_metric.get_by_test_id("stMetricValue")
+        for duration in ("375", "380", "385"):
+            previous_score = score_value.inner_text()
+            page.get_by_role("textbox", name="Длительность, мин").fill(duration)
+            page.get_by_role("button", name="Получить прогноз").click()
+            expect(score_value).not_to_have_text(previous_score, timeout=20_000)
+            expect(page.get_by_text("MISSING_SCHEDULED_DURATION", exact=False)).to_have_count(0)
+            expect(page.get_by_text("Время обработки на сервере", exact=True)).to_be_visible()
+            warmed.append(inference_timings(page)["inference_seconds"])
+        performance["warm_prediction_server_samples_seconds"] = warmed
+        performance["warm_prediction_server_median_seconds"] = statistics.median(warmed)
+        checks.append("Единичный прогноз, исходный порог, невалидный ввод и все пять предупреждений")
+
+        page.get_by_role("button", name="Пакетный CSV").click()
+        payload = EXAMPLE + "2024-07-12,AA,JFK,LAX,0800,1115,-1,375\n"
+        page.locator("input[type=file]").set_input_files({
+            "name": "example.csv", "mimeType": "text/csv", "buffer": payload.encode(),
+        })
+        start = time.perf_counter()
+        page.get_by_role("button", name="Рассчитать пакет").click()
+        expect(page.get_by_test_id("stMetric").filter(has_text="Получено прогнозов")
+               .get_by_test_id("stMetricValue")).to_have_text("2")
+        performance["browser_batch_seconds"] = time.perf_counter() - start
+        expect(page.get_by_test_id("stMetric").filter(has_text="Ошибки ввода")
+               .get_by_test_id("stMetricValue")).to_have_text("1")
+        with page.expect_download() as download:
+            page.get_by_role("button", name="Скачать прогнозы CSV").click()
+        exported = download.value.path().read_text(encoding="utf-8-sig")
+        assert "fp007-v1" in exported and "MISSING_SCHEDULED_DURATION" in exported
+        batch_results = list(csv.DictReader(io.StringIO(exported)))
+        assert len(batch_results) == 3
+        assert batch_results[0]["prediction"] == str(first_class)
+        assert abs(float(batch_results[0]["score"]) - first_score) <= 5e-7
+        capture(page, "07-batch-prediction.png")
+        performance["batch_server"] = {"valid_rows": 2, "invalid_rows": 1, **inference_timings(page)}
+        assert [child.pid for child in process.children(recursive=True) if child.name() == "java"] == jvm_pids
+        checks.append("Холодный и прогретый прогнозы и CSV переиспользуют одну JVM")
+        checks.append("CSV: две валидные записи, ошибка третьей, предупреждения и скачивание")
+
+        performance["browser_page_seconds"][PAGES[4]] = open_page(page, PAGES[4])
+        expect(page.get_by_role("heading", name="Последний запуск")).to_be_visible()
+        expect(page.get_by_text("Отпечаток конфигурации запуска", exact=False)).to_be_visible()
+        capture(page, "08-pipeline.png")
+        page.get_by_role("button", name="Мониторинг", exact=True).click()
+        expect(page.get_by_role("heading", name="Мониторинг данных и прогнозов")).to_be_visible()
+        expect(page.get_by_text("Прогнозы с предупреждениями", exact=True)).to_be_visible()
+        capture(page, "09-monitoring.png")
+        checks.append("DAG, локальный статус, исторические агрегаты и предупреждения сессии")
+
+        page.set_viewport_size({"width": 1366, "height": 768})
+        for name in PAGES:
+            open_page(page, name)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        checks.append("Все пять разделов при 1920×1080 и 1366×768")
+        browser.close()
+
+    finish.set()
+    sampler.join()
+    snapshots["peak_samples"] = {key: max(sample[key] for sample in samples) for key in snapshots["warm"]}
+    assert not browser_errors, browser_errors
+    log = (timing / "server.log").read_text(errors="replace")
+    critical = [line for line in log.splitlines() if "Traceback (most recent call last)" in line
+                or "Uncaught app execution" in line]
+    assert not critical, critical
+    dump("ui_test_results.json", {
+        "status": "PASS", "browser": f"Chromium {browser_version}", "mechanism": "Playwright",
+        "viewports": [[1920, 1080], [1366, 768]], "checks": checks, "page_errors": browser_errors,
+        "critical_server_errors": critical, "screenshots": sorted(item.name for item in screenshots.glob("*.png")),
+    })
+    dump("performance_metrics.json", performance)
+    dump("inference_verification.json", {
+        "browser": {"score_displayed": first_score, "prediction": first_class},
+        "batch_export": batch_results,
+        "single_warning_codes": warning_codes,
+        "input": dict(zip(EXAMPLE.splitlines()[0].split(","), EXAMPLE.splitlines()[1].split(","))),
+    })
+    print(f"Browser checks passed: {len(checks)}")
+
+
+if __name__ == "__main__":
+    main()

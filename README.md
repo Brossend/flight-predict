@@ -10,7 +10,7 @@
 
 На FP-001 Python и PySpark запускают локальную SparkSession. Spark SQL выполняет преобразования и записывает результат в Apache Parquet со сжатием Snappy. PyArrow проверяет метаданные Parquet в smoke-тесте. Тесты запускаются через pytest, исходный код хранится в GitHub.
 
-Планируемый поток данных: выгрузки BTS → подготовка и признаки в Spark → Parquet/Snappy → Logistic Regression и Gradient Boosted Trees в Spark MLlib → оценка качества → Streamlit и Plotly для визуализации и интерфейса прогноза. Yandex DataSphere и Yandex Object Storage предусмотрены для финального этапа.
+Поток данных: выгрузки BTS → подготовка и признаки в Spark → Parquet/Snappy → Logistic Regression и Gradient Boosted Trees в Spark MLlib → оценка качества → локальное приложение Streamlit и Plotly. Yandex DataSphere и Yandex Object Storage предусмотрены для финального этапа.
 
 ## Структура репозитория
 
@@ -20,7 +20,7 @@
 | `scripts/` | Установка проектного окружения в WSL2 |
 | `tests/` | Модульные и интеграционный тесты |
 | `notebooks/` | Исполненные ноутбуки EDA, Silver ETL, подготовки признаков, обучения и оценки моделей |
-| `configs/`, `dashboard/` | Централизованные конфигурации (`configs/pipeline.json`, `configs/fp006.json`); `dashboard/` для FP-009 |
+| `configs/`, `dashboard/` | Конфигурации конвейера и моделей, исходники локального дашборда FP-009 |
 | `data/raw/`, `data/processed/` | Локальные исходные и обработанные данные |
 | `artifacts/` | Локальные результаты вычислений |
 | `docs/` | Контекст проекта, отчёты этапов и манифест BTS |
@@ -53,6 +53,22 @@ python -m pytest -q
 Для нового терминала повторите команды от назначения `runtime_dir` до экспорта `SPARK_LOCAL_IP`. Если рабочая копия находится на диске Windows, откройте её из Ubuntu через `/mnt/c/…` и выполните команды из её корня. Виртуальное окружение и временные файлы Spark по умолчанию остаются в файловой системе Linux. Для изменения каталога окружения установите `FLIGHT_PREDICT_RUNTIME` в абсолютный путь до запуска установки и при активации.
 
 Успешный smoke-тест выводит `PASS`, версию Spark, число прочитанных строк, кодек из метаданных Parquet и время. Время включает остановку SparkSession и удаление рабочего каталога. Набор pytest включает реальный запуск Spark. Для запуска только модульных тестов используйте `python -m pytest -q -m 'not integration'`.
+
+## Локальный дашборд FP-009
+
+В Ubuntu WSL2 выполните из корня репозитория:
+
+```bash
+bash scripts/setup-wsl.sh
+runtime_dir=${FLIGHT_PREDICT_RUNTIME:-"$HOME/.local/share/flight-predict"}
+"$runtime_dir/uv-0.13.7/uv" pip install --python "$runtime_dir/.venv/bin/python" \
+  --constraint requirements.txt -r dashboard/requirements.txt
+bash scripts/dashboard-wsl.sh
+```
+
+Приложение открывается по адресу [http://127.0.0.1:8501](http://127.0.0.1:8501). Доступны обзор, аналитика рейсов, качество моделей, единичное и пакетное прогнозирование, ML Pipeline и исторический мониторинг. Для прогнозирования нужны локальные модель LR, препроцессор и принятый манифест `fp007-v1`. Аналитика доступна по опубликованным отчётам сразу после установки.
+
+[Отчёт FP-009](docs/FP-009.md) · [Руководство по запуску и восстановлению артефактов](dashboard/README.md)
 
 ## Получение данных BTS
 
