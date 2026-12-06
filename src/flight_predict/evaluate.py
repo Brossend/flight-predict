@@ -40,6 +40,7 @@ from flight_predict.inference import FlightPredictionService
 from flight_predict.ingestion import GIB, _write_json, require_space
 from flight_predict.model_registry import load_model, read_json, verify_gold
 from flight_predict.pipeline_artifacts import (
+    load_trusted_checkpoint,
     verify_test_report_integrity_receipt,
     write_test_report_integrity_receipt,
 )
@@ -552,8 +553,19 @@ def run_test_phase(spark, args, scratch: Path) -> None:
         published_test = read_json(args.report / "test_metrics.json")
         if published_test.get("config_fingerprint") != release_manifest["config_fingerprint"]:
             raise ValueError("Published docs/fp-007/test_metrics.json differs from locked release")
+        trusted = (
+            load_trusted_checkpoint(release_manifest["release_id"])
+            if int(release_manifest.get("feature_dimension", 0)) == 110
+            else None
+        )
         if (release_dir / "test_report_integrity.json").is_file():
-            verify_test_report_integrity_receipt(release_dir, args.report / "test_metrics.json", release_manifest)
+            verify_test_report_integrity_receipt(
+                release_dir, args.report / "test_metrics.json", release_manifest, trusted_checkpoint=trusted
+            )
+        elif trusted is not None:
+            write_test_report_integrity_receipt(
+                release_dir, args.report / "test_metrics.json", release_manifest, trusted_checkpoint=trusted
+            )
         LOGGER.info("Verified existing immutable test report: %s", test_report_file)
         return
 

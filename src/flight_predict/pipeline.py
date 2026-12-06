@@ -4,6 +4,7 @@ import argparse
 import json
 import logging
 import shutil
+import sys
 import tempfile
 from collections import deque
 from dataclasses import dataclass
@@ -11,6 +12,8 @@ from pathlib import Path
 from typing import Callable
 
 from flight_predict.pipeline_artifacts import (
+    build_test_report_integrity_receipt,
+    load_trusted_checkpoint,
     verify_all_artifacts,
     verify_bronze,
     verify_eda,
@@ -29,6 +32,26 @@ from flight_predict.pipeline_state import PipelineRunStore
 
 LOGGER = logging.getLogger(__name__)
 PROTECTED_RELEASE_STAGES = frozenset({"release_lock", "test_evaluation", "release_verification"})
+ACCEPTED_RELEASE_PROTECTED_STAGES = frozenset({
+    "ingestion",
+    "etl",
+    "features",
+    "training",
+    "validation",
+    "release_lock",
+    "test_evaluation",
+})
+
+
+def _is_accepted_release_active(cfg: ResolvedPipelineConfig) -> bool:
+    if cfg.active_release_id != "fp007-v1":
+        return False
+    release_dir = cfg.path("releases_dir") / "fp007-v1"
+    return (
+        (release_dir / "release_manifest.json").is_file()
+        or (release_dir / "test_report.json").is_file()
+        or load_trusted_checkpoint("fp007-v1", cfg=cfg) is not None
+    )
 
 
 @dataclass(frozen=True)
@@ -259,6 +282,7 @@ def plan_pipeline(
     """Inspect DAG, artifact integrity, and expected skips without mutating any data or models."""
     graph = dag or build_dag(include_eda=bool(cfg.resolved.get("include_eda_in_default_run", True)))
     order = validate_and_order_dag(graph)
+    accepted_active = _is_accepted_release_active(cfg)
     context: dict[str, dict] = {}
     planned_rerun: set[str] = set()
     stage_plans = []
@@ -268,13 +292,18 @@ def plan_pipeline(
         failed_deps = [dep for dep in spec.dependencies if dep in planned_rerun]
         if failed_deps:
             planned_rerun.add(stage_id)
+            blocked_by_release = accepted_active and stage_id in ACCEPTED_RELEASE_PROTECTED_STAGES
             stage_plans.append({
                 "stage_id": stage_id,
                 "dependencies": list(spec.dependencies),
-                "action": "RUN",
-                "reason": f"upstream_requires_execution: {', '.join(failed_deps)}",
+                "action": "BLOCKED_BY_ACCEPTED_RELEASE" if blocked_by_release else "RUN",
+                "allowed_in_run": not blocked_by_release,
+                "reason": (
+                    f"blocked_by_accepted_release_dependency: {', '.join(failed_deps)}"
+                    if blocked_by_release else f"upstream_requires_execution: {', '.join(failed_deps)}"
+                ),
                 "existing_artifacts_ok": False,
-                "protected_release": stage_id in PROTECTED_RELEASE_STAGES,
+                "protected_release": stage_id in ACCEPTED_RELEASE_PROTECTED_STAGES,
             })
             continue
         try:
@@ -284,30 +313,67 @@ def plan_pipeline(
                 "stage_id": stage_id,
                 "dependencies": list(spec.dependencies),
                 "action": "SKIP",
+                "allowed_in_run": True,
                 "reason": "verified_artifacts_and_config_match",
                 "existing_artifacts_ok": True,
-                "protected_release": stage_id in PROTECTED_RELEASE_STAGES,
+                "protected_release": stage_id in ACCEPTED_RELEASE_PROTECTED_STAGES,
                 "output_artifacts": info.get("artifacts", list(spec.output_artifacts)),
             })
         except (FileNotFoundError, ValueError, KeyError) as error:
+            # Check if release_verification can safely restore missing receipt from trusted checkpoint.
+            can_restore_receipt = False
+            if stage_id == "release_verification" and accepted_active and "release_lock" in context and "test_evaluation" in context:
+                can_restore_receipt = True
+            elif stage_id == "test_evaluation" and accepted_active and isinstance(error, FileNotFoundError) and "test_report_integrity.json" in str(error):
+                try:
+                    rel_dir = cfg.path("releases_dir") / cfg.active_release_id
+                    trusted = load_trusted_checkpoint(cfg.active_release_id, cfg=cfg)
+                    build_test_report_integrity_receipt(
+                        rel_dir, cfg.path("evaluation_report") / "test_metrics.json",
+                        context["release_lock"]["manifest"], trusted_checkpoint=trusted,
+                    )
+                    can_restore_receipt = True
+                except (FileNotFoundError, ValueError, KeyError):
+                    can_restore_receipt = False
+
+            if can_restore_receipt:
+                stage_plans.append({
+                    "stage_id": stage_id,
+                    "dependencies": list(spec.dependencies),
+                    "action": "RESTORE_VERIFIED_RECEIPT",
+                    "allowed_in_run": True,
+                    "reason": "restore_trusted_integrity_receipt_only",
+                    "existing_artifacts_ok": False,
+                    "protected_release": True,
+                })
+                continue
+
             planned_rerun.add(stage_id)
+            blocked_by_release = accepted_active and stage_id in ACCEPTED_RELEASE_PROTECTED_STAGES
             stage_plans.append({
                 "stage_id": stage_id,
                 "dependencies": list(spec.dependencies),
-                "action": "RUN",
-                "reason": f"{type(error).__name__}: {error}",
+                "action": "BLOCKED_BY_ACCEPTED_RELEASE" if blocked_by_release else "RUN",
+                "allowed_in_run": not blocked_by_release,
+                "reason": (
+                    f"accepted_release_protects_dependencies ({type(error).__name__}: {error}); "
+                    "use --mode train-candidate-synthetic"
+                    if blocked_by_release else f"{type(error).__name__}: {error}"
+                ),
                 "existing_artifacts_ok": False,
-                "protected_release": stage_id in PROTECTED_RELEASE_STAGES,
+                "protected_release": stage_id in ACCEPTED_RELEASE_PROTECTED_STAGES,
             })
 
     return {
         "pipeline_version": cfg.resolved["pipeline_version"],
         "config_fingerprint": cfg.config_fingerprint,
         "active_release_id": cfg.active_release_id,
+        "accepted_release_protected": accepted_active,
         "execution_order": order,
         "stages": stage_plans,
         "skipped_count": sum(1 for item in stage_plans if item["action"] == "SKIP"),
-        "run_count": sum(1 for item in stage_plans if item["action"] == "RUN"),
+        "run_count": sum(1 for item in stage_plans if item["action"] in ("RUN", "RESTORE_VERIFIED_RECEIPT")),
+        "blocked_count": sum(1 for item in stage_plans if item["action"] == "BLOCKED_BY_ACCEPTED_RELEASE"),
     }
 
 
@@ -315,6 +381,11 @@ def _default_stage_executor(stage_id: str, cfg: ResolvedPipelineConfig, work_dir
     """Execute one production stage by delegating to existing FlightPredict modules."""
     vol_args = ["--physical-volume", str(cfg.physical_volume)] if cfg.physical_volume else []
     profile = cfg.resolved["stage_spark_profiles"].get(stage_id)
+    if stage_id in ("ingestion", "etl", "features", "training", "validation", "release_lock", "test_evaluation") and _is_accepted_release_active(cfg):
+        raise RuntimeError(
+            f"Accepted release '{cfg.active_release_id}' protects dependency stage '{stage_id}' from modification; "
+            "use an isolated candidate directory via '--mode train-candidate-synthetic'."
+        )
     if stage_id == "ingestion":
         return run_module_subprocess(
             "flight_predict.ingestion",
@@ -375,7 +446,10 @@ def _default_stage_executor(stage_id: str, cfg: ResolvedPipelineConfig, work_dir
         release_dir = cfg.path("releases_dir") / cfg.active_release_id
         test_metrics_path = cfg.path("evaluation_report") / "test_metrics.json"
         release_manifest = json.loads((release_dir / "release_manifest.json").read_text(encoding="utf-8"))
-        receipt = write_test_report_integrity_receipt(release_dir, test_metrics_path, release_manifest)
+        trusted = load_trusted_checkpoint(cfg.active_release_id, cfg=cfg)
+        receipt = write_test_report_integrity_receipt(
+            release_dir, test_metrics_path, release_manifest, trusted_checkpoint=trusted
+        )
         return {"receipt": receipt}
     raise KeyError(f"Unknown stage_id: {stage_id}")
 
@@ -399,17 +473,19 @@ def run_pipeline(
     state_root = cfg.path("pipeline_state_dir")
     check_stage_resources(cfg, state_root)
 
+    accepted_active = _is_accepted_release_active(cfg)
     if mode == "rebuild":
         if not stages_to_rebuild:
             raise ValueError("--mode rebuild requires --stages")
         invalid = sorted(set(stages_to_rebuild) - set(graph))
         if invalid:
             raise ValueError(f"Unknown stage(s) for rebuild: {invalid}")
-        if cfg.active_release_id == "fp007-v1":
-            locked_manifest = cfg.path("releases_dir") / "fp007-v1" / "release_manifest.json"
-            if locked_manifest.is_file() and set(stages_to_rebuild) & PROTECTED_RELEASE_STAGES:
+        if accepted_active:
+            blocked_targets = sorted(set(stages_to_rebuild) & ACCEPTED_RELEASE_PROTECTED_STAGES)
+            if blocked_targets:
                 raise ValueError(
-                    "Refusing to overwrite accepted release 'fp007-v1' in rebuild mode; use --mode train-candidate."
+                    f"Refusing to rebuild dependency stage(s) {blocked_targets} of accepted release '{cfg.active_release_id}'; "
+                    "use --mode train-candidate-synthetic in an isolated candidate directory."
                 )
 
     if mode == "resume":
@@ -435,7 +511,7 @@ def run_pipeline(
     if rebuild_targets:
         for target in list(rebuild_targets):
             for dep_stage in downstream_closure(graph, target):
-                if not (cfg.active_release_id == "fp007-v1" and dep_stage in PROTECTED_RELEASE_STAGES):
+                if not (accepted_active and dep_stage in ACCEPTED_RELEASE_PROTECTED_STAGES):
                     rebuild_targets.add(dep_stage)
 
     context: dict[str, dict] = {}
@@ -481,19 +557,65 @@ def run_pipeline(
                     )
                     stage_metrics[stage_id] = {"status": "SKIPPED", "elapsed_seconds": 0.0}
                     continue
-                except (FileNotFoundError, ValueError, KeyError):
-                    if mode == "run" and cfg.active_release_id == "fp007-v1":
-                        locked = cfg.path("releases_dir") / "fp007-v1" / "release_manifest.json"
-                        if locked.is_file() and stage_id in ("training", "validation", "release_lock"):
-                            err = RuntimeError(
-                                f"Stage '{stage_id}' verification failed while accepted release fp007-v1 exists; "
-                                "refusing hidden retraining. Use --mode train-candidate or inspect damaged artifact."
-                            )
+                except (FileNotFoundError, ValueError, KeyError) as verify_error:
+                    # Safe restoration of missing test_report_integrity.json when original reports match trusted checkpoint.
+                    if (
+                        stage_id == "test_evaluation"
+                        and accepted_active
+                        and stage_executors is None
+                        and isinstance(verify_error, FileNotFoundError)
+                        and "test_report_integrity.json" in str(verify_error)
+                        and "release_lock" in context
+                    ):
+                        rel_dir = cfg.path("releases_dir") / cfg.active_release_id
+                        trusted = load_trusted_checkpoint(cfg.active_release_id, cfg=cfg)
+                        try:
                             started = store.mark_running(stage_id)
-                            store.mark_failed(stage_id, started, err)
-                            failed_stages.add(stage_id)
-                            stage_metrics[stage_id] = {"status": "FAILED", "elapsed_seconds": 0.0}
+                            write_test_report_integrity_receipt(
+                                rel_dir,
+                                cfg.path("evaluation_report") / "test_metrics.json",
+                                context["release_lock"]["manifest"],
+                                trusted_checkpoint=trusted,
+                            )
+                            verified_info = _verify()
+                            context[stage_id] = verified_info
+                            store.mark_success(
+                                stage_id, started,
+                                output_artifacts=verified_info.get("artifacts", list(spec.output_artifacts)),
+                                details={"restored_trusted_receipt": True},
+                            )
+                            stage_metrics[stage_id] = {
+                                "status": "SUCCESS",
+                                "elapsed_seconds": store.read_stages()[stage_id]["elapsed_seconds"],
+                            }
                             continue
+                        except Exception as restore_error:
+                            store.mark_failed(stage_id, started, restore_error)
+                            failed_stages.add(stage_id)
+                            stage_metrics[stage_id] = {
+                                "status": "FAILED",
+                                "elapsed_seconds": store.read_stages()[stage_id]["elapsed_seconds"],
+                            }
+                            continue
+
+                    if (
+                        accepted_active
+                        and stage_executors is None
+                        and stage_id in ACCEPTED_RELEASE_PROTECTED_STAGES
+                    ):
+                        err = RuntimeError(
+                            f"Stage '{stage_id}' failed verification ({verify_error}) while accepted release "
+                            f"'{cfg.active_release_id}' is active; refusing to overwrite dependencies or retrain. "
+                            "Use '--mode train-candidate-synthetic' for isolated experiments."
+                        )
+                        started = store.mark_running(stage_id)
+                        store.mark_failed(stage_id, started, err)
+                        failed_stages.add(stage_id)
+                        stage_metrics[stage_id] = {
+                            "status": "FAILED",
+                            "elapsed_seconds": store.read_stages()[stage_id]["elapsed_seconds"],
+                        }
+                        continue
 
             started = store.mark_running(
                 stage_id,
@@ -572,20 +694,28 @@ def _cli_main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--mode",
-        choices=("plan", "verify", "run", "resume", "rebuild", "train-candidate", "monitor"),
+        choices=("plan", "verify", "run", "resume", "rebuild", "train-candidate", "train-candidate-synthetic", "monitor"),
         default="plan",
     )
     parser.add_argument("--config", type=Path, default=Path("configs/pipeline.json"))
     parser.add_argument("--run-id", help="Run ID to resume in --mode resume")
     parser.add_argument("--stages", nargs="+", default=[], help="Stages to rebuild in --mode rebuild")
-    parser.add_argument("--candidate-id", help="Isolated candidate ID for --mode train-candidate")
-    parser.add_argument("--test-start", help="Optional independent test start YYYY-MM-DD for candidate")
-    parser.add_argument("--test-end", help="Optional independent test end YYYY-MM-DD for candidate")
+    parser.add_argument("--candidate-id", help="Isolated candidate ID for synthetic candidate training")
+    parser.add_argument(
+        "--candidate-source",
+        choices=("synthetic", "real"),
+        default="synthetic",
+        help="Candidate data source; only 'synthetic' isolated execution is supported in FP-008.",
+    )
     parser.add_argument("--skip-zip-sha256", action="store_true", help="Skip full Bronze ZIP hashing in plan/verify")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    cfg = resolve_pipeline_config(args.config)
+    try:
+        cfg = resolve_pipeline_config(args.config)
+    except (OSError, ValueError) as error:
+        print(json.dumps({"error": type(error).__name__, "message": str(error)}, ensure_ascii=False), file=sys.stderr)
+        return 1
 
     if args.mode == "plan":
         result = plan_pipeline(cfg, check_zip_sha256=not args.skip_zip_sha256)
@@ -593,7 +723,11 @@ def _cli_main() -> int:
         return 0
 
     if args.mode == "verify":
-        result = verify_all_artifacts(cfg, check_zip_sha256=not args.skip_zip_sha256)
+        try:
+            result = verify_all_artifacts(cfg, check_zip_sha256=not args.skip_zip_sha256)
+        except (OSError, ValueError) as error:
+            print(json.dumps({"status": "FAIL", "error": type(error).__name__, "message": str(error)}, ensure_ascii=False), file=sys.stderr)
+            return 1
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
 
@@ -602,29 +736,51 @@ def _cli_main() -> int:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
 
-    if args.mode == "train-candidate":
+    if args.mode in ("train-candidate", "train-candidate-synthetic"):
         from flight_predict.pipeline_candidate import run_synthetic_candidate_pipeline
 
         if not args.candidate_id:
-            parser.error("--mode train-candidate requires --candidate-id")
-        result = run_synthetic_candidate_pipeline(
-            cfg,
-            candidate_id=args.candidate_id,
-            test_start=args.test_start,
-            test_end=args.test_end,
-        )
+            parser.error(f"--mode {args.mode} requires --candidate-id")
+        if args.candidate_source != "synthetic":
+            print(
+                json.dumps(
+                    {
+                        "error": "UnsupportedCandidateSource",
+                        "message": (
+                            "Обучение кандидата на новом реальном наборе не реализовано в FP-008; "
+                            "поддерживается только изолированный синтетический режим (--candidate-source synthetic)."
+                        ),
+                        "requirements_for_real_independent_dataset": cfg.resolved["candidate_mode"][
+                            "requirements_for_real_independent_dataset"
+                        ],
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            result = run_synthetic_candidate_pipeline(cfg, candidate_id=args.candidate_id)
+        except (OSError, ValueError, RuntimeError) as error:
+            print(json.dumps({"error": type(error).__name__, "message": str(error)}, ensure_ascii=False), file=sys.stderr)
+            return 1
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 0
+        return int(result["exit_code"])
 
-    code, summary = run_pipeline(
-        cfg,
-        mode=args.mode,
-        run_id=args.run_id,
-        stages_to_rebuild=tuple(args.stages),
-        check_zip_sha256=not args.skip_zip_sha256,
-    )
+    try:
+        code, summary = run_pipeline(
+            cfg,
+            mode=args.mode,
+            run_id=args.run_id,
+            stages_to_rebuild=tuple(args.stages),
+            check_zip_sha256=not args.skip_zip_sha256,
+        )
+    except (OSError, ValueError, RuntimeError) as error:
+        print(json.dumps({"error": type(error).__name__, "message": str(error)}, ensure_ascii=False), file=sys.stderr)
+        return 1
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    return code
+    return int(code)
 
 
 if __name__ == "__main__":

@@ -137,7 +137,7 @@ python -m flight_predict.inference --flight-date 2024-08-15 --carrier AA --origi
 
 ## Автоматизация ML-пайплайна (FP-008)
 
-Единый оркестратор `python -m flight_predict.pipeline` использует централизованную конфигурацию [configs/pipeline.json](configs/pipeline.json), DAG зависимостей с защитой релиза `fp007-v1`, квитанцию целостности тестового отчёта, мониторинг и возобновление после сбоев.
+Единый оркестратор `python -m flight_predict.pipeline` использует централизованную конфигурацию [configs/pipeline.json](configs/pipeline.json), версионированный контрольный снимок [configs/fp007_v1_trusted.json](configs/fp007_v1_trusted.json), DAG зависимостей с защитой всех стадий-зависимостей релиза `fp007-v1`, квитанцию целостности тестового отчёта, мониторинг и возобновление после сбоев.
 
 Основные команды из корня репозитория в активированном окружении WSL2:
 
@@ -153,6 +153,9 @@ python -m flight_predict.pipeline --mode run
 
 # Возобновление неуспешного или прерванного запуска
 python -m flight_predict.pipeline --mode resume
+
+# Изолированный синтетический прогон кандидата в artifacts/candidates/<id>/ (не обучает на реальных данных)
+python -m flight_predict.pipeline --mode train-candidate-synthetic --candidate-id demo-cand-1
 
 # Сводка мониторинга данных и прогнозных оценок
 python -m flight_predict.pipeline --mode monitor
@@ -178,4 +181,4 @@ set +a
 
 ## Текущий статус
 
-Реализованы FP-001–FP-008 (оркестратор ML-пайплайна с защитой релиза `fp007-v1` и мониторингом). План этапов и порядок приёмки описаны в [контексте проекта](docs/PROJECT_CONTEXT.md).
+Реализованы FP-001–FP-008.1 (оркестратор ML-пайплайна с защитой зависимостей релиза `fp007-v1`, доверенными контрольными суммами, проверкой материальной конфигурации и мониторингом). План этапов и порядок приёмки описаны в [контексте проекта](docs/PROJECT_CONTEXT.md).

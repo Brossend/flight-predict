@@ -60,6 +60,14 @@ def resolve_pipeline_config(
     train_path = train_ref if train_ref.is_absolute() else (base_root / train_ref).resolve()
     training_config = _read_json(train_path)
 
+    trusted_checkpoint = None
+    trusted_ref = raw.get("trusted_release_checkpoint_ref")
+    if trusted_ref:
+        trusted_path = Path(trusted_ref)
+        resolved_trusted = trusted_path if trusted_path.is_absolute() else (base_root / trusted_path).resolve()
+        if resolved_trusted.is_file():
+            trusted_checkpoint = _read_json(resolved_trusted)
+
     if int(raw["seed"]) != int(training_config["seed"]):
         raise ValueError(
             f"Pipeline seed ({raw['seed']}) conflicts with training config seed ({training_config['seed']})"
@@ -74,6 +82,8 @@ def resolve_pipeline_config(
 
     resolved = json.loads(json.dumps(raw))
     resolved["training_config"] = training_config
+    if trusted_checkpoint is not None:
+        resolved["trusted_release_checkpoint"] = trusted_checkpoint
     if path_overrides:
         for key, value in path_overrides.items():
             resolved["paths"][key] = str(value)

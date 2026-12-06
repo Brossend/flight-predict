@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from flight_predict.etl import _file_sha256
-from flight_predict.features import Preprocessor, fingerprint
+from flight_predict.features import fingerprint
 from flight_predict.gold import RECEIPT as GOLD_RECEIPT, verify_silver as verify_silver_layer
 from flight_predict.ingestion import month_range
 from flight_predict.model_registry import model_files, read_json, verify_gold as verify_gold_layer
@@ -12,6 +12,7 @@ from flight_predict.pipeline_config import ResolvedPipelineConfig
 from flight_predict.release import CLASSIFICATION_RULE, compute_release_fingerprint
 
 INTEGRITY_RECEIPT_NAME = "test_report_integrity.json"
+DEFAULT_TRUSTED_CHECKPOINT_PATH = Path("configs/fp007_v1_trusted.json")
 ACCEPTED_FP007_V1 = {
     "release_id": "fp007-v1",
     "algorithm": "Logistic Regression",
@@ -26,10 +27,55 @@ ACCEPTED_FP007_V1 = {
 }
 
 
+def load_trusted_checkpoint(
+    release_id: str,
+    *,
+    cfg: ResolvedPipelineConfig | None = None,
+    checkpoint_path: Path | None = None,
+) -> dict | None:
+    """Load the versioned trusted checkpoint for an accepted release if available."""
+    if cfg is not None:
+        embedded = cfg.resolved.get("trusted_release_checkpoint")
+        if embedded and embedded.get("release_id") == release_id:
+            return embedded
+    if release_id != "fp007-v1":
+        return None
+    candidate_path = checkpoint_path
+    if candidate_path is None:
+        base = cfg.root if cfg is not None else Path.cwd()
+        candidate_path = base / DEFAULT_TRUSTED_CHECKPOINT_PATH
+    if candidate_path.is_file():
+        data = read_json(candidate_path)
+        if data.get("release_id") == release_id:
+            return data
+    return None
+
+
+def _check_against_trusted_checkpoint(receipt: dict, trusted_checkpoint: dict) -> None:
+    """Verify all five cryptographic digests and byte sizes against a trusted checkpoint."""
+    for key in (
+        "release_id",
+        "config_fingerprint",
+        "release_manifest_sha256",
+        "test_report_sha256",
+        "test_report_bytes",
+        "test_metrics_sha256",
+        "test_metrics_bytes",
+        "test_metrics_canonical_sha256",
+    ):
+        if receipt.get(key) != trusted_checkpoint.get(key):
+            raise ValueError(
+                f"Artifact '{key}' differs from trusted {trusted_checkpoint.get('release_id')} checkpoint: "
+                f"expected {trusted_checkpoint.get(key)}, got {receipt.get(key)}"
+            )
+
+
 def build_test_report_integrity_receipt(
     release_dir: Path,
     test_metrics_path: Path,
     release_manifest: dict,
+    *,
+    trusted_checkpoint: dict | None = None,
 ) -> dict:
     """Compute SHA-256 integrity receipt over immutable test_report.json and test_metrics.json."""
     release_manifest_path = release_dir / "release_manifest.json"
@@ -61,7 +107,7 @@ def build_test_report_integrity_receipt(
         elif published[key] != value:
             raise ValueError(f"Published test_metrics.json differs on '{key}'")
 
-    return {
+    receipt = {
         "release_id": release_manifest["release_id"],
         "config_fingerprint": expected_fp,
         "release_manifest_sha256": _file_sha256(release_manifest_path),
@@ -71,15 +117,25 @@ def build_test_report_integrity_receipt(
         "test_metrics_bytes": test_metrics_path.stat().st_size,
         "test_metrics_canonical_sha256": fingerprint(report_metrics),
     }
+    checkpoint = trusted_checkpoint if trusted_checkpoint is not None else load_trusted_checkpoint(
+        release_manifest["release_id"]
+    )
+    if checkpoint is not None:
+        _check_against_trusted_checkpoint(receipt, checkpoint)
+    return receipt
 
 
 def write_test_report_integrity_receipt(
     release_dir: Path,
     test_metrics_path: Path,
     release_manifest: dict,
+    *,
+    trusted_checkpoint: dict | None = None,
 ) -> dict:
-    """Create or verify existing separate integrity receipt without mutating release_manifest.json."""
-    receipt = build_test_report_integrity_receipt(release_dir, test_metrics_path, release_manifest)
+    """Create or safely restore integrity receipt after verifying trusted checkpoint (never edits release_manifest)."""
+    receipt = build_test_report_integrity_receipt(
+        release_dir, test_metrics_path, release_manifest, trusted_checkpoint=trusted_checkpoint
+    )
     receipt_path = release_dir / INTEGRITY_RECEIPT_NAME
     if receipt_path.exists():
         existing = read_json(receipt_path)
@@ -94,13 +150,17 @@ def verify_test_report_integrity_receipt(
     release_dir: Path,
     test_metrics_path: Path,
     release_manifest: dict,
+    *,
+    trusted_checkpoint: dict | None = None,
 ) -> dict:
-    """Verify test_report.json and test_metrics.json against test_report_integrity.json."""
+    """Verify test_report.json and test_metrics.json against receipt and trusted checkpoint."""
     receipt_path = release_dir / INTEGRITY_RECEIPT_NAME
     if not receipt_path.is_file():
         raise FileNotFoundError(f"Missing test report integrity receipt: {receipt_path}")
     stored = read_json(receipt_path)
-    computed = build_test_report_integrity_receipt(release_dir, test_metrics_path, release_manifest)
+    computed = build_test_report_integrity_receipt(
+        release_dir, test_metrics_path, release_manifest, trusted_checkpoint=trusted_checkpoint
+    )
     for key in (
         "release_id",
         "config_fingerprint",
@@ -119,7 +179,7 @@ def verify_test_report_integrity_receipt(
 
 
 def verify_bronze(cfg: ResolvedPipelineConfig, *, check_zip_sha256: bool = True) -> dict:
-    """Verify Bronze manifest and all raw BTS ZIP archives."""
+    """Verify Bronze manifest and all raw BTS ZIP archives against configured raw_period."""
     bronze_dir = cfg.path("bronze_dir")
     manifest_path = cfg.path("bronze_manifest")
     if not manifest_path.is_file():
@@ -159,7 +219,7 @@ def verify_bronze(cfg: ResolvedPipelineConfig, *, check_zip_sha256: bool = True)
 
 
 def verify_eda(cfg: ResolvedPipelineConfig, bronze_info: dict | None = None) -> dict:
-    """Verify EDA summary and reconciliation with Bronze."""
+    """Verify EDA summary and reconciliation with Bronze and configured raw_period."""
     eda_dir = cfg.path("eda_report")
     summary_path = eda_dir / "summary.json"
     if not summary_path.is_file():
@@ -167,6 +227,11 @@ def verify_eda(cfg: ResolvedPipelineConfig, bronze_info: dict | None = None) -> 
     summary = read_json(summary_path)
     if not summary.get("manifest_reconciled"):
         raise ValueError("EDA summary is not manifest_reconciled")
+    if (summary["period"]["from"], summary["period"]["to"]) != (
+        cfg.resolved["raw_period"]["start"],
+        cfg.resolved["raw_period"]["end"],
+    ):
+        raise ValueError("EDA period disagrees with configured raw_period")
     if bronze_info is not None:
         if int(summary["period"]["months"]) != bronze_info["months"]:
             raise ValueError("EDA month count disagrees with Bronze")
@@ -181,7 +246,7 @@ def verify_eda(cfg: ResolvedPipelineConfig, bronze_info: dict | None = None) -> 
 
 
 def verify_silver(cfg: ResolvedPipelineConfig, bronze_info: dict | None = None) -> dict:
-    """Verify Silver Parquet/Snappy partitions, receipts, and SHA-256 checksums."""
+    """Verify Silver Parquet/Snappy partitions, receipts, material config, and SHA-256 checksums."""
     silver_dir = cfg.path("silver_dir")
     silver_manifest_path = cfg.path("silver_report") / "processed_manifest.json"
     if not silver_manifest_path.is_file():
@@ -189,6 +254,21 @@ def verify_silver(cfg: ResolvedPipelineConfig, bronze_info: dict | None = None) 
     manifest, digest = verify_silver_layer(silver_dir, silver_manifest_path)
     if manifest["schema_version"] != cfg.resolved["schemas"]["silver_version"]:
         raise ValueError("Silver schema version mismatch")
+
+    expected_months = month_range(cfg.resolved["raw_period"]["start"], cfg.resolved["raw_period"]["end"])
+    if [p["month"] for p in manifest["partitions"]] != expected_months:
+        raise ValueError("Silver partitions disagree with configured raw_period")
+
+    spark_prof = cfg.resolved["spark_profiles"][cfg.resolved["stage_spark_profiles"]["etl"]]
+    stored_cfg = manifest.get("configuration", {})
+    if (
+        stored_cfg.get("master") != f"local[{spark_prof['threads']}]"
+        or stored_cfg.get("driver_memory") != spark_prof["driver_memory"]
+        or int(stored_cfg.get("shuffle_partitions", -1)) != int(spark_prof["shuffle_partitions"])
+        or stored_cfg.get("codec") != spark_prof["parquet_codec"]
+    ):
+        raise ValueError("Silver ETL configuration differs from pipeline spark_profiles.default")
+
     rows = sum(int(part["quality"]["rows"]) for part in manifest["partitions"])
     if bronze_info is not None and rows != bronze_info["rows"]:
         raise ValueError(f"Silver rows ({rows}) differ from Bronze rows ({bronze_info['rows']})")
@@ -201,7 +281,7 @@ def verify_silver(cfg: ResolvedPipelineConfig, bronze_info: dict | None = None) 
 
 
 def verify_gold(cfg: ResolvedPipelineConfig, silver_info: dict | None = None) -> dict:
-    """Verify Gold Parquet/Snappy files, receipts, and FP-005 preprocessor integrity."""
+    """Verify Gold Parquet/Snappy files, receipts, split bounds, and preprocessor integrity."""
     gold_dir = cfg.path("gold_dir")
     gold_manifest_path = cfg.path("gold_report") / "feature_manifest.json"
     if not gold_manifest_path.is_file():
@@ -217,6 +297,12 @@ def verify_gold(cfg: ResolvedPipelineConfig, silver_info: dict | None = None) ->
     expected_dim = int(cfg.resolved["schemas"]["feature_dimension"])
     if identity["feature_version"] != expected_version:
         raise ValueError(f"Gold feature version {identity['feature_version']} != {expected_version}")
+
+    for split_entry in manifest["splits"]:
+        split_name = split_entry["split"]
+        start_cfg, end_cfg = cfg.resolved["splits"][split_name]
+        if split_entry["first_date"] < start_cfg or split_entry["last_date"] > end_cfg:
+            raise ValueError(f"Gold split '{split_name}' dates outside configured bounds {start_cfg}..{end_cfg}")
 
     preprocessor_dir = cfg.path("preprocessor_dir")
     params = read_json(preprocessor_dir / "parameters.json")
@@ -239,13 +325,15 @@ def verify_gold(cfg: ResolvedPipelineConfig, silver_info: dict | None = None) ->
 
 
 def verify_training(cfg: ResolvedPipelineConfig, gold_info: dict | None = None) -> dict:
-    """Verify saved FP-006 model releases, file SHA-256 checksums, and registry."""
+    """Verify saved FP-006 models, file SHA-256 checksums, registry, and material training config."""
     models_dir = cfg.path("models_dir")
     registry_path = models_dir / "model_registry.json"
     if not registry_path.is_file():
         raise FileNotFoundError(f"Model registry missing: {registry_path}")
     registry = read_json(registry_path).get("experiments", [])
-    releases = [path.parent for path in sorted(models_dir.glob("*/experiment.json")) if not path.parent.name.startswith(".")]
+    releases = [
+        path.parent for path in sorted(models_dir.glob("*/experiment.json")) if not path.parent.name.startswith(".")
+    ]
     if not releases:
         raise FileNotFoundError(f"No model releases found under {models_dir}")
     records = [read_json(path / "experiment.json") for path in releases]
@@ -267,6 +355,23 @@ def verify_training(cfg: ResolvedPipelineConfig, gold_info: dict | None = None) 
         if required not in by_id:
             raise FileNotFoundError(f"Required model '{required}' missing from {models_dir}")
 
+    t_cfg = cfg.training_config
+    lr_rec = by_id["lr"]
+    if int(lr_rec.get("auc_bins", -1)) != int(t_cfg["auc_bins"]):
+        raise ValueError(f"LR auc_bins ({lr_rec.get('auc_bins')}) differs from config ({t_cfg['auc_bins']})")
+    if float(lr_rec.get("threshold", -1)) != float(t_cfg["threshold"]):
+        raise ValueError(f"LR threshold ({lr_rec.get('threshold')}) differs from config ({t_cfg['threshold']})")
+    for key, val in t_cfg["lr"].items():
+        if lr_rec["parameters"].get(key) != val:
+            raise ValueError(f"LR parameter '{key}' ({lr_rec['parameters'].get(key)}) differs from config ({val})")
+    if "gbt" in by_id:
+        gbt_rec = by_id["gbt"]
+        if int(gbt_rec["parameters"].get("seed", -1)) != int(cfg.resolved["seed"]):
+            raise ValueError(f"GBT seed differs from config ({cfg.resolved['seed']})")
+        for key, val in t_cfg["gbt"].items():
+            if gbt_rec["parameters"].get(key) != val:
+                raise ValueError(f"GBT parameter '{key}' ({gbt_rec['parameters'].get(key)}) differs from config ({val})")
+
     training_report = cfg.path("training_report")
     model_manifest_path = training_report / "model_manifest.json"
     if not model_manifest_path.is_file():
@@ -285,7 +390,7 @@ def verify_training(cfg: ResolvedPipelineConfig, gold_info: dict | None = None) 
 
 
 def verify_validation(cfg: ResolvedPipelineConfig, training_info: dict | None = None) -> dict:
-    """Verify FP-007 Phase A validation reports without touching test."""
+    """Verify FP-007 Phase A validation reports and material config parameters."""
     eval_dir = cfg.path("evaluation_report")
     required_files = [
         eval_dir / name
@@ -307,8 +412,12 @@ def verify_validation(cfg: ResolvedPipelineConfig, training_info: dict | None = 
     model_sel = read_json(eval_dir / "model_selection.json")
     if model_sel.get("selected_model") != "lr":
         raise ValueError(f"Unexpected selected_model: {model_sel.get('selected_model')}")
-    if val_metrics.get("classification_rule") != CLASSIFICATION_RULE:
-        raise ValueError("Invalid classification rule in validation_metrics.json")
+    if val_metrics.get("classification_rule") != cfg.resolved["classification_rule"]:
+        raise ValueError("Classification rule in validation_metrics.json disagrees with config")
+    if thr_sel.get("selection_rule") != cfg.resolved["threshold_selection_rule"]:
+        raise ValueError("threshold_selection.json rule disagrees with config threshold_selection_rule")
+    if int(val_metrics.get("auc_bins", -1)) != int(cfg.training_config["auc_bins"]):
+        raise ValueError("validation_metrics.json auc_bins disagrees with config")
     if float(val_metrics["threshold"]) != float(thr_sel["optimal_f1"]["threshold"]):
         raise ValueError("validation_metrics.json threshold disagrees with threshold_selection.json")
     if training_info is not None:
@@ -323,7 +432,11 @@ def verify_validation(cfg: ResolvedPipelineConfig, training_info: dict | None = 
     }
 
 
-def verify_release_lock(cfg: ResolvedPipelineConfig, gold_info: dict | None = None, training_info: dict | None = None) -> dict:
+def verify_release_lock(
+    cfg: ResolvedPipelineConfig,
+    gold_info: dict | None = None,
+    training_info: dict | None = None,
+) -> dict:
     """Verify locked release manifest and ensure accepted fp007-v1 remains immutable."""
     release_id = cfg.active_release_id
     release_dir = cfg.path("releases_dir") / release_id
@@ -335,11 +448,18 @@ def verify_release_lock(cfg: ResolvedPipelineConfig, gold_info: dict | None = No
         raise ValueError("Release manifest config_fingerprint verification failed")
     if manifest.get("release_id") != release_id:
         raise ValueError(f"Release ID mismatch: {manifest.get('release_id')} != {release_id}")
+    if manifest.get("threshold_selection_rule") != cfg.resolved["threshold_selection_rule"]:
+        raise ValueError("Locked release threshold_selection_rule differs from pipeline config")
+    if manifest.get("classification_rule") != cfg.resolved["classification_rule"]:
+        raise ValueError("Locked release classification_rule differs from pipeline config")
 
     if release_id == ACCEPTED_FP007_V1["release_id"]:
         for key, expected in ACCEPTED_FP007_V1.items():
             if manifest.get(key) != expected:
                 raise ValueError(f"Accepted fp007-v1 field '{key}' was altered: {manifest.get(key)} != {expected}")
+        trusted = load_trusted_checkpoint(release_id, cfg=cfg)
+        if trusted is not None and _file_sha256(release_path) != trusted["release_manifest_sha256"]:
+            raise ValueError("Accepted fp007-v1 release_manifest.json SHA-256 differs from trusted checkpoint")
 
     if gold_info is not None:
         if (
@@ -364,11 +484,17 @@ def verify_release_lock(cfg: ResolvedPipelineConfig, gold_info: dict | None = No
 
 
 def verify_test_evaluation(cfg: ResolvedPipelineConfig, release_info: dict) -> dict:
-    """Verify immutable test_report.json, docs/fp-007/test_metrics.json, and integrity receipt."""
+    """Verify immutable test_report.json, docs/fp-007/test_metrics.json, receipt, and trusted checkpoint."""
     release_dir = cfg.path("releases_dir") / cfg.active_release_id
     eval_dir = cfg.path("evaluation_report")
     test_metrics_path = eval_dir / "test_metrics.json"
-    receipt = verify_test_report_integrity_receipt(release_dir, test_metrics_path, release_info["manifest"])
+    trusted = load_trusted_checkpoint(cfg.active_release_id, cfg=cfg)
+    receipt = verify_test_report_integrity_receipt(
+        release_dir,
+        test_metrics_path,
+        release_info["manifest"],
+        trusted_checkpoint=trusted,
+    )
     required_eval_files = [
         test_metrics_path,
         eval_dir / "summary.json",

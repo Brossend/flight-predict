@@ -1,0 +1,14 @@
+{
+  "release_id": "fp007-v1",
+  "source_commits": {
+    "fp007_acceptance": "7d05fa48a7be62808992a42f5833f59e624ba49b",
+    "fp008_initial_receipt": "d0774457a8cf2eb4f73568a5c104f98969338f73"
+  },
+  "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
+  "release_manifest_sha256": "821e9bd3f1f3e8e35f5a3e5ddbc75246a204e4feda84ce0dec2a5bd406f99a40",
+  "test_report_sha256": "84378d6781b01427f2b704dfc293e02366e867b0429399296d5f4721cb041400",
+  "test_report_bytes": 4460,
+  "test_metrics_sha256": "87ba524ae4d8d3cd835b6a23466187542d6283621dd6b36abcb4da4dad6f57a2",
+  "test_metrics_bytes": 4396,
+  "test_metrics_canonical_sha256": "17c4732dcfe2b141b4b633aa902b7142d407f9a7856c68637add74a2d578c955"
+}

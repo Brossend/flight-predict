@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import zipfile
 from datetime import date, timedelta
 from pathlib import Path
@@ -40,6 +41,7 @@ from flight_predict.train import fit_model
 from flight_predict.training_metrics import classify, model_scores
 
 RESERVED_IDS = frozenset({"fp007-v1", "lr", "dummy", "gbt", "gbt_pilot"})
+CANDIDATE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 MONTH_WINDOWS = (
     ("2023-02", date(2023, 2, 1), 16),
     ("2024-02", date(2024, 2, 1), 12),
@@ -162,26 +164,56 @@ def create_synthetic_bronze(bronze_dir: Path, manifest_path: Path) -> dict:
     return manifest
 
 
+def validate_candidate_id(candidate_id: str) -> str:
+    """Strictly validate candidate identifier to prevent path traversal or reserved collisions."""
+    if not isinstance(candidate_id, str) or not CANDIDATE_ID_RE.match(candidate_id):
+        raise ValueError(
+            "Invalid candidate_id: use 1-64 ASCII letters, digits, '-' or '_', starting with letter/digit; "
+            "paths, '.', '..' and separators are forbidden."
+        )
+    if candidate_id in RESERVED_IDS:
+        raise ValueError(f"Candidate ID '{candidate_id}' conflicts with reserved production identifiers")
+    return candidate_id
+
+
+def resolve_candidate_work_root(base_root: Path, candidate_id: str, work_root: Path | None = None) -> Path:
+    """Resolve isolated candidate directory under artifacts/candidates without symlink escapes."""
+    validate_candidate_id(candidate_id)
+    if work_root is not None:
+        if work_root.is_symlink():
+            raise ValueError("Candidate work_root cannot be a symbolic link")
+        resolved = work_root.resolve()
+        resolved.mkdir(parents=True, exist_ok=True)
+        return resolved
+
+    artifacts_dir = base_root / "artifacts"
+    candidates_base = artifacts_dir / "candidates"
+    for ancestor in (artifacts_dir, candidates_base):
+        if ancestor.exists() and ancestor.is_symlink():
+            raise ValueError(f"Symlink detected along candidate path: {ancestor}")
+    candidates_base.mkdir(parents=True, exist_ok=True)
+
+    raw_target = candidates_base / candidate_id
+    if raw_target.exists() and raw_target.is_symlink():
+        raise ValueError(f"Candidate directory cannot be a symbolic link: {raw_target}")
+    resolved_base = candidates_base.resolve()
+    resolved_target = raw_target.resolve()
+    if resolved_target.parent != resolved_base or not resolved_target.is_relative_to(resolved_base):
+        raise ValueError(f"Resolved candidate path escapes {resolved_base}: {resolved_target}")
+    resolved_target.mkdir(parents=True, exist_ok=True)
+    return resolved_target
+
+
 def run_synthetic_candidate_pipeline(
     base_cfg: ResolvedPipelineConfig,
     *,
     candidate_id: str,
     work_root: Path | None = None,
-    test_start: str | None = None,
-    test_end: str | None = None,
     fail_on_stage: str | None = None,
     resume_run_id: str | None = None,
 ) -> dict:
     """Execute full isolated end-to-end synthetic pipeline using production components."""
-    if candidate_id in RESERVED_IDS:
-        raise ValueError(f"Candidate ID '{candidate_id}' conflicts with reserved production identifiers")
-    if test_start == "2024-07-01" and test_end == "2024-12-31":
-        raise ValueError(
-            "2024-07-01..2024-12-31 is already used as FP-007 test; specify a new independent test window."
-        )
-
-    root = (work_root or (base_cfg.root / "artifacts/candidates" / candidate_id)).resolve()
-    root.mkdir(parents=True, exist_ok=True)
+    root = resolve_candidate_work_root(base_cfg.root, candidate_id, work_root=work_root)
     cfg = resolve_pipeline_config(
         base_cfg.root / "configs/pipeline.json",
         root=base_cfg.root,
@@ -533,6 +565,7 @@ def run_synthetic_candidate_pipeline(
 
     return {
         "candidate_id": candidate_id,
+        "execution_scope": "synthetic_isolated",
         "work_root": str(root),
         "exit_code": exit_code,
         "run_result": result,
