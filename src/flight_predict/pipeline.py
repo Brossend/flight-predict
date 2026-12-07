@@ -671,7 +671,7 @@ def generate_mermaid_dag(dag: dict[str, StageSpec] | None = None) -> str:
         '        release_lock["release_lock<br/>fp007-v1 release_manifest.json"]',
         "    end",
         '    test_evaluation["test_evaluation<br/>Оценка test + test_report.json"]',
-        '    release_verification["release_verification<br/>SHA-256 квитанция целостности"]',
+        '    release_verification["release_verification<br/>SHA-256 проверка целостности"]',
         '    error_handler[["FAILED -> зависимые BLOCKED -> resume"]]',
         "",
         "    ingestion --> eda",

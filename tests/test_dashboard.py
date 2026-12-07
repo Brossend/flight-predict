@@ -167,5 +167,5 @@ def test_app_does_not_emit_fictional_prediction(monkeypatch):
     app = _page("Прогнозирование")
     app.button[0].click().run()
     assert engine.spark is None
-    assert any("Файлы рабочей модели недоступны" in item.value for item in app.error)
-    assert not any(item.label == "Модельный score" for item in app.metric)
+    assert any("Файлы итоговой модели недоступны" in item.value for item in app.error)
+    assert not any(item.label == "Оценка риска" for item in app.metric)

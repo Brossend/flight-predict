@@ -150,7 +150,7 @@ def main():
         return {keys[key]: float(value) for key, value in data.items()}
 
     def score(page):
-        return float(page.get_by_test_id("stMetric").filter(has_text="Модельный score")
+        return float(page.get_by_test_id("stMetric").filter(has_text="Оценка риска")
                      .get_by_test_id("stMetricValue").inner_text())
 
     with sync_playwright() as playwright:
@@ -197,9 +197,9 @@ def main():
         expect(page.get_by_text("Рабочий порог модели", exact=False)).to_contain_text("0.225")
         expect(page.locator(".js-plotly-plot:visible").first).to_be_visible()
         capture(page, "04-threshold-analysis.png")
-        page.get_by_role("button", name="Принятая модель", exact=True).click()
+        page.get_by_role("button", name="Итоговая модель", exact=True).click()
         expect(page.get_by_role("heading", name="Калибровка на валидационной и тестовой выборках")).to_be_visible()
-        checks.append("Качество: модели, слайдер validation, неизменный рабочий порог, калибровка")
+        checks.append("Качество: модели, ползунок валидации, неизменный рабочий порог, калибровка")
 
         performance["browser_page_seconds"][PAGES[3]] = open_page(page, PAGES[3])
         page.get_by_role("textbox", name="Расстояние, мили").fill("-1")
@@ -209,7 +209,7 @@ def main():
         page.get_by_role("textbox", name="Расстояние, мили").fill("2475")
         start = time.perf_counter()
         page.get_by_role("button", name="Получить прогноз").click()
-        first_metric = page.get_by_test_id("stMetric").filter(has_text="Модельный score")
+        first_metric = page.get_by_test_id("stMetric").filter(has_text="Оценка риска")
         expect(first_metric).to_be_visible(timeout=75_000)
         performance["browser_first_prediction_seconds"] = time.perf_counter() - start
         first_score = score(page)

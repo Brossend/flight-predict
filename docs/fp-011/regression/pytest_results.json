@@ -1,18 +1,9 @@
 {
   "status": "PASS",
-  "checked_at_utc": "2026-12-07T12:30:36.941523+00:00",
+  "checked_at_utc": "2026-12-07T16:11:39.360085+00:00",
   "command": "python -m pytest -q",
-  "latest_summary": "90 passed in 239.33s (0:03:59)",
+  "latest_summary": "90 passed in 176.89s (0:02:56)",
   "passed": 90,
   "failed": 0,
-  "skipped": 0,
-  "prior_commit_a7192b5_run": {
-    "commit": "a7192b5ec09289f30655629f7d1fdfc05d86a1d0",
-    "command": "python -m pytest -q",
-    "summary": "90 passed in 166.30s (0:02:46)",
-    "passed": 90,
-    "duration_seconds": 166.3,
-    "failed": 0,
-    "skipped": 0
-  }
+  "skipped": 0
 }

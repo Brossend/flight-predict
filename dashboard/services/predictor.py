@@ -60,7 +60,7 @@ class Predictor:
             except Exception:
                 LOGGER.exception("Accepted release could not be loaded")
                 raise InferenceError(
-                    "Файлы рабочей модели недоступны. Восстановите проверенные файлы релиза, "
+                    "Файлы итоговой модели недоступны. Восстановите проверенные файлы итоговой "
                     "модели и препроцессора из переносимого пакета. "
                     "В WSL запустите bash scripts/dashboard-wsl.sh, затем повторите проверку."
                 ) from None

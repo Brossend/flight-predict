@@ -14,7 +14,7 @@ from dashboard.services.predictor import InferenceError, predictor
 
 
 def _score(records, *, single=False):
-    with st.spinner("Проверяем релиз и рассчитываем прогноз…"):
+    with st.spinner("Проверяем файлы модели и рассчитываем прогноз…"):
         engine = predictor()
         results, timings = engine.predict(records, single=single)
     totals = st.session_state.setdefault("prediction_totals", {"rows": 0, "warned": 0, "codes": Counter()})
@@ -26,7 +26,7 @@ def _score(records, *, single=False):
 
 def _timings(timings):
     with st.expander("Время обработки на сервере"):
-        st.caption("Холодная загрузка релиза" if timings["cold"] else "Прогретый инференс")
+        st.caption("Холодная загрузка модели" if timings["cold"] else "Прогретый расчёт")
         labels = {"verification_seconds": "Проверка файлов", "spark_init_seconds": "Инициализация Spark",
                   "release_and_components_load_seconds": "Загрузка модели и препроцессора",
                   "inference_seconds": "Инференс"}
@@ -75,7 +75,7 @@ def _single():
         label = "Риск выше рабочего порога" if result["prediction"] else "Риск не превышает рабочий порог"
         st.subheader(label)
         a, b, c = st.columns(3)
-        a.metric("Модельный score", f"{result['score']:.6f}", border=True)
+        a.metric("Оценка риска", f"{result['score']:.6f}", border=True)
         b.metric("Рабочий порог", f"{result['threshold']:.3f}", border=True)
         c.metric("Бинарный прогноз", result["prediction"], border=True)
         st.caption(f"Модель {result['algorithm']}. Прогноз получен {timestamp}.")
@@ -150,7 +150,7 @@ def render():
     mode = st.segmented_control("Режим прогноза", ["Один рейс", "Пакетный CSV"],
                                 default="Один рейс", label_visibility="collapsed")
     engine = predictor()
-    if engine.service is not None and st.sidebar.button("Повторно проверить релиз"):
+    if engine.service is not None and st.sidebar.button("Повторно проверить модель"):
         try:
             engine.load(refresh=True)
             st.success("Контрольные суммы подтверждены.")

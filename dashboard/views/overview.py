@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from dashboard.components.charts import COLORS, count, heading, limits, metric, plot
+from dashboard.components.charts import COLORS, count, heading, limits, metric, plot, plural
 from dashboard.services.artifacts import overview_kpis, report
 
 
@@ -20,10 +20,13 @@ def render():
         col.metric(label, value, border=True)
 
     period = kpis["period"]
+    sources = plural(kpis["source_files"], "исходный архив ZIP", "исходных архива ZIP", "исходных архивов ZIP")
+    features = plural(kpis["dimensions"], "признак", "признака", "признаков")
+    models_text = plural(kpis["models"], "основная модель", "основные модели", "основных моделей")
     st.caption(
         f'Период с {period["start"]} по {period["end"]}. '
-        f'Загружено {kpis["source_files"]} исходных ZIP, сформировано {kpis["dimensions"]} признаков, '
-        f'обучено {kpis["models"]} основные модели.'
+        f'Загружено {kpis["source_files"]} {sources}, сформировано {kpis["dimensions"]} {features}, '
+        f'обучено {kpis["models"]} {models_text}.'
     )
     left, right = st.columns([2, 1])
     monthly = report(3, "monthly_statistics.csv")

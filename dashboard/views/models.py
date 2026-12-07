@@ -9,7 +9,7 @@ from dashboard.components.charts import AMBER, COLORS, count, heading, metric, p
 from dashboard.services.artifacts import report
 
 NAMES = {"dummy": "Dummy", "lr": "Logistic Regression", "gbt": "Gradient Boosted Trees",
-         "gbt_pilot": "GBT Pilot"}
+         "gbt_pilot": "GBT (пилот)"}
 METRICS = {"roc_auc": "ROC-AUC", "pr_auc": "PR-AUC", "accuracy": "Accuracy",
            "balanced_accuracy": "Balanced accuracy", "precision": "Precision", "recall": "Recall",
            "f1": "F1", "brier": "Brier"}
@@ -45,13 +45,13 @@ def comparison():
     with b:
         st.markdown("**Ресурсы обучения**")
         st.dataframe(full[["Модель", "train_rows", "fit_seconds", "model_bytes"]].rename(columns={
-            "train_rows": "Строки train", "fit_seconds": "Fit, с", "model_bytes": "Модель, байт",
+            "train_rows": "Строки обучения", "fit_seconds": "Обучение, с", "model_bytes": "Модель, байт",
         }), hide_index=True)
     st.dataframe(full[["Модель", *METRICS]].rename(columns=METRICS), hide_index=True)
     with st.expander("Пилотный GBT на подвыборке обучения"):
         st.dataframe(data.loc[data["id"].eq("gbt_pilot"),
                      ["Модель", *METRICS, "train_rows", "fit_seconds", "model_bytes"]].rename(columns={
-                         **METRICS, "train_rows": "Строки train", "fit_seconds": "Fit, с",
+                         **METRICS, "train_rows": "Строки обучения", "fit_seconds": "Обучение, с",
                          "model_bytes": "Модель, байт",
                      }), hide_index=True)
 
@@ -83,10 +83,10 @@ def comparison():
 
 def thresholds(release):
     st.subheader("Исследовательский порог")
-    st.caption("Слайдер показывает метрики на валидационной выборке.")
+    st.caption("Ползунок показывает метрики на валидационной выборке.")
     table = report(7, "threshold_metrics.csv")
     accepted = float(release["threshold"])
-    selected = st.slider("Порог на validation", 0.0, 1.0, accepted, 0.001, format="%.3f")
+    selected = st.slider("Порог на валидационной выборке", 0.0, 1.0, accepted, 0.001, format="%.3f")
     row = threshold_row(table, selected)
     st.caption(f"Рабочий порог модели {accepted:.3f}. Правило {release['classification_rule']}.")
     for col, key in zip(st.columns(6), THRESHOLD_METRICS):
@@ -116,7 +116,7 @@ def confusion_matrix(data, key):
 
 
 def accepted_model(release):
-    st.subheader("Принятый релиз")
+    st.subheader("Итоговая модель")
     validation, test = (report(7, f"{name}_metrics.json") for name in ("validation", "test"))
     for col, (label, key) in zip(st.columns(4), [
         ("ROC-AUC на тестовой выборке", "roc_auc"), ("PR-AUC на тестовой выборке", "pr_auc"),
@@ -126,9 +126,9 @@ def accepted_model(release):
     st.caption(f"Logistic Regression при пороге {release['threshold']:.3f}")
     st.dataframe(pd.DataFrame([
         {"Выборка": name, **{label: data[key] for key, label in METRICS.items()}, "ECE": data["ece"]}
-        for name, data in [("validation", validation), ("test", test)]
+        for name, data in [("Валидация", validation), ("Тест", test)]
     ]), hide_index=True)
-    for col, (name, data) in zip(st.columns(2), [("validation", validation), ("test", test)]):
+    for col, (name, data) in zip(st.columns(2), [("валидация", validation), ("тест", test)]):
         with col:
             st.markdown(f"**Матрица ошибок ({name})**")
             confusion_matrix(data, f"matrix-{name}")
@@ -141,7 +141,7 @@ def accepted_model(release):
     calibration = report(7, "calibration_statistics.csv").query("rows > 0")
     chart = px.line(calibration, x="mean_score", y="observed_rate", color="split",
                     markers=True, hover_data=["rows"], color_discrete_sequence=COLORS,
-                    labels={"mean_score": "Средний score", "observed_rate": "Фактическая доля задержек",
+                    labels={"mean_score": "Средняя оценка риска", "observed_rate": "Фактическая доля задержек",
                             "split": "Выборка", "rows": "Рейсы"})
     chart.add_shape(type="line", x0=0, y0=0, x1=1, y1=1, line={"dash": "dot", "color": "#8799B1"})
     chart.update_xaxes(range=[0, 1], tickformat=".0%")
@@ -161,7 +161,7 @@ def accepted_model(release):
     groups = report(7, "error_analysis.csv")
     group_names = {"month": "Месяц", "carrier": "Перевозчик", "origin": "Аэропорт отправления",
                    "destination": "Аэропорт назначения", "distance_band": "Расстояние",
-                   "score_band": "Диапазон score", "departure_hour": "Час вылета",
+                   "score_band": "Диапазон оценки риска", "departure_hour": "Час вылета",
                    "scheduled_departure_hour": "Час вылета", "day_of_week": "День недели",
                    "carrier_other": "Перевозчик (OTHER)", "origin_other": "Отправление (OTHER)",
                    "destination_other": "Назначение (OTHER)", "route_other": "Маршрут (OTHER)"}
@@ -177,15 +177,15 @@ def accepted_model(release):
 
 
 def render():
-    heading("Модели машинного обучения", "Сравнение экспериментов и оценка рабочей модели")
+    heading("Модели машинного обучения", "Сравнение экспериментов и оценка итоговой модели")
     release = report(7, "release_manifest.json")
     tab = st.segmented_control(
-        "Анализ качества", ["Сравнение", "Анализ порога", "Принятая модель"],
+        "Анализ качества", ["Сравнение", "Анализ порога", "Итоговая модель"],
         default="Сравнение", label_visibility="collapsed",
     )
     if tab == "Анализ порога":
         thresholds(release)
-    elif tab == "Принятая модель":
+    elif tab == "Итоговая модель":
         accepted_model(release)
     else:
         comparison()

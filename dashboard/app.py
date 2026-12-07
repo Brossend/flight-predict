@@ -31,7 +31,7 @@ with st.sidebar:
         report(7, "test_metrics.json")
         st.caption("Отчёт по тестовой выборке доступен")
     except ArtifactError:
-        st.warning("Отчёт test недоступен")
+        st.warning("Отчёт по тестовой выборке недоступен")
     release_status = st.empty()
     st.link_button("Репозиторий GitHub", "https://github.com/Brossend/flight-predict")
 

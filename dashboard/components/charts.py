@@ -24,6 +24,14 @@ def count(value):
     return f"{value:,}".replace(",", " ")
 
 
+def plural(value, one, few, many):
+    mod100 = abs(value) % 100
+    mod10 = mod100 % 10
+    if 11 <= mod100 <= 14 or mod10 == 0 or mod10 >= 5:
+        return many
+    return one if mod10 == 1 else few
+
+
 def metric(value):
     return f"{value:.6f}".replace(".", ",")
 

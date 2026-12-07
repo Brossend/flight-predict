@@ -11,8 +11,8 @@ from dashboard.services.artifacts import latest_pipeline, read, report
 
 STAGES = {
     "ingestion": "Bronze", "eda": "EDA", "etl": "Silver", "features": "Gold",
-    "training": "Обучение", "validation": "Validation", "release_lock": "Фиксация релиза",
-    "test_evaluation": "Оценка test", "release_verification": "Проверка релиза",
+    "training": "Обучение", "validation": "Валидация", "release_lock": "Фиксация модели",
+    "test_evaluation": "Тестовая оценка", "release_verification": "Проверка целостности",
 }
 STATES = {
     "SUCCESS": ("Выполнено", GREEN), "SKIPPED": ("Пропущено", BLUE),
@@ -46,7 +46,7 @@ def _pipeline():
     a, b, c = st.columns(3)
     a.metric("Версия DAG", config["pipeline_version"], border=True)
     b.metric("Статус запуска", STATES.get(manifest["status"], UNKNOWN)[0], border=True)
-    c.metric("Рабочая модель", "Logistic Regression", border=True)
+    c.metric("Итоговая модель", "Logistic Regression", border=True)
     st.graphviz_chart(_graph(stages, dag))
     st.caption("Синий обозначает пропуск узла, зелёный обозначает выполнение.")
     verified = report(8, "artifact_verification.json")
@@ -67,15 +67,15 @@ def _pipeline():
     receipt = report(8, "release_integrity.json")["receipt"]
     check_status = {"PASS": "пройдена", "FAIL": "ошибка"}.get(verified["status"], "нет данных")
     st.caption(f"Проверка файлов по историческому отчёту {check_status}.")
-    st.caption(f"Отпечаток рабочей модели {receipt['config_fingerprint']}")
+    st.caption(f"Отпечаток итоговой модели {receipt['config_fingerprint']}")
 
     a, b = st.columns([2, 1])
     with a:
         st.subheader("Историческое время выполнения")
         elapsed = report(8, "summary.json")["historical_full_timings_seconds"]
-        frame = pd.DataFrame([{"Этап": STAGES.get(key, "Оценка качества модели"), "Секунды": value}
+        frame = pd.DataFrame([{"Узел": STAGES.get(key, "Оценка качества модели"), "Секунды": value}
                               for key, value in elapsed.items()])
-        plot(px.bar(frame, x="Секунды", y="Этап", orientation="h", text_auto=".1f"), "pipeline-time")
+        plot(px.bar(frame, x="Секунды", y="Узел", orientation="h", text_auto=".1f"), "pipeline-time")
     with b:
         st.subheader("Ресурсы запуска")
         resources = metrics.get("resources") or report(8, "resource_metrics.json")["preflight_resources"]
@@ -130,15 +130,15 @@ def _monitoring():
         st.subheader("Распределение оценок риска")
         bins = report(7, "calibration_statistics.csv").copy()
         bins["Доля"] = bins.rows / bins.groupby("split").rows.transform("sum")
-        bins["Score"] = bins.apply(lambda r: f'{r.bin_lower:.1f}–{r.bin_upper:.1f}', axis=1)
-        plot(px.bar(bins, x="Score", y="Доля", color="split", barmode="group",
+        bins["Диапазон риска"] = bins.apply(lambda r: f'{r.bin_lower:.1f}–{r.bin_upper:.1f}', axis=1)
+        plot(px.bar(bins, x="Диапазон риска", y="Доля", color="split", barmode="group",
                     hover_data=["rows"], labels={"split": "Выборка", "rows": "Рейсы"}),
              "monitor-scores", percent=True)
 
     st.subheader("Историческое качество")
     baseline = pd.DataFrame(report_data["prediction_baselines"]).T.rename_axis("Выборка").reset_index()
     st.dataframe(baseline.rename(columns={
-        "rows": "Рейсы", "mean_score": "Средний score", "alert_rate": "Доля прогнозов выше порога",
+        "rows": "Рейсы", "mean_score": "Средняя оценка риска", "alert_rate": "Доля прогнозов выше порога",
         "roc_auc": "ROC-AUC", "pr_auc": "PR-AUC", "precision": "Precision", "recall": "Recall",
         "f1": "F1", "brier": "Brier", "ece": "ECE",
     }), hide_index=True)
