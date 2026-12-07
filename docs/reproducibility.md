@@ -39,5 +39,6 @@
 - [Результаты тестов на версии воспроизводимости](reproducibility/final_test_results.json), [повторная проверка перед публикацией](reproducibility/regression/README.md) и [журнал проверки](reproducibility/execution-log.txt)
 - [Соответствие требованиям проекта](reproducibility/requirements_traceability.md) и [подборка иллюстраций](reproducibility/presentation_assets.md)
 - [Контрольный ноутбук проверки модели](../notebooks/datasphere_release_check.ipynb)
+- [Документация публикации в Yandex Object Storage](cloud/object-storage.md), [манифест бакета](cloud/storage-manifest.json) и [отчёт проверки бакета](cloud/storage-verification.json)
 
-Доступ к университетской организации Yandex Cloud получен, бакет Object Storage создан и пока пуст. Загрузка файлов и проверка в DataSphere ещё не выполнены. Предстоящие работы включают размещение переносимого пакета и метаданных в Object Storage, проверку совместимости среды DataSphere и контрольный прогноз в облаке.
+Итоговый комплект из 38 объектов (2 767 751 байт) загружен в бакет `flightpredict-team4-lyamtsev` с обратной скачкой, нулевым расхождением SHA-256 и подтверждённым восстановлением модели непосредственно из скачанного архива `models/logistic-regression-v1.zip` на локальном Spark 4.1.4. Отдельная проверка ACL, биллинга и ресурсов каталога `team-4` через локальный PowerShell, а также запуск контрольного прогноза в DataSphere ещё не выполнены.

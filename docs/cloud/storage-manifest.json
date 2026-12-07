@@ -1,0 +1,297 @@
+{
+  "manifest_version": "1.0",
+  "generated_at_utc": "2026-12-07T17:17:19.288349+00:00",
+  "published_at_utc": "2026-12-07T17:29:27.521Z",
+  "cloud": {
+    "name": "urfu-ml-automation-2026",
+    "id": "b1gu54ms6upp3h6acs9p",
+    "folder_name": "team-4",
+    "folder_id": "b1gt0hsgglqfg5jdm0jv"
+  },
+  "bucket": {
+    "name": "flightpredict-team4-lyamtsev",
+    "s3_uri": "s3://flightpredict-team4-lyamtsev/",
+    "console_url": "https://console.yandex.cloud/folders/b1gt0hsgglqfg5jdm0jv/storage/buckets/flightpredict-team4-lyamtsev",
+    "console_buckets_url": "https://console.yandex.cloud/folders/b1gt0hsgglqfg5jdm0jv/storage/buckets",
+    "storage_class": "STANDARD",
+    "max_size_bytes": 1073741824,
+    "created_at": "2026-12-07 11:20:02",
+    "declared_access": "authenticated_only",
+    "declared_versioning": "disabled"
+  },
+  "source_commit": "c2f4cb20d544843279ea7686abf18fe9b9745e0b",
+  "object_count": 38,
+  "total_size_bytes": 2767751,
+  "total_size_mib": 2.6395,
+  "quota_limit_bytes": 1073741824,
+  "quota_share_percent": 0.257767,
+  "checksums_excluded_self": "metadata/checksums.sha256",
+  "objects": [
+    {
+      "source_path": "generated bucket root README.md",
+      "object_key": "README.md",
+      "size_bytes": 11120,
+      "sha256": "7a162e3e0590433e42942e2d092987eb257147d760bab5a8546327b51e309282",
+      "purpose": "Паспорт бакета Object Storage с описанием модели, метриками, структурой и командами проверки"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/01-overview.png",
+      "object_key": "figures/dashboard/01-overview.png",
+      "size_bytes": 113631,
+      "sha256": "bd36202ba1839520ef4685dd5d45d000f1a6ef613029400c0c6923ac1536f79d",
+      "purpose": "Экран обзора проекта и ключевых показателей дашборда"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/02-flight-analytics.png",
+      "object_key": "figures/dashboard/02-flight-analytics.png",
+      "size_bytes": 91039,
+      "sha256": "1a8f542e37ddd058ad0c526e7aad33b1d76541e014cbeddde15efdb5fdd47abd",
+      "purpose": "Экран исторической аналитики авиарейсов"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/03-model-comparison.png",
+      "object_key": "figures/dashboard/03-model-comparison.png",
+      "size_bytes": 117161,
+      "sha256": "3928c8c7a626d92a4bb4bd9fa8d006f87ad5b24d70b3a4d4253b7be1483c6a84",
+      "purpose": "Экран сравнения моделей Dummy, Logistic Regression и GBT"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/04-threshold-analysis.png",
+      "object_key": "figures/dashboard/04-threshold-analysis.png",
+      "size_bytes": 116309,
+      "sha256": "521a311dc21a488e55520cb2ecac611fd708efc053686940218103b20feb12e1",
+      "purpose": "Экран анализа рабочего порога и калибровки"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/05-prediction-result.png",
+      "object_key": "figures/dashboard/05-prediction-result.png",
+      "size_bytes": 103422,
+      "sha256": "1a729e871c99a529b338826556198af3a45b28b64bb2f39d01628d365be31f47",
+      "purpose": "Экран единичного прогноза с оценкой риска и рабочим порогом"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/06-prediction-warning.png",
+      "object_key": "figures/dashboard/06-prediction-warning.png",
+      "size_bytes": 119377,
+      "sha256": "414acc3da459e4ca2f1f2713f03410e1666fd6732f4f087d413213a006a01e2e",
+      "purpose": "Экран предупреждений качества входных данных при инференсе"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/07-batch-prediction.png",
+      "object_key": "figures/dashboard/07-batch-prediction.png",
+      "size_bytes": 107064,
+      "sha256": "1df701c261bba52e72f919654684cf8a1acd59aa247a47b8eb5594a18686ff5d",
+      "purpose": "Экран пакетной обработки CSV-файла и экспорта прогнозов"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/08-pipeline.png",
+      "object_key": "figures/dashboard/08-pipeline.png",
+      "size_bytes": 140538,
+      "sha256": "444256e430b6d22eeb4f6a84001ca4770b466fbece5d5657bc55b75ecdb27a05",
+      "purpose": "Экран графа зависимостей Pipeline v1 и статуса итоговой модели"
+    },
+    {
+      "source_path": "docs/dashboard/screenshots/09-monitoring.png",
+      "object_key": "figures/dashboard/09-monitoring.png",
+      "size_bytes": 103879,
+      "sha256": "677384be5509813c23acad95066b20d1551fc2492fea7381effd93739dc7db06",
+      "purpose": "Экран мониторинга слоёв данных и распределения оценок риска"
+    },
+    {
+      "source_path": "docs/data-processing/figures/01-storage.png",
+      "object_key": "figures/data-processing/01-storage.png",
+      "size_bytes": 89449,
+      "sha256": "41f52e55583193dbd5f01c356518c74c88998958d70dad3b74360285c989d73a",
+      "purpose": "Физический объём слоёв хранения Bronze, Silver и CSV"
+    },
+    {
+      "source_path": "docs/data-processing/figures/02-csv-parquet.png",
+      "object_key": "figures/data-processing/02-csv-parquet.png",
+      "size_bytes": 82906,
+      "sha256": "0f4ceb037cbba65f2811503da1756b8b667286d09b5bf4e5b90f317799a7ec76",
+      "purpose": "Сравнение скорости и объёма запросов CSV и Parquet/Snappy"
+    },
+    {
+      "source_path": "docs/data-processing/figures/03-partitioning.png",
+      "object_key": "figures/data-processing/03-partitioning.png",
+      "size_bytes": 83439,
+      "sha256": "6d2c7e3140892d2d8d065ae9358b6e306e97bc0083ed5769a58b2b27b24a9dc3",
+      "purpose": "Влияние партиционирования по году и месяцу на время чтения Spark"
+    },
+    {
+      "source_path": "docs/data-processing/figures/04-cache.png",
+      "object_key": "figures/data-processing/04-cache.png",
+      "size_bytes": 59764,
+      "sha256": "25a9b25b1a187e5accaece4f187ac1cf4e378447ff54a6f71c6764fa13098cf9",
+      "purpose": "Влияние кеширования Spark на повторные аналитические запросы"
+    },
+    {
+      "source_path": "docs/data-processing/figures/05-monthly-etl.png",
+      "object_key": "figures/data-processing/05-monthly-etl.png",
+      "size_bytes": 77163,
+      "sha256": "f895b3777bd12d42c2f00b85d8f2edd0bbef02c097d2f7c117405931c6f466d8",
+      "purpose": "Помесячная статистика пересчёта 24 партиций Silver"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/01-roc-curves.png",
+      "object_key": "figures/model-evaluation/01-roc-curves.png",
+      "size_bytes": 158842,
+      "sha256": "f14b14ebc0d2c307558ce46a1a0b89a2b514cf25451df83c60766f71806d532e",
+      "purpose": "Кривые ROC на валидации (Dummy, Logistic Regression, GBT)"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/02-pr-curves.png",
+      "object_key": "figures/model-evaluation/02-pr-curves.png",
+      "size_bytes": 118032,
+      "sha256": "4736b63b30099dc7939bdbc54f4983f25d481315254cd51850b7dbd69ae73159",
+      "purpose": "Кривые Precision-Recall на валидации с базовой частотой и порогом 0.225"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/03-threshold-metrics.png",
+      "object_key": "figures/model-evaluation/03-threshold-metrics.png",
+      "size_bytes": 150035,
+      "sha256": "0d4e0d64bbad51b42f69b871a394ee992b7090def61cc1c2549932da73ef53fb",
+      "purpose": "Зависимость Precision, Recall, F1 и Balanced accuracy от порога"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/04-test-confusion-matrix.png",
+      "object_key": "figures/model-evaluation/04-test-confusion-matrix.png",
+      "size_bytes": 78673,
+      "sha256": "7af185d224336889ba7b1505fc399a5bf0bda582922e1607a51af3020de5e98e",
+      "purpose": "Матрица ошибок Logistic Regression на тесте при пороге 0.225"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/05-validation-confusion-comparison.png",
+      "object_key": "figures/model-evaluation/05-validation-confusion-comparison.png",
+      "size_bytes": 109004,
+      "sha256": "ed91e2b0492d11a1b029760c1418ee416a5d7cc207a3b69aa62ef3cb094ebdf4",
+      "purpose": "Сравнение матриц ошибок валидации на порогах 0.5 и 0.225"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/06-validation-vs-test.png",
+      "object_key": "figures/model-evaluation/06-validation-vs-test.png",
+      "size_bytes": 105565,
+      "sha256": "aa8a411d064061169d2073f5cbb102353a0f43a530b13108069c38282c2806b5",
+      "purpose": "Сопоставление итоговых метрик валидации и теста"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/07-reliability-diagram.png",
+      "object_key": "figures/model-evaluation/07-reliability-diagram.png",
+      "size_bytes": 138348,
+      "sha256": "90beffa3b62eb90024aa8d39aadfa1f83cfa6e551cb718839b2a449a9dceb131",
+      "purpose": "Кривая калибровки оценок риска на валидации и тесте"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/08-monthly-test-metrics.png",
+      "object_key": "figures/model-evaluation/08-monthly-test-metrics.png",
+      "size_bytes": 174643,
+      "sha256": "6a4d1bb45c9fbe43f5eb28629ac06a982e68a2305c5506588501b19d0cd69c60",
+      "purpose": "Помесячная динамика качества модели на тестовой выборке"
+    },
+    {
+      "source_path": "docs/model-evaluation/figures/09-error-analysis.png",
+      "object_key": "figures/model-evaluation/09-error-analysis.png",
+      "size_bytes": 187271,
+      "sha256": "ab14224e9ab4d0751e53b09d57cef9348c4d7b81375627190c02c9ee06f0895b",
+      "purpose": "Анализ ошибок на тесте по перевозчикам и плановому часу вылета"
+    },
+    {
+      "source_path": "generated metadata/checksums.sha256",
+      "object_key": "metadata/checksums.sha256",
+      "size_bytes": 3882,
+      "sha256": "36d04d0de8556546671914afe85c545f595b6aeddca05e799762d371d7a78121",
+      "purpose": "Контрольные суммы SHA-256 всех загружаемых объектов бакета (за исключением самого checksums.sha256)"
+    },
+    {
+      "source_path": "docs/feature-engineering/feature_schema.json",
+      "object_key": "metadata/feature-schema.json",
+      "size_bytes": 28159,
+      "sha256": "1165ebc7b8d7233b87e8a6307dcbf66639de27e0d992dd3474ed3d0fe8c27a3b",
+      "purpose": "Схема 110 признаков слоя Gold и словарь категорий препроцессора"
+    },
+    {
+      "source_path": "artifacts/releases/fp007-v1/release_manifest.json",
+      "object_key": "metadata/release-manifest.json",
+      "size_bytes": 4598,
+      "sha256": "821e9bd3f1f3e8e35f5a3e5ddbc75246a204e4feda84ce0dec2a5bd406f99a40",
+      "purpose": "Оригинальный неизменяемый манифест итоговой модели перед тестовой оценкой"
+    },
+    {
+      "source_path": "docs/reproducibility/regression/portable_verification.json",
+      "object_key": "metadata/release-verification.json",
+      "size_bytes": 3720,
+      "sha256": "5b9072f9fc5f14dceecbde2b600c07424b46a2fdd5aa88d0276abcde1a263dc1",
+      "purpose": "Актуальный отчёт проверки распакованного переносимого пакета после реорганизации репозитория"
+    },
+    {
+      "source_path": "configs/trusted-release.json",
+      "object_key": "metadata/trusted-release.json",
+      "size_bytes": 734,
+      "sha256": "32e4e5dda0c366d9e8bfd8f486f4b5d169235eb3500cb045526999c10f91ffa0",
+      "purpose": "Эталонный файл контрольных сумм итоговой модели и тестовых отчётов"
+    },
+    {
+      "source_path": "artifacts/portable/fp007-v1-portable.zip",
+      "object_key": "models/logistic-regression-v1.zip",
+      "size_bytes": 31916,
+      "sha256": "cee291c413e5fb6e915a98e89e4eb48cc98527b9597c7264518dd5c7fd999e59",
+      "purpose": "Переносимый архив итоговой модели Logistic Regression (38 файлов, препроцессор и контрольные примеры)"
+    },
+    {
+      "source_path": "notebooks/datasphere_release_check.ipynb",
+      "object_key": "notebooks/datasphere_release_check.ipynb",
+      "size_bytes": 6801,
+      "sha256": "51c263a40feb8fef973e36bfbad19c09f78bb7ad507bf6a35c1bb3f71405a5ce",
+      "purpose": "Контрольный ноутбук проверки восстановления итоговой модели для будущей проверки в DataSphere"
+    },
+    {
+      "source_path": "docs/model-evaluation/confusion_matrices.csv",
+      "object_key": "reports/confusion-matrices.csv",
+      "size_bytes": 464,
+      "sha256": "7f04d638927b8e170f0ca4d31cf84efc9f487a90e079c344b212d2dca8dbb4d4",
+      "purpose": "Матрицы ошибок итоговой модели на валидации и тесте"
+    },
+    {
+      "source_path": "docs/model-training/experiment_results.csv",
+      "object_key": "reports/experiment-results.csv",
+      "size_bytes": 811,
+      "sha256": "b61226cb2d86b343708e6fafd2acd771c21300076611f8cdcf7e0b40f7221039",
+      "purpose": "Сводная таблица длительности обучения и размеров моделей Dummy, Logistic Regression и GBT"
+    },
+    {
+      "source_path": "docs/model-evaluation.md (bucket-adapted links)",
+      "object_key": "reports/model-evaluation.md",
+      "size_bytes": 28386,
+      "sha256": "a8e166d30bacf52becfdb61a3b866a1228dfd0d7daa1b7900652db3a673bec3a",
+      "purpose": "Копия технического отчёта оценки качества модели с актуальными ссылками для бакета и GitHub"
+    },
+    {
+      "source_path": "docs/reproducibility/project_summary.md (bucket-adapted links)",
+      "object_key": "reports/project-summary.md",
+      "size_bytes": 9323,
+      "sha256": "ca7fb9c1848972c2fbbdd74888a10f41cb47b10d2d9aa484ee556df662672308",
+      "purpose": "Копия итоговой сводки показателей проекта с актуальными ссылками для бакета и GitHub"
+    },
+    {
+      "source_path": "docs/model-evaluation/test_metrics.json",
+      "object_key": "reports/test-metrics.json",
+      "size_bytes": 4396,
+      "sha256": "87ba524ae4d8d3cd835b6a23466187542d6283621dd6b36abcb4da4dad6f57a2",
+      "purpose": "Итоговые метрики однократной оценки модели на тестовой выборке (июль - декабрь 2024)"
+    },
+    {
+      "source_path": "docs/model-evaluation/validation_metrics.json",
+      "object_key": "reports/validation-metrics.json",
+      "size_bytes": 2939,
+      "sha256": "c831052f2f06e589e4348f4fe4cf0c03243a58eb10c06d6ad9435b005a3b06d7",
+      "purpose": "Метрики сравнения моделей и подбора порога на валидационной выборке (январь - июнь 2024)"
+    },
+    {
+      "source_path": "docs/model-evaluation/inference_examples.json",
+      "object_key": "samples/inference-examples.json",
+      "size_bytes": 4948,
+      "sha256": "b5316af0b15911726be59ca223e6fc43d3e5dededeb0706cb9e6c72135b8b252",
+      "purpose": "Восемь контрольных сценариев инференса и эталонные прогнозы для проверки воспроизводимости"
+    }
+  ]
+}

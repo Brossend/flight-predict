@@ -1,0 +1,430 @@
+{
+  "verified_at_utc": "2026-12-07T17:36:24.320860+00:00",
+  "status": "PARTIAL_PASS_OBJECT_AND_MODEL_VERIFIED_CLOUD_AUDIT_PENDING",
+  "cloud": {
+    "name": "urfu-ml-automation-2026",
+    "id": "b1gu54ms6upp3h6acs9p",
+    "folder_name": "team-4",
+    "folder_id": "b1gt0hsgglqfg5jdm0jv"
+  },
+  "bucket": {
+    "name": "flightpredict-team4-lyamtsev",
+    "storage_class": "STANDARD",
+    "max_size_bytes": 1073741824,
+    "console_url": "https://console.yandex.cloud/folders/b1gt0hsgglqfg5jdm0jv/storage/buckets/flightpredict-team4-lyamtsev"
+  },
+  "upload_and_download": {
+    "status": "PASS",
+    "method": "yc --profile flightpredict-urfu storage s3 cp (local PowerShell)",
+    "first_object_uploaded_utc": "2026-12-07T17:28:38.714Z",
+    "last_object_uploaded_utc": "2026-12-07T17:29:27.521Z",
+    "upload_span_seconds": 48.807,
+    "uploaded_objects": 38,
+    "downloaded_objects": 38,
+    "total_bytes": 2767751,
+    "all_keys_forward_slash": true,
+    "sha256_mismatches": 0,
+    "checksums_sha256_entries_verified": 37,
+    "broken_links_in_downloaded_markdown": 0,
+    "downloaded_verification_dir": "C:\\Users\\bross\\AppData\\Local\\Temp\\flightpredict-verify-c5e1730f-1564-481d-92fe-d42902b4b91c",
+    "objects": [
+      {
+        "object_key": "README.md",
+        "expected_bytes": 11120,
+        "downloaded_bytes": 11120,
+        "expected_sha256": "7a162e3e0590433e42942e2d092987eb257147d760bab5a8546327b51e309282",
+        "downloaded_sha256": "7a162e3e0590433e42942e2d092987eb257147d760bab5a8546327b51e309282",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/01-overview.png",
+        "expected_bytes": 113631,
+        "downloaded_bytes": 113631,
+        "expected_sha256": "bd36202ba1839520ef4685dd5d45d000f1a6ef613029400c0c6923ac1536f79d",
+        "downloaded_sha256": "bd36202ba1839520ef4685dd5d45d000f1a6ef613029400c0c6923ac1536f79d",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/02-flight-analytics.png",
+        "expected_bytes": 91039,
+        "downloaded_bytes": 91039,
+        "expected_sha256": "1a8f542e37ddd058ad0c526e7aad33b1d76541e014cbeddde15efdb5fdd47abd",
+        "downloaded_sha256": "1a8f542e37ddd058ad0c526e7aad33b1d76541e014cbeddde15efdb5fdd47abd",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/03-model-comparison.png",
+        "expected_bytes": 117161,
+        "downloaded_bytes": 117161,
+        "expected_sha256": "3928c8c7a626d92a4bb4bd9fa8d006f87ad5b24d70b3a4d4253b7be1483c6a84",
+        "downloaded_sha256": "3928c8c7a626d92a4bb4bd9fa8d006f87ad5b24d70b3a4d4253b7be1483c6a84",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/04-threshold-analysis.png",
+        "expected_bytes": 116309,
+        "downloaded_bytes": 116309,
+        "expected_sha256": "521a311dc21a488e55520cb2ecac611fd708efc053686940218103b20feb12e1",
+        "downloaded_sha256": "521a311dc21a488e55520cb2ecac611fd708efc053686940218103b20feb12e1",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/05-prediction-result.png",
+        "expected_bytes": 103422,
+        "downloaded_bytes": 103422,
+        "expected_sha256": "1a729e871c99a529b338826556198af3a45b28b64bb2f39d01628d365be31f47",
+        "downloaded_sha256": "1a729e871c99a529b338826556198af3a45b28b64bb2f39d01628d365be31f47",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/06-prediction-warning.png",
+        "expected_bytes": 119377,
+        "downloaded_bytes": 119377,
+        "expected_sha256": "414acc3da459e4ca2f1f2713f03410e1666fd6732f4f087d413213a006a01e2e",
+        "downloaded_sha256": "414acc3da459e4ca2f1f2713f03410e1666fd6732f4f087d413213a006a01e2e",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/07-batch-prediction.png",
+        "expected_bytes": 107064,
+        "downloaded_bytes": 107064,
+        "expected_sha256": "1df701c261bba52e72f919654684cf8a1acd59aa247a47b8eb5594a18686ff5d",
+        "downloaded_sha256": "1df701c261bba52e72f919654684cf8a1acd59aa247a47b8eb5594a18686ff5d",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/08-pipeline.png",
+        "expected_bytes": 140538,
+        "downloaded_bytes": 140538,
+        "expected_sha256": "444256e430b6d22eeb4f6a84001ca4770b466fbece5d5657bc55b75ecdb27a05",
+        "downloaded_sha256": "444256e430b6d22eeb4f6a84001ca4770b466fbece5d5657bc55b75ecdb27a05",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/dashboard/09-monitoring.png",
+        "expected_bytes": 103879,
+        "downloaded_bytes": 103879,
+        "expected_sha256": "677384be5509813c23acad95066b20d1551fc2492fea7381effd93739dc7db06",
+        "downloaded_sha256": "677384be5509813c23acad95066b20d1551fc2492fea7381effd93739dc7db06",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/data-processing/01-storage.png",
+        "expected_bytes": 89449,
+        "downloaded_bytes": 89449,
+        "expected_sha256": "41f52e55583193dbd5f01c356518c74c88998958d70dad3b74360285c989d73a",
+        "downloaded_sha256": "41f52e55583193dbd5f01c356518c74c88998958d70dad3b74360285c989d73a",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/data-processing/02-csv-parquet.png",
+        "expected_bytes": 82906,
+        "downloaded_bytes": 82906,
+        "expected_sha256": "0f4ceb037cbba65f2811503da1756b8b667286d09b5bf4e5b90f317799a7ec76",
+        "downloaded_sha256": "0f4ceb037cbba65f2811503da1756b8b667286d09b5bf4e5b90f317799a7ec76",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/data-processing/03-partitioning.png",
+        "expected_bytes": 83439,
+        "downloaded_bytes": 83439,
+        "expected_sha256": "6d2c7e3140892d2d8d065ae9358b6e306e97bc0083ed5769a58b2b27b24a9dc3",
+        "downloaded_sha256": "6d2c7e3140892d2d8d065ae9358b6e306e97bc0083ed5769a58b2b27b24a9dc3",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/data-processing/04-cache.png",
+        "expected_bytes": 59764,
+        "downloaded_bytes": 59764,
+        "expected_sha256": "25a9b25b1a187e5accaece4f187ac1cf4e378447ff54a6f71c6764fa13098cf9",
+        "downloaded_sha256": "25a9b25b1a187e5accaece4f187ac1cf4e378447ff54a6f71c6764fa13098cf9",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/data-processing/05-monthly-etl.png",
+        "expected_bytes": 77163,
+        "downloaded_bytes": 77163,
+        "expected_sha256": "f895b3777bd12d42c2f00b85d8f2edd0bbef02c097d2f7c117405931c6f466d8",
+        "downloaded_sha256": "f895b3777bd12d42c2f00b85d8f2edd0bbef02c097d2f7c117405931c6f466d8",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/01-roc-curves.png",
+        "expected_bytes": 158842,
+        "downloaded_bytes": 158842,
+        "expected_sha256": "f14b14ebc0d2c307558ce46a1a0b89a2b514cf25451df83c60766f71806d532e",
+        "downloaded_sha256": "f14b14ebc0d2c307558ce46a1a0b89a2b514cf25451df83c60766f71806d532e",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/02-pr-curves.png",
+        "expected_bytes": 118032,
+        "downloaded_bytes": 118032,
+        "expected_sha256": "4736b63b30099dc7939bdbc54f4983f25d481315254cd51850b7dbd69ae73159",
+        "downloaded_sha256": "4736b63b30099dc7939bdbc54f4983f25d481315254cd51850b7dbd69ae73159",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/03-threshold-metrics.png",
+        "expected_bytes": 150035,
+        "downloaded_bytes": 150035,
+        "expected_sha256": "0d4e0d64bbad51b42f69b871a394ee992b7090def61cc1c2549932da73ef53fb",
+        "downloaded_sha256": "0d4e0d64bbad51b42f69b871a394ee992b7090def61cc1c2549932da73ef53fb",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/04-test-confusion-matrix.png",
+        "expected_bytes": 78673,
+        "downloaded_bytes": 78673,
+        "expected_sha256": "7af185d224336889ba7b1505fc399a5bf0bda582922e1607a51af3020de5e98e",
+        "downloaded_sha256": "7af185d224336889ba7b1505fc399a5bf0bda582922e1607a51af3020de5e98e",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/05-validation-confusion-comparison.png",
+        "expected_bytes": 109004,
+        "downloaded_bytes": 109004,
+        "expected_sha256": "ed91e2b0492d11a1b029760c1418ee416a5d7cc207a3b69aa62ef3cb094ebdf4",
+        "downloaded_sha256": "ed91e2b0492d11a1b029760c1418ee416a5d7cc207a3b69aa62ef3cb094ebdf4",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/06-validation-vs-test.png",
+        "expected_bytes": 105565,
+        "downloaded_bytes": 105565,
+        "expected_sha256": "aa8a411d064061169d2073f5cbb102353a0f43a530b13108069c38282c2806b5",
+        "downloaded_sha256": "aa8a411d064061169d2073f5cbb102353a0f43a530b13108069c38282c2806b5",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/07-reliability-diagram.png",
+        "expected_bytes": 138348,
+        "downloaded_bytes": 138348,
+        "expected_sha256": "90beffa3b62eb90024aa8d39aadfa1f83cfa6e551cb718839b2a449a9dceb131",
+        "downloaded_sha256": "90beffa3b62eb90024aa8d39aadfa1f83cfa6e551cb718839b2a449a9dceb131",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/08-monthly-test-metrics.png",
+        "expected_bytes": 174643,
+        "downloaded_bytes": 174643,
+        "expected_sha256": "6a4d1bb45c9fbe43f5eb28629ac06a982e68a2305c5506588501b19d0cd69c60",
+        "downloaded_sha256": "6a4d1bb45c9fbe43f5eb28629ac06a982e68a2305c5506588501b19d0cd69c60",
+        "sha256_match": true
+      },
+      {
+        "object_key": "figures/model-evaluation/09-error-analysis.png",
+        "expected_bytes": 187271,
+        "downloaded_bytes": 187271,
+        "expected_sha256": "ab14224e9ab4d0751e53b09d57cef9348c4d7b81375627190c02c9ee06f0895b",
+        "downloaded_sha256": "ab14224e9ab4d0751e53b09d57cef9348c4d7b81375627190c02c9ee06f0895b",
+        "sha256_match": true
+      },
+      {
+        "object_key": "metadata/checksums.sha256",
+        "expected_bytes": 3882,
+        "downloaded_bytes": 3882,
+        "expected_sha256": "36d04d0de8556546671914afe85c545f595b6aeddca05e799762d371d7a78121",
+        "downloaded_sha256": "36d04d0de8556546671914afe85c545f595b6aeddca05e799762d371d7a78121",
+        "sha256_match": true
+      },
+      {
+        "object_key": "metadata/feature-schema.json",
+        "expected_bytes": 28159,
+        "downloaded_bytes": 28159,
+        "expected_sha256": "1165ebc7b8d7233b87e8a6307dcbf66639de27e0d992dd3474ed3d0fe8c27a3b",
+        "downloaded_sha256": "1165ebc7b8d7233b87e8a6307dcbf66639de27e0d992dd3474ed3d0fe8c27a3b",
+        "sha256_match": true
+      },
+      {
+        "object_key": "metadata/release-manifest.json",
+        "expected_bytes": 4598,
+        "downloaded_bytes": 4598,
+        "expected_sha256": "821e9bd3f1f3e8e35f5a3e5ddbc75246a204e4feda84ce0dec2a5bd406f99a40",
+        "downloaded_sha256": "821e9bd3f1f3e8e35f5a3e5ddbc75246a204e4feda84ce0dec2a5bd406f99a40",
+        "sha256_match": true
+      },
+      {
+        "object_key": "metadata/release-verification.json",
+        "expected_bytes": 3720,
+        "downloaded_bytes": 3720,
+        "expected_sha256": "5b9072f9fc5f14dceecbde2b600c07424b46a2fdd5aa88d0276abcde1a263dc1",
+        "downloaded_sha256": "5b9072f9fc5f14dceecbde2b600c07424b46a2fdd5aa88d0276abcde1a263dc1",
+        "sha256_match": true
+      },
+      {
+        "object_key": "metadata/trusted-release.json",
+        "expected_bytes": 734,
+        "downloaded_bytes": 734,
+        "expected_sha256": "32e4e5dda0c366d9e8bfd8f486f4b5d169235eb3500cb045526999c10f91ffa0",
+        "downloaded_sha256": "32e4e5dda0c366d9e8bfd8f486f4b5d169235eb3500cb045526999c10f91ffa0",
+        "sha256_match": true
+      },
+      {
+        "object_key": "models/logistic-regression-v1.zip",
+        "expected_bytes": 31916,
+        "downloaded_bytes": 31916,
+        "expected_sha256": "cee291c413e5fb6e915a98e89e4eb48cc98527b9597c7264518dd5c7fd999e59",
+        "downloaded_sha256": "cee291c413e5fb6e915a98e89e4eb48cc98527b9597c7264518dd5c7fd999e59",
+        "sha256_match": true
+      },
+      {
+        "object_key": "notebooks/datasphere_release_check.ipynb",
+        "expected_bytes": 6801,
+        "downloaded_bytes": 6801,
+        "expected_sha256": "51c263a40feb8fef973e36bfbad19c09f78bb7ad507bf6a35c1bb3f71405a5ce",
+        "downloaded_sha256": "51c263a40feb8fef973e36bfbad19c09f78bb7ad507bf6a35c1bb3f71405a5ce",
+        "sha256_match": true
+      },
+      {
+        "object_key": "reports/confusion-matrices.csv",
+        "expected_bytes": 464,
+        "downloaded_bytes": 464,
+        "expected_sha256": "7f04d638927b8e170f0ca4d31cf84efc9f487a90e079c344b212d2dca8dbb4d4",
+        "downloaded_sha256": "7f04d638927b8e170f0ca4d31cf84efc9f487a90e079c344b212d2dca8dbb4d4",
+        "sha256_match": true
+      },
+      {
+        "object_key": "reports/experiment-results.csv",
+        "expected_bytes": 811,
+        "downloaded_bytes": 811,
+        "expected_sha256": "b61226cb2d86b343708e6fafd2acd771c21300076611f8cdcf7e0b40f7221039",
+        "downloaded_sha256": "b61226cb2d86b343708e6fafd2acd771c21300076611f8cdcf7e0b40f7221039",
+        "sha256_match": true
+      },
+      {
+        "object_key": "reports/model-evaluation.md",
+        "expected_bytes": 28386,
+        "downloaded_bytes": 28386,
+        "expected_sha256": "a8e166d30bacf52becfdb61a3b866a1228dfd0d7daa1b7900652db3a673bec3a",
+        "downloaded_sha256": "a8e166d30bacf52becfdb61a3b866a1228dfd0d7daa1b7900652db3a673bec3a",
+        "sha256_match": true
+      },
+      {
+        "object_key": "reports/project-summary.md",
+        "expected_bytes": 9323,
+        "downloaded_bytes": 9323,
+        "expected_sha256": "ca7fb9c1848972c2fbbdd74888a10f41cb47b10d2d9aa484ee556df662672308",
+        "downloaded_sha256": "ca7fb9c1848972c2fbbdd74888a10f41cb47b10d2d9aa484ee556df662672308",
+        "sha256_match": true
+      },
+      {
+        "object_key": "reports/test-metrics.json",
+        "expected_bytes": 4396,
+        "downloaded_bytes": 4396,
+        "expected_sha256": "87ba524ae4d8d3cd835b6a23466187542d6283621dd6b36abcb4da4dad6f57a2",
+        "downloaded_sha256": "87ba524ae4d8d3cd835b6a23466187542d6283621dd6b36abcb4da4dad6f57a2",
+        "sha256_match": true
+      },
+      {
+        "object_key": "reports/validation-metrics.json",
+        "expected_bytes": 2939,
+        "downloaded_bytes": 2939,
+        "expected_sha256": "c831052f2f06e589e4348f4fe4cf0c03243a58eb10c06d6ad9435b005a3b06d7",
+        "downloaded_sha256": "c831052f2f06e589e4348f4fe4cf0c03243a58eb10c06d6ad9435b005a3b06d7",
+        "sha256_match": true
+      },
+      {
+        "object_key": "samples/inference-examples.json",
+        "expected_bytes": 4948,
+        "downloaded_bytes": 4948,
+        "expected_sha256": "b5316af0b15911726be59ca223e6fc43d3e5dededeb0706cb9e6c72135b8b252",
+        "downloaded_sha256": "b5316af0b15911726be59ca223e6fc43d3e5dededeb0706cb9e6c72135b8b252",
+        "sha256_match": true
+      }
+    ]
+  },
+  "downloaded_model_restoration": {
+    "status": "PASS",
+    "checked_at_utc": "2026-12-07T17:35:29.312053+00:00",
+    "source_object_key": "models/logistic-regression-v1.zip",
+    "zip_bytes": 31916,
+    "zip_sha256": "cee291c413e5fb6e915a98e89e4eb48cc98527b9597c7264518dd5c7fd999e59",
+    "original_portable_zip": "artifacts/portable/fp007-v1-portable.zip",
+    "command": "python -m flight_predict.portable check <extracted-bundle> --trusted-checkpoint configs/trusted-release.json --reference-root .",
+    "spark_version": "4.1.4",
+    "release_id": "fp007-v1",
+    "threshold": 0.225,
+    "algorithm": "Logistic Regression",
+    "classification_rule": "score > threshold",
+    "feature_dimension": 110,
+    "model_bytes": 6268,
+    "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf",
+    "verified_files": 38,
+    "score_tolerance": 1e-09,
+    "max_published_delta": 0.0,
+    "max_original_delta": 0.0,
+    "cases": [
+      {
+        "case": "ordinary_flight",
+        "score": 0.14858892889731734,
+        "prediction": 0,
+        "warnings": [
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": 0.0,
+        "single_batch_delta": 0.0
+      },
+      {
+        "case": "unknown_carrier",
+        "score": 0.1321617317086221,
+        "prediction": 0,
+        "warnings": [
+          "UNKNOWN_CARRIER",
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": 0.0,
+        "single_batch_delta": null
+      },
+      {
+        "case": "unknown_route",
+        "score": 0.13409287304054263,
+        "prediction": 0,
+        "warnings": [
+          "UNKNOWN_ORIGIN",
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": 0.0,
+        "single_batch_delta": null
+      },
+      {
+        "case": "missing_duration",
+        "score": 0.9637168735117786,
+        "prediction": 1,
+        "warnings": [
+          "MISSING_SCHEDULED_DURATION",
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": 0.0,
+        "single_batch_delta": null
+      },
+      {
+        "case": "time_2400",
+        "score": 0.18980806558280483,
+        "prediction": 0,
+        "warnings": [
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": 0.0,
+        "single_batch_delta": null
+      }
+    ],
+    "rejected_cases": [
+      "invalid_date",
+      "invalid_time",
+      "invalid_distance"
+    ]
+  },
+  "access_control_verification": {
+    "status": "PENDING_LOCAL_POWERSHELL_CHECK",
+    "bucket_list_verified_via_user_powershell": true,
+    "declared_access_policy": "authenticated_only (public access disabled, versioning disabled)",
+    "cli_acl_checked": false,
+    "reason": "Direct yc network calls from the agent sandbox failed TLS certificate verification through the sandbox proxy (HTTPS_PROXY=http://127.0.0.1:55802). Run yc storage bucket get --full and get-bucket-acl in local PowerShell."
+  }
+}

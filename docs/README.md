@@ -25,9 +25,10 @@ FlightPredict оценивает риск задержки прибытия ав
 
 ## Облачное размещение и вспомогательные материалы
 
-Доступ к университетской организации Yandex Cloud получен, бакет Object Storage создан и пока пуст. Загрузка артефактов и контрольный запуск в среде DataSphere ещё не выполнены.
+Комплект итоговой модели опубликован в университетском бакете Yandex Object Storage `flightpredict-team4-lyamtsev` (38 объектов, 2 767 751 байт) с подтверждённым совпадением SHA-256 и успешным восстановлением скачанного архива на Spark 4.1.4. Отдельная проверка ACL, фактических начислений биллинга в PowerShell и запуск в среде DataSphere остаются следующими шагами.
 
-- [Состав комплекта для Object Storage](cloud/object-storage.md)
+- [Публикация в Yandex Object Storage](cloud/object-storage.md), [манифест бакета](cloud/storage-manifest.json), [отчёт проверки бакета](cloud/storage-verification.json)
+- [Оценка расходов Object Storage](cloud/storage-cost-estimate.json), [реестр облачных ресурсов](cloud/resource-inventory.json), [журнал облачной публикации](cloud/storage-execution-log.txt)
 - [Восстановление переносимого пакета](reproducibility/restore.md)
 - [Повторная проверка перед публикацией](reproducibility/regression/README.md)
 - [Сводка ключевых показателей](reproducibility/project_summary.md)

@@ -1,0 +1,51 @@
+{
+  "estimated_at_utc": "2026-12-07T17:36:24.323429+00:00",
+  "currency": "RUB",
+  "region": "ru-central1",
+  "storage_class": "STANDARD",
+  "actual_billing": {
+    "status": "PENDING_LOCAL_POWERSHELL_OR_CONSOLE_CHECK",
+    "actual_charges_available": false,
+    "personal_billing_account_used": false,
+    "university_billing_account_expected": "urfu-ml-automation-2026",
+    "note": "Фактические списания в университетском платёжном аккаунте не получены из-за блокировки исходящих запросов yc в прокси песочницы; требуется проверка в консоли биллинга или локальном PowerShell."
+  },
+  "usage_snapshot": {
+    "object_count": 38,
+    "stored_bytes": 2767751,
+    "stored_mib": 2.6395,
+    "stored_gib": 0.002578,
+    "stored_gb_decimal": 0.002768,
+    "estimated_upload_put_list_ops": 40,
+    "estimated_verify_get_list_ops": 40,
+    "estimated_outbound_egress_bytes": 2767751
+  },
+  "free_tier_monthly_ru_central1_standard": {
+    "storage_gb": 1.0,
+    "put_post_patch_list_ops": 10000,
+    "get_head_options_ops": 100000,
+    "outbound_internet_egress_gb": 100.0,
+    "all_usage_within_free_tier": true,
+    "free_tier_utilization_percent": {
+      "storage": 0.2578,
+      "put_list_ops": 0.4,
+      "get_head_ops": 0.04,
+      "outbound_egress": 0.002768
+    }
+  },
+  "estimated_cost": {
+    "effective_cost_with_free_tier_rub": 0.0,
+    "nominal_rates_reference_without_free_tier": {
+      "storage_rub_per_gb_month": 2.38,
+      "put_list_rub_per_1000_ops": 0.52,
+      "get_head_rub_per_10000_ops": 0.42,
+      "egress_rub_per_gb": 1.65,
+      "source_note": "Ориентировочные ставки Yandex Object Storage (ru-central1, Standard) с учётом НДС на основе публичной документации; точный тариф уточняется в платёжном аккаунте."
+    },
+    "nominal_storage_per_day_rub": 0.00022,
+    "nominal_storage_per_month_rub": 0.006587,
+    "nominal_one_time_ops_rub": 0.02248,
+    "nominal_one_time_verification_egress_rub": 0.004567,
+    "nominal_first_month_total_without_free_tier_rub": 0.033634
+  }
+}

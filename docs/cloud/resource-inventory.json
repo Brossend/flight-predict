@@ -1,0 +1,46 @@
+{
+  "recorded_at_utc": "2026-12-07T17:36:24.325966+00:00",
+  "cloud": {
+    "name": "urfu-ml-automation-2026",
+    "id": "b1gu54ms6upp3h6acs9p",
+    "folder_name": "team-4",
+    "folder_id": "b1gt0hsgglqfg5jdm0jv"
+  },
+  "cli_configuration": {
+    "yc_version": "1.51.0",
+    "profile_name": "flightpredict-urfu",
+    "static_s3_keys_created": false,
+    "service_accounts_created_by_project": false,
+    "secrets_stored_in_repo": false
+  },
+  "verified_resources": [
+    {
+      "type": "yandex.cloud.storage.bucket",
+      "name": "flightpredict-team4-lyamtsev",
+      "folder_id": "b1gt0hsgglqfg5jdm0jv",
+      "storage_class": "STANDARD",
+      "max_size_bytes": 1073741824,
+      "created_at": "2026-12-07 11:20:02",
+      "used_bytes": 2767751,
+      "object_count": 38,
+      "console_url": "https://console.yandex.cloud/folders/b1gt0hsgglqfg5jdm0jv/storage/buckets/flightpredict-team4-lyamtsev",
+      "created_manually_prior_to_publication": true
+    }
+  ],
+  "folder_resource_scan_status": {
+    "status": "PENDING_LOCAL_POWERSHELL_CHECK",
+    "compute_instances_checked": false,
+    "dataproc_clusters_checked": false,
+    "datasphere_projects_checked": false,
+    "service_accounts_checked": false,
+    "reason": "Direct yc API queries from sandbox failed TLS verification via proxy (HTTPS_PROXY=http://127.0.0.1:55802). Run live list commands in local PowerShell."
+  },
+  "resources_explicitly_not_created": [
+    "Compute Cloud virtual machines",
+    "Yandex Data Proc clusters",
+    "Yandex DataSphere projects, communities, or VM/GPU instances",
+    "Static S3 access keys or service accounts",
+    "Public ACL grants on Object Storage bucket",
+    "Full BTS raw archives, Silver Parquet, or Gold Parquet uploads"
+  ]
+}
