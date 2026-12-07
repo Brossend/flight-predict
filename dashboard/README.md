@@ -33,7 +33,7 @@ FlightDate,Reporting_Airline,Origin,Dest,CRSDepTime,CRSArrTime,Distance,CRSElaps
 "$runtime_dir/.venv/bin/python" -m playwright install chromium
 ```
 
-Для замера холодного запуска используйте свободный порт 8501 и запустите сервер и проверку в новой сессии Bash из корня проекта. Для прогноза нужны локальные файлы рабочей модели. Команда перезаписывает браузерные артефакты в текущем каталоге.
+Для замера холодного запуска используйте свободный порт 8501 и запустите сервер и проверку в новой сессии Bash из корня проекта. Для прогноза нужны локальные файлы рабочей модели. По умолчанию отчёты повторной проверки сохраняются в `docs/fp-011/regression/`, чтобы не перезаписывать исторические данные в `docs/fp-009/`. Для изменения каталогов используйте `--output-dir` и `--screenshots-dir`.
 
 ```bash
 evidence_dir=$(mktemp -d)
@@ -48,5 +48,7 @@ until curl --fail --silent http://127.0.0.1:8501/_stcore/health > /dev/null; do
 done
 date +%s.%N > "$evidence_dir/healthy"
 PYTHONPATH=. "$runtime_dir/.venv/bin/python" scripts/check_dashboard_browser.py \
-  --runtime-evidence "$evidence_dir"
+  --runtime-evidence "$evidence_dir" \
+  --output-dir docs/fp-011/regression \
+  --screenshots-dir docs/fp-009/screenshots
 ```

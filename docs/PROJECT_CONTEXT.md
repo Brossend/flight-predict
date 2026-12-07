@@ -21,5 +21,6 @@ FlightPredict оценивает риск задержки прибытия на
 
 - [Состав комплекта для Object Storage](cloud-publication.md)
 - [Восстановление релиза](fp-011/restore.md)
+- [Повторная проверка перед публикацией](fp-011/regression/README.md)
 - [Сводка показателей](fp-011/project_summary.md)
 - [Иллюстрации для презентации](fp-011/presentation_assets.md)

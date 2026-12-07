@@ -2,10 +2,13 @@
 
 import argparse
 import csv
+from datetime import datetime, timezone
 import io
 import json
 import re
 import statistics
+import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -14,13 +17,56 @@ import psutil
 from playwright.sync_api import expect, sync_playwright
 
 from dashboard.services.inputs import EXAMPLE
+from flight_predict.model_registry import model_files
+from flight_predict.release import verify_inference_files
 
-DOCS = Path("docs/fp-009")
+DEFAULT_OUTPUT_DIR = Path("docs/fp-011/regression")
+RELEASE_PATH = Path("artifacts/releases/fp007-v1/release_manifest.json")
+GOLD_PATH = Path("data/processed/ml_ready")
+MODELS_ROOT = Path("artifacts/models")
+GOLD_META_PATH = Path("docs/fp-005/feature_manifest.json")
+TRUSTED_PATH = Path("configs/fp007_v1_trusted.json")
 PAGES = ("Обзор", "Аналитика авиарейсов", "Модели машинного обучения", "Прогнозирование", "Конвейер и мониторинг")
 
 
-def dump(filename, payload):
-    (DOCS / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def dump(output_dir: Path, filename: str, payload: dict) -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def verify_release_snapshot() -> tuple[dict, dict]:
+    manifest = verify_inference_files(
+        RELEASE_PATH,
+        gold_path=GOLD_PATH,
+        models_root=MODELS_ROOT,
+        gold_metadata=GOLD_META_PATH,
+        trusted_checkpoint=TRUSTED_PATH,
+    )
+    checksums = model_files(MODELS_ROOT / manifest["fp006_experiment_id"] / "model")
+    return manifest, checksums
+
+
+def run_cli_prediction(record: dict[str, str]) -> dict:
+    proc = subprocess.run(
+        [
+            sys.executable, "-m", "flight_predict.inference",
+            "--flight-date", record["FlightDate"],
+            "--carrier", record["Reporting_Airline"],
+            "--origin", record["Origin"],
+            "--dest", record["Dest"],
+            "--dep-time", record["CRSDepTime"],
+            "--arr-time", record["CRSArrTime"],
+            "--distance", record["Distance"],
+            "--duration", record["CRSElapsedTime"],
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    start = proc.stdout.find("{")
+    if start < 0:
+        raise ValueError(f"CLI inference output missing JSON payload: {proc.stdout}")
+    return json.loads(proc.stdout[start:])
 
 
 def rss(process):
@@ -38,9 +84,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8501")
     parser.add_argument("--runtime-evidence", type=Path, required=True)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_OUTPUT_DIR,
+        help="Directory for browser check JSON reports (defaults to docs/fp-011/regression).",
+    )
+    parser.add_argument(
+        "--screenshots-dir",
+        type=Path,
+        default=None,
+        help="Directory for screenshots (defaults to <output-dir>/screenshots).",
+    )
     args = parser.parse_args()
-    screenshots = DOCS / "screenshots"
+    output_dir = args.output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
+    screenshots = args.screenshots_dir if args.screenshots_dir is not None else output_dir / "screenshots"
     screenshots.mkdir(parents=True, exist_ok=True)
+    manifest_before, checksums_before = verify_release_snapshot()
     timing = args.runtime_evidence
     process = psutil.Process(int((timing / "server.pid").read_text()))
     performance = {"http_ready_seconds": float((timing / "healthy").read_text()) - float((timing / "start").read_text()),
@@ -237,19 +298,47 @@ def main():
     critical = [line for line in log.splitlines() if "Traceback (most recent call last)" in line
                 or "Uncaught app execution" in line]
     assert not critical, critical
-    dump("ui_test_results.json", {
-        "status": "PASS", "browser": f"Chromium {browser_version}", "mechanism": "Playwright",
+    input_record = dict(zip(EXAMPLE.splitlines()[0].split(","), EXAMPLE.splitlines()[1].split(",")))
+    cli_result = run_cli_prediction(input_record)
+    manifest_after, checksums_after = verify_release_snapshot()
+    cli_batch_delta = abs(float(cli_result["score"]) - float(batch_results[0]["score"]))
+    cli_browser_delta = abs(round(float(cli_result["score"]), 6) - float(first_score))
+    release_unchanged = (
+        manifest_before["config_fingerprint"] == manifest_after["config_fingerprint"]
+        and manifest_before["preprocessor_fingerprint"] == manifest_after["preprocessor_fingerprint"]
+        and manifest_before["model_bytes"] == manifest_after["model_bytes"]
+        and checksums_before == checksums_after
+    )
+    assert cli_batch_delta <= 1e-12, cli_batch_delta
+    assert cli_result["prediction"] == int(batch_results[0]["prediction"]) == first_class
+    assert release_unchanged
+
+    dump(output_dir, "ui_test_results.json", {
+        "status": "PASS", "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+        "browser": f"Chromium {browser_version}", "mechanism": "Playwright",
         "viewports": [[1920, 1080], [1366, 768]], "checks": checks, "page_errors": browser_errors,
         "critical_server_errors": critical, "screenshots": sorted(item.name for item in screenshots.glob("*.png")),
+        "screenshots_dir": screenshots.as_posix(),
     })
-    dump("performance_metrics.json", performance)
-    dump("inference_verification.json", {
+    dump(output_dir, "performance_metrics.json", performance)
+    dump(output_dir, "inference_verification.json", {
+        "status": "PASS",
+        "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "browser": {"score_displayed": first_score, "prediction": first_class},
         "batch_export": batch_results,
         "single_warning_codes": warning_codes,
-        "input": dict(zip(EXAMPLE.splitlines()[0].split(","), EXAMPLE.splitlines()[1].split(","))),
+        "input": input_record,
+        "cli": cli_result,
+        "absolute_cli_batch_score_delta": cli_batch_delta,
+        "absolute_cli_browser_display_delta": cli_browser_delta,
+        "release_unchanged": release_unchanged,
+        "config_fingerprint_before": manifest_before["config_fingerprint"],
+        "config_fingerprint_after": manifest_after["config_fingerprint"],
+        "model_file_checksums": checksums_after,
+        "preprocessor_fingerprint": manifest_after["preprocessor_fingerprint"],
+        "model_bytes": manifest_after["model_bytes"],
     })
-    print(f"Browser checks passed: {len(checks)}")
+    print(f"Browser checks passed: {len(checks)} (reports in {output_dir})")
 
 
 if __name__ == "__main__":
