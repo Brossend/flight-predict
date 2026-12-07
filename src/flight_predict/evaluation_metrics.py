@@ -1,4 +1,4 @@
-"""Threshold curves, calibration, ROC/PR curves, and baseline metrics for FP-007."""
+"""Threshold curves, calibration, ROC/PR curves, and baseline metrics for model evaluation."""
 
 import math
 

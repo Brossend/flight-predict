@@ -1,4 +1,4 @@
-"""Write and load compact FP-003 results shared by the CLI and notebook."""
+"""Write and load compact results shared by the CLI and notebook."""
 
 import csv
 import json

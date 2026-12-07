@@ -1,4 +1,4 @@
-"""Distributed aggregates for FP-003."""
+"""Distributed aggregates for exploratory analysis."""
 
 from pyspark.sql import DataFrame, functions as F
 

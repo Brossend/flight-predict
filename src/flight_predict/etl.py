@@ -72,7 +72,7 @@ def _codec_inventory(path: Path, expected_codec: str = "SNAPPY") -> list[dict]:
 
 def _check_archive(path: Path, item: dict) -> None:
     if not path.is_file() or path.stat().st_size != item["zip_bytes"] or _file_sha256(path) != item["sha256"]:
-        raise ValueError(f"{item['month']}: source archive size or SHA-256 disagrees with FP-002")
+        raise ValueError(f"{item['month']}: source archive size or SHA-256 disagrees with the BTS ingestion report")
 
 
 def _config_fingerprint(configuration: dict) -> str:
@@ -172,7 +172,7 @@ def _read_back(spark: SparkSession, path: Path, item: dict, files: list[dict]) -
         or quality["negative"] != item["rows"] - item["target_positive_rows"] - item["target_missing_rows"]
         or quality["first_date"] != item["first_flight_date"] or quality["last_date"] != item["last_flight_date"]
     ):
-        raise ValueError(f"{item['month']}: stored rows, dates or target differ from FP-002")
+        raise ValueError(f"{item['month']}: stored rows, dates or target differ from the BTS ingestion report")
     quality["conversion_errors_by_field"] = {}
     if quality["error_rows"]:
         values = frame.select(F.explode(F.map_keys("conversion_errors")).alias("field")).groupBy("field").count()
@@ -250,7 +250,7 @@ def _quality_summary(receipts: list[dict], baseline: Path | None) -> dict:
         base = eda["population"]
         for field in ("rows", "positive", "negative", "cancelled", "diverted", "eligible", "delay_min", "delay_max"):
             if totals[field] != base[field]:
-                raise ValueError(f"Silver {field} disagrees with FP-003")
+                raise ValueError(f"Silver {field} disagrees with the exploratory report")
         checks = (
             (totals["missing_label"], base["missing_target"]),
             (totals["duration_nonpositive"], eda["quality"]["nonpositive_duration"]),
@@ -262,7 +262,7 @@ def _quality_summary(receipts: list[dict], baseline: Path | None) -> dict:
             (totals["last_date"], eda["quality"]["last_date"]),
         )
         if any(actual != expected for actual, expected in checks):
-            raise ValueError("Silver flags or dates disagree with FP-003")
+            raise ValueError("Silver flags or dates disagree with the exploratory report")
         result["fp003_reconciled"] = True
     return result
 
@@ -293,7 +293,7 @@ def run_etl(
     started = time.perf_counter()
     raw_columns, archives = _read_manifest(manifest, start, end)
     if raw_columns != [*BTS_COLUMNS, ""]:
-        raise ValueError("FP-002 header differs from the explicit BTS schema")
+        raise ValueError("BTS header differs from the explicit BTS schema")
     reprocess = reprocess or set()
     if not reprocess <= {item["month"] for item in archives}:
         raise ValueError("--reprocess months must be within the requested range")

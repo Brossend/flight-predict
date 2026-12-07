@@ -1,4 +1,4 @@
-"""Render FP-006 aggregate charts in the project report style."""
+"""Render aggregate charts in the project report style."""
 
 import numpy as np
 

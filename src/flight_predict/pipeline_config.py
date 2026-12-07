@@ -1,4 +1,4 @@
-"""Centralized configuration loading, validation, and canonical fingerprinting for FP-008."""
+"""Centralized configuration loading, validation, and canonical fingerprinting for the pipeline."""
 
 import json
 from dataclasses import dataclass
@@ -78,7 +78,7 @@ def resolve_pipeline_config(
         raise ValueError(f"Unsupported feature schema version: {raw['schemas']['feature_version']}")
     for split_name, bounds in SPLITS.items():
         if tuple(raw["splits"][split_name]) != bounds:
-            raise ValueError(f"Split bounds for {split_name} differ from FP-005 contract: {bounds}")
+            raise ValueError(f"Split bounds for {split_name} differ from feature dataset contract: {bounds}")
 
     resolved = json.loads(json.dumps(raw))
     resolved["training_config"] = training_config

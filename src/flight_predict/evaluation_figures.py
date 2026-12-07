@@ -1,4 +1,4 @@
-"""Publication-ready charts for FP-007 model evaluation, calibration, and error analysis."""
+"""Publication-ready charts for model evaluation, calibration, and error analysis."""
 
 import csv
 from pathlib import Path
@@ -306,7 +306,7 @@ def _render_error_analysis(output: Path, error_rows: list[dict], test_metrics: d
 
 
 def render_figures(report_dir: Path) -> list[str]:
-    """Render all FP-007 PNG and SVG charts from exported report tables."""
+    """Render all PNG and SVG charts from exported report tables."""
     figures_dir = report_dir / "figures"
     figures_dir.mkdir(parents=True, exist_ok=True)
     summary = read_json(report_dir / "summary.json")

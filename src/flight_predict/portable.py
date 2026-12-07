@@ -1,4 +1,4 @@
-"""Build and check a compact, read-only FP-007 inference bundle."""
+"""Build and check a compact, read-only inference bundle."""
 
 import argparse
 import io

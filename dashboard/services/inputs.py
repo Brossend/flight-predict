@@ -56,7 +56,7 @@ def validate_record(raw):
 
 def parse_batch(payload):
     if len(payload) > MAX_BYTES:
-        raise ValueError("Максимальный размер CSV — 5 МиБ.")
+        raise ValueError("Размер CSV должен быть не больше 5 МиБ.")
     try:
         text = payload.decode("utf-8-sig")
     except UnicodeDecodeError as error:
@@ -74,7 +74,7 @@ def parse_batch(payload):
             raise ValueError("Отсутствуют столбцы: " + ", ".join(sorted(missing)))
         for position, row in enumerate(reader, start=1):
             if position > MAX_ROWS:
-                raise ValueError("Максимальное количество записей — 1 000.")
+                raise ValueError("В CSV допускается до 1 000 записей.")
             try:
                 if None in row or any(row[field] is None for field in FIELDS):
                     raise ValueError("Количество полей отличается от заголовка.")

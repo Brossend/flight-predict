@@ -1,4 +1,4 @@
-"""Two-phase FP-007 evaluation CLI: validation threshold lock before immutable test evaluation."""
+"""Two-phase evaluation CLI: validation threshold lock before immutable test evaluation."""
 
 import argparse
 import csv
@@ -197,7 +197,7 @@ def run_validation_phase(spark, args, scratch: Path) -> None:
         finally:
             lr_scores.unpersist(blocking=True)
 
-        # Verify AUC match against FP-006 published LR metrics (accounting for Spark numBins=1000 approximation).
+        # Verify AUC match against published LR training metrics (accounting for Spark numBins=1000 approximation).
         for metric_key, curve_key in (("roc_auc", "spark_roc_auc"), ("pr_auc", "spark_pr_auc")):
             diff = abs(lr_curves[curve_key] - lr_record["metrics"][metric_key])
             LOGGER.info(
@@ -206,7 +206,7 @@ def run_validation_phase(spark, args, scratch: Path) -> None:
             )
             if diff > 1e-4:
                 raise ValueError(
-                    f"LR {metric_key} differs from FP-006 published metric: "
+                    f"LR {metric_key} differs from published training metric: "
                     f"{lr_curves[curve_key]} vs {lr_record['metrics'][metric_key]}"
                 )
 
@@ -793,7 +793,7 @@ def main() -> None:
     parser.add_argument("--report", type=Path, default=Path("docs/fp-007"))
     parser.add_argument("--physical-volume", type=Path, default=Path("/mnt/c"))
     parser.add_argument("--verify", action="store_true", help="Re-verify existing immutable test report")
-    parser.add_argument("--render-only", action="store_true", help="Re-render FP-007 figures from exported reports")
+    parser.add_argument("--render-only", action="store_true", help="Render evaluation figures from exported reports")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")

@@ -15,8 +15,9 @@ STAGES = {
     "test_evaluation": "Оценка test", "release_verification": "Проверка релиза",
 }
 STATES = {
-    "SUCCESS": ("Успешно", GREEN), "SKIPPED": ("Пропущен", BLUE),
-    "FAILED": ("Ошибка", RED), "BLOCKED": ("Заблокирован", AMBER),
+    "SUCCESS": ("Выполнено", GREEN), "SKIPPED": ("Пропущено", BLUE),
+    "RUNNING": ("Выполняется", BLUE), "PENDING": ("Ожидает выполнения", "#A8B7C8"),
+    "FAILED": ("Ошибка", RED), "BLOCKED": ("Заблокировано", AMBER),
 }
 UNKNOWN = ("Нет данных", "#A8B7C8")
 REASONS = {"verified_artifacts_and_config": "Артефакты и конфигурация проверены"}
@@ -41,13 +42,13 @@ def _pipeline():
     source, manifest, stages, metrics = latest_pipeline()
     dag = build_dag(include_eda=config["include_eda_in_default_run"])
     st.subheader("Последний запуск")
-    st.caption(f"{source} · {manifest['run_id']}")
+    st.caption(f"{source} ({manifest['run_id']})")
     a, b, c = st.columns(3)
     a.metric("Версия DAG", config["pipeline_version"], border=True)
     b.metric("Статус запуска", STATES.get(manifest["status"], UNKNOWN)[0], border=True)
-    c.metric("Принятый релиз", config["active_release_id"], border=True)
+    c.metric("Рабочая модель", "Logistic Regression", border=True)
     st.graphviz_chart(_graph(stages, dag))
-    st.caption("Синий обозначает пропуск этапа, зелёный — успешное выполнение.")
+    st.caption("Синий обозначает пропуск узла, зелёный обозначает выполнение.")
     verified = report(8, "artifact_verification.json")
     stage_table = []
     for stage, spec in dag.items():
@@ -59,19 +60,20 @@ def _pipeline():
             "Причина": REASONS.get(reason, "См. журнал запуска" if reason else ""),
             "Время, с": entry.get("elapsed_seconds"),
             "Проверка": "Подтверждена" if reason == "verified_artifacts_and_config"
-                        else "См. исторический отчёт" if stage in verified else "—",
+                        else "См. исторический отчёт" if stage in verified else "",
         })
     st.dataframe(pd.DataFrame(stage_table), hide_index=True)
-    st.caption(f"Отпечаток конфигурации запуска · {manifest['config_fingerprint']}")
+    st.caption(f"Отпечаток конфигурации запуска {manifest['config_fingerprint']}")
     receipt = report(8, "release_integrity.json")["receipt"]
-    st.caption(f"Опубликованная проверка артефактов · {verified['status']} · FP-008")
-    st.caption(f"Отпечаток принятого релиза · {receipt['config_fingerprint']}")
+    check_status = {"PASS": "пройдена", "FAIL": "ошибка"}.get(verified["status"], "нет данных")
+    st.caption(f"Проверка файлов по историческому отчёту {check_status}.")
+    st.caption(f"Отпечаток рабочей модели {receipt['config_fingerprint']}")
 
     a, b = st.columns([2, 1])
     with a:
         st.subheader("Историческое время выполнения")
         elapsed = report(8, "summary.json")["historical_full_timings_seconds"]
-        frame = pd.DataFrame([{"Этап": STAGES.get(key, "Оценка FP-007"), "Секунды": value}
+        frame = pd.DataFrame([{"Этап": STAGES.get(key, "Оценка качества модели"), "Секунды": value}
                               for key, value in elapsed.items()])
         plot(px.bar(frame, x="Секунды", y="Этап", orientation="h", text_auto=".1f"), "pipeline-time")
     with b:
@@ -84,29 +86,29 @@ def _pipeline():
                 value = resources[key]
                 st.metric(label, f"{value / 2**30:.2f} ГиБ" if key.endswith("_bytes") else value)
         if not metrics.get("resources"):
-            st.caption("Опубликованный замер preflight · FP-008")
+            st.caption("Ресурсы при предварительной проверке")
 
     st.subheader("Проверка восстановления")
     recovery = report(8, "recovery_test.json")
-    st.caption(f"Исторический тест FP-008 · сбой в {STAGES[recovery['failed_stage']]}")
+    st.caption(f"В контрольном прогоне сбой возник в узле {STAGES[recovery['failed_stage']]}.")
     st.dataframe(pd.DataFrame([
         {"Узел": STAGES[stage],
          "После сбоя": STATES.get(recovery["failed_run_statuses"].get(stage), UNKNOWN)[0],
          "После возобновления": STATES.get(recovery["resumed_run_statuses"].get(stage), UNKNOWN)[0]}
         for stage in recovery["stage_order"]
     ]), hide_index=True)
-    st.caption(f"Сбой через {recovery['fail_elapsed_seconds']:.2f} с · возобновление {recovery['resume_elapsed_seconds']:.2f} с")
+    st.caption(f"Сбой через {recovery['fail_elapsed_seconds']:.2f} с. Возобновление заняло {recovery['resume_elapsed_seconds']:.2f} с.")
 
 
 def _monitoring():
     st.subheader("Мониторинг данных и прогнозов")
-    st.caption("Исторические базовые значения FP-008 · данные 2023–2024 · предупреждения по инженерным эвристикам")
+    st.caption("Исторические данные за 2023–2024 годы. Предупреждения основаны на инженерных порогах.")
     report_data = report(8, "monitoring_report.json")
     splits = pd.DataFrame(report_data["data_splits"]).T.rename_axis("Выборка").reset_index()
     a, b, c = st.columns(3)
-    a.metric("ML-пригодные · Silver", f"{report_data['silver_eligible_share']:.2%}", border=True)
-    b.metric("Размерность · Gold", int(splits.feature_dimension.iloc[0]), border=True)
-    c.metric("Недопустимые векторы · Gold", int(splits.invalid_features.sum()), border=True)
+    a.metric("Пригодные записи Silver", f"{report_data['silver_eligible_share']:.2%}", border=True)
+    b.metric("Количество признаков Gold", int(splits.feature_dimension.iloc[0]), border=True)
+    c.metric("Недопустимые векторы Gold", int(splits.invalid_features.sum()), border=True)
 
     st.dataframe(splits.assign(
         positive_share=lambda df: df.positive_share.map("{:.2%}".format),
@@ -119,13 +121,13 @@ def _monitoring():
        }), hide_index=True)
     left, right = st.columns(2)
     with left:
-        st.subheader("Категории OTHER · train")
+        st.subheader("Категории OTHER в обучающей выборке")
         other = pd.DataFrame([{"Группа": label, "Доля": report_data["train_category_other_missing_shares"][f"{key}_OTHER"]}
                               for key, label in [("carrier", "Перевозчик"), ("origin", "Отправление"),
                                                  ("destination", "Назначение"), ("route", "Маршрут")]])
         plot(px.bar(other, x="Группа", y="Доля", text_auto=".1%"), "monitor-other", percent=True)
     with right:
-        st.subheader("Распределение score · fp007-v1")
+        st.subheader("Распределение оценок риска")
         bins = report(7, "calibration_statistics.csv").copy()
         bins["Доля"] = bins.rows / bins.groupby("split").rows.transform("sum")
         bins["Score"] = bins.apply(lambda r: f'{r.bin_lower:.1f}–{r.bin_upper:.1f}', axis=1)
@@ -136,14 +138,14 @@ def _monitoring():
     st.subheader("Историческое качество")
     baseline = pd.DataFrame(report_data["prediction_baselines"]).T.rename_axis("Выборка").reset_index()
     st.dataframe(baseline.rename(columns={
-        "rows": "Рейсы", "mean_score": "Средний score", "alert_rate": "Доля score выше порога",
+        "rows": "Рейсы", "mean_score": "Средний score", "alert_rate": "Доля прогнозов выше порога",
         "roc_auc": "ROC-AUC", "pr_auc": "PR-AUC", "precision": "Precision", "recall": "Recall",
         "f1": "F1", "brier": "Brier", "ece": "ECE",
     }), hide_index=True)
     for alert in report_data["alerts"]:
-        st.warning(alert["message"])
-    st.caption("FP-008 демонстрирует предупреждения на синтетических примерах. Историческая доля входов с предупреждениями не измерялась.")
-    st.subheader("Предупреждения входа · текущая сессия")
+        st.warning(alert["message"].replace("В train FP-005", "В обучающей выборке"))
+    st.caption("Историческая доля входов с предупреждениями не измерялась.")
+    st.subheader("Предупреждения в текущей сессии")
     totals = st.session_state.get("prediction_totals")
     if totals and totals["rows"]:
         st.metric("Прогнозы с предупреждениями", f"{totals['warned'] / totals['rows']:.1%}",
@@ -156,7 +158,7 @@ def _monitoring():
 
 
 def render():
-    heading("ML Pipeline", "Девять узлов Spark-конвейера · состояние артефактов и качество данных")
+    heading("Конвейер и мониторинг", "Состояние девяти узлов Spark и качество данных")
     view = st.segmented_control("Состояние конвейера", ["Запуски", "Мониторинг"],
                                default="Запуски", label_visibility="collapsed")
     if view == "Мониторинг":

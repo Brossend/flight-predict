@@ -1,4 +1,4 @@
-"""Publish compact FP-006 results from completed local model releases."""
+"""Publish compact results from completed local model releases."""
 
 import csv
 

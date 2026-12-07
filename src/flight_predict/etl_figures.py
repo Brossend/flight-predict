@@ -1,4 +1,4 @@
-"""Export the FP-004 experiment charts from the recorded measurements."""
+"""Export the experiment charts from the recorded measurements."""
 
 import argparse
 import csv

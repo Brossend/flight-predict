@@ -27,7 +27,7 @@
       "algorithm": "Logistic Regression",
       "has_warnings": "True",
       "warnings": "MISSING_SCHEDULED_DURATION · UNKNOWN_CARRIER · UNKNOWN_ORIGIN · UNKNOWN_DESTINATION · UNKNOWN_ROUTE",
-      "warning_messages": "Отсутствует плановая длительность (выполнена импутация медианой train): модель недостаточно проверена на таких входах (в train FP-005 был 1 пример с весом +4.3976), оценка score не является надёжной вероятностью задержки. · Неизвестный код перевозчика отнесён к категории OTHER. · Аэропорт отправления вне словаря топ-20 отнесён к категории OTHER. · Аэропорт назначения вне словаря топ-20 отнесён к категории OTHER. · Направленный маршрут вне словаря топ-30 отнесён к категории OTHER.",
+      "warning_messages": "Отсутствует плановая длительность (выполнена импутация медианой train): модель недостаточно проверена на таких входах (в обучающей выборке был один пример с коэффициентом +4.3976), оценка score не является надёжной вероятностью задержки. · Неизвестный код перевозчика отнесён к категории OTHER. · Аэропорт отправления вне словаря топ-20 отнесён к категории OTHER. · Аэропорт назначения вне словаря топ-20 отнесён к категории OTHER. · Направленный маршрут вне словаря топ-30 отнесён к категории OTHER.",
       "error": ""
     },
     {
@@ -60,46 +60,5 @@
     "CRSArrTime": "1115",
     "Distance": "2475",
     "CRSElapsedTime": "375"
-  },
-  "status": "PASS",
-  "cli": {
-    "release_id": "fp007-v1",
-    "algorithm": "Logistic Regression",
-    "threshold": 0.225,
-    "classification_rule": "score > threshold",
-    "score": 0.17167808633143455,
-    "prediction": 0,
-    "carrier_bucket": "AA",
-    "origin_bucket": "JFK",
-    "destination_bucket": "LAX",
-    "route_bucket": "JFK→LAX",
-    "scheduled_duration_imputed": 0,
-    "has_warnings": false,
-    "warnings": [],
-    "warning_messages": []
-  },
-  "absolute_cli_batch_score_delta": 0.0,
-  "release_unchanged": true,
-  "config_fingerprint_before": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
-  "config_fingerprint_after": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
-  "model_file_checksums": {
-    "data/_SUCCESS": {
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0
-    },
-    "data/part-00000-3a252f46-8676-4920-ac00-8730bfe906c4-c000.snappy.parquet": {
-      "sha256": "d919a97d4f94df0308a3015c12ce007e43209062d84911d0f4d398736da8f2fa",
-      "bytes": 5566
-    },
-    "metadata/_SUCCESS": {
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0
-    },
-    "metadata/part-00000-4b0574ab-ef9a-49bb-ac72-c451c631c58e-c000.txt": {
-      "sha256": "1291f5e0fa3e79733ed606552d9077c04f0a2dab72cb033c96993a48ff4bd13e",
-      "bytes": 702
-    }
-  },
-  "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf",
-  "model_bytes": 6268
+  }
 }

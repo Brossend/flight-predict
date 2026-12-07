@@ -1,16 +1,16 @@
 flowchart TD
     ingestion["ingestion<br/>BTS ZIPs + manifest.json"]
-    eda["eda<br/>Профилирование и сводки FP-003"]
+    eda["eda<br/>Профилирование данных"]
     etl["etl<br/>Silver Parquet fp004-v1"]
     features["features<br/>Gold + Preprocessor 110d fp005-v1"]
-    training["training<br/>Dummy / LR / GBT FP-006"]
+    training["training<br/>Dummy, LR и GBT"]
     validation["validation<br/>Порог, калибровка, ROC/PR"]
     subgraph boundary ["Граница до test: фиксация конфигурации"]
         release_lock["release_lock<br/>fp007-v1 release_manifest.json"]
     end
     test_evaluation["test_evaluation<br/>Оценка test + test_report.json"]
     release_verification["release_verification<br/>SHA-256 квитанция целостности"]
-    error_handler[["FAILED -> зависимые BLOCKED -> resume"]]
+    error_handler[["Ошибка -> зависимые заблокированы -> возобновление"]]
 
     ingestion --> eda
     ingestion --> etl

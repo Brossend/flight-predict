@@ -32,7 +32,7 @@ def threshold_row(table, threshold):
 
 def comparison():
     st.subheader("Сравнение экспериментов")
-    st.caption("FP-006 · validation · порог 0,5 для метрик бинарной классификации")
+    st.caption("Валидационная выборка. Метрики классификации рассчитаны при пороге 0,5.")
     data = model_comparison()
     full = data.loc[data["id"].ne("gbt_pilot")]
     a, b = st.columns([2, 1])
@@ -48,7 +48,7 @@ def comparison():
             "train_rows": "Строки train", "fit_seconds": "Fit, с", "model_bytes": "Модель, байт",
         }), hide_index=True)
     st.dataframe(full[["Модель", *METRICS]].rename(columns=METRICS), hide_index=True)
-    with st.expander("GBT Pilot · отдельный эксперимент на подвыборке train"):
+    with st.expander("Пилотный GBT на подвыборке обучения"):
         st.dataframe(data.loc[data["id"].eq("gbt_pilot"),
                      ["Модель", *METRICS, "train_rows", "fit_seconds", "model_bytes"]].rename(columns={
                          **METRICS, "train_rows": "Строки train", "fit_seconds": "Fit, с",
@@ -57,9 +57,9 @@ def comparison():
 
     left, right = st.columns(2)
     for col, filename, title, x, y, labels in [
-        (left, "roc_curve.csv", "ROC · validation", "fpr", "tpr",
+        (left, "roc_curve.csv", "ROC на валидационной выборке", "fpr", "tpr",
          {"fpr": "Доля ложноположительных", "tpr": "Доля истинноположительных"}),
-        (right, "precision_recall_curve.csv", "Precision–Recall · validation", "recall", "precision",
+        (right, "precision_recall_curve.csv", "Precision-Recall на валидационной выборке", "recall", "precision",
          {"recall": "Recall", "precision": "Precision"}),
     ]:
         with col:
@@ -70,7 +70,7 @@ def comparison():
             chart.update_xaxes(range=[0, 1])
             chart.update_yaxes(range=[0, 1])
             plot(chart, filename)
-    st.caption("Опубликованные кривые FP-007 для основных экспериментов на validation.")
+    st.caption("Кривые рассчитаны на валидационной выборке.")
 
     st.subheader("Важность признаков GBT")
     importance = report(6, "gbt_feature_importance.csv")
@@ -83,12 +83,12 @@ def comparison():
 
 def thresholds(release):
     st.subheader("Исследовательский порог")
-    st.caption("FP-007 · validation · изменение слайдера влияет только на этот экран")
+    st.caption("Слайдер показывает метрики на валидационной выборке.")
     table = report(7, "threshold_metrics.csv")
     accepted = float(release["threshold"])
     selected = st.slider("Порог на validation", 0.0, 1.0, accepted, 0.001, format="%.3f")
     row = threshold_row(table, selected)
-    st.caption(f"Рабочий порог {release['release_id']} · {accepted:.3f} · {release['classification_rule']}")
+    st.caption(f"Рабочий порог модели {accepted:.3f}. Правило {release['classification_rule']}.")
     for col, key in zip(st.columns(6), THRESHOLD_METRICS):
         col.metric(DISPLAY[key], f"{row[key]:.2%}", border=True)
     chart = px.line(table.rename(columns=DISPLAY), x="Порог", y=[DISPLAY[k] for k in THRESHOLD_METRICS],
@@ -119,25 +119,25 @@ def accepted_model(release):
     st.subheader("Принятый релиз")
     validation, test = (report(7, f"{name}_metrics.json") for name in ("validation", "test"))
     for col, (label, key) in zip(st.columns(4), [
-        ("ROC-AUC · test", "roc_auc"), ("PR-AUC · test", "pr_auc"),
-        ("F1 · test", "f1"), ("ECE · test", "ece"),
+        ("ROC-AUC на тестовой выборке", "roc_auc"), ("PR-AUC на тестовой выборке", "pr_auc"),
+        ("F1 на тестовой выборке", "f1"), ("ECE на тестовой выборке", "ece"),
     ]):
         col.metric(label, metric(test[key]), border=True)
-    st.caption(f"Logistic Regression · validation и test · score > {release['threshold']:.3f} · FP-007")
+    st.caption(f"Logistic Regression при пороге {release['threshold']:.3f}")
     st.dataframe(pd.DataFrame([
         {"Выборка": name, **{label: data[key] for key, label in METRICS.items()}, "ECE": data["ece"]}
         for name, data in [("validation", validation), ("test", test)]
     ]), hide_index=True)
     for col, (name, data) in zip(st.columns(2), [("validation", validation), ("test", test)]):
         with col:
-            st.markdown(f"**Матрица ошибок · {name}**")
+            st.markdown(f"**Матрица ошибок ({name})**")
             confusion_matrix(data, f"matrix-{name}")
-    with st.expander("Матрицы ошибок экспериментов FP-006 · validation, порог 0,5"):
+    with st.expander("Матрицы ошибок на валидации при пороге 0,5"):
         matrices = report(6, "confusion_matrices.csv")
         choice = st.selectbox("Эксперимент", list(NAMES), format_func=NAMES.get)
         confusion_matrix(matrices.loc[matrices.id.eq(choice)].iloc[0], "matrix-experiment")
 
-    st.subheader("Калибровка · validation и test")
+    st.subheader("Калибровка на валидационной и тестовой выборках")
     calibration = report(7, "calibration_statistics.csv").query("rows > 0")
     chart = px.line(calibration, x="mean_score", y="observed_rate", color="split",
                     markers=True, hover_data=["rows"], color_discrete_sequence=COLORS,
@@ -147,9 +147,9 @@ def accepted_model(release):
     chart.update_xaxes(range=[0, 1], tickformat=".0%")
     chart.update_yaxes(range=[0, 1])
     plot(chart, "reliability", percent=True)
-    st.caption("ECE — средневзвешенное расхождение среднего score и наблюдаемой доли задержек по корзинам.")
+    st.caption("ECE измеряет средневзвешенную разницу между оценкой риска и фактической долей задержек по интервалам риска.")
 
-    st.subheader("Качество по месяцам · test")
+    st.subheader("Качество по месяцам на тестовой выборке")
     months = report(7, "monthly_test_metrics.csv").rename(columns=METRICS)
     chosen = st.multiselect("Метрики по месяцам", list(METRICS.values()), default=["ROC-AUC", "PR-AUC", "F1"])
     if chosen:
@@ -157,14 +157,14 @@ def accepted_model(release):
                         labels={"flight_month": "Месяц", "value": "Значение", "variable": "Метрика",
                                 "rows": "Рейсы"})
         plot(chart, "quality-monthly")
-    st.subheader("Ошибки по группам · test")
+    st.subheader("Ошибки по группам на тестовой выборке")
     groups = report(7, "error_analysis.csv")
     group_names = {"month": "Месяц", "carrier": "Перевозчик", "origin": "Аэропорт отправления",
                    "destination": "Аэропорт назначения", "distance_band": "Расстояние",
                    "score_band": "Диапазон score", "departure_hour": "Час вылета",
                    "scheduled_departure_hour": "Час вылета", "day_of_week": "День недели",
-                   "carrier_other": "Перевозчик · OTHER", "origin_other": "Отправление · OTHER",
-                   "destination_other": "Назначение · OTHER", "route_other": "Маршрут · OTHER"}
+                   "carrier_other": "Перевозчик (OTHER)", "origin_other": "Отправление (OTHER)",
+                   "destination_other": "Назначение (OTHER)", "route_other": "Маршрут (OTHER)"}
     dimension = st.selectbox("Группа", list(groups.dimension.unique()),
                              format_func=lambda name: group_names.get(name, name))
     visible = groups.loc[groups.dimension.eq(dimension)]
@@ -177,7 +177,7 @@ def accepted_model(release):
 
 
 def render():
-    heading("Качество моделей", "FP-006 и FP-007 · опубликованные результаты MLlib")
+    heading("Модели машинного обучения", "Сравнение экспериментов и оценка рабочей модели")
     release = report(7, "release_manifest.json")
     tab = st.segmented_control(
         "Анализ качества", ["Сравнение", "Анализ порога", "Принятая модель"],

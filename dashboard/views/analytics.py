@@ -24,7 +24,7 @@ def ranked(frame, code, selected, minimum, limit):
 
 
 def render():
-    heading("Аналитика рейсов", "FP-003 · показатели задержек среди ML-пригодных рейсов, если не указано иное")
+    heading("Аналитика авиарейсов", "Показатели задержек рассчитаны для рейсов, пригодных для обучения.")
     months, distributions, groups = st.tabs(["По месяцам", "Распределение и отмены", "Категории и часы"])
     with months:
         monthly = report(3, "monthly_statistics.csv")
@@ -48,7 +48,7 @@ def render():
             chart.update_xaxes(type="category")
             plot(chart, "analytics-rate", percent=True)
     with distributions:
-        st.caption("Весь период 2023–2024 · опубликованные распределения")
+        st.caption("Распределения за 2023–2024 годы")
         histogram = report(3, "arrival_delay_histogram.csv").copy()
         histogram["Интервал"] = histogram.apply(
             lambda row: f'[{row["minutes_from"]}, {row["minutes_to_exclusive"]})', axis=1,
@@ -71,7 +71,7 @@ def render():
             "Рейсы": [status.loc[status[name].eq(1), "count"].sum() for name in ("cancelled", "diverted")],
         })
         plot(px.bar(totals, x="Статус", y="Рейсы", text_auto=True), "analytics-cancellation", height=270)
-        st.caption("Исходные записи BTS · флаги Cancelled и Diverted")
+        st.caption("Отмены и перенаправления по исходным записям BTS")
     with groups:
         st.caption("Группы рассчитаны отдельно по каждому измерению за весь период 2023–2024.")
         scope = st.selectbox("Разрез", ["Перевозчик", "Аэропорт отправления", "Аэропорт назначения"])

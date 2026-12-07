@@ -1,4 +1,4 @@
-"""Isolated synthetic end-to-end candidate pipeline and failure-recovery runner for FP-008."""
+"""Isolated synthetic end-to-end candidate pipeline and failure-recovery runner."""
 
 import csv
 import hashlib

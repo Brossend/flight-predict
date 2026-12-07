@@ -1,4 +1,4 @@
-"""Verify Silver and publish the FP-005 ML-ready layer and its evidence."""
+"""Verify Silver and publish the ML-ready layer and its evidence."""
 
 import argparse
 import json
@@ -45,7 +45,7 @@ def verify_silver(root: Path, manifest_path: Path) -> tuple[dict, str]:
     expected_paths = {_partition_path(root, month) for month in months}
     if (manifest["schema_version"] != SCHEMA_VERSION or [p["month"] for p in partitions] != months
             or set(root.glob("year=*/month=*")) != expected_paths):
-        raise ValueError("Silver schema version or inventory disagrees with FP-004")
+        raise ValueError("Silver schema version or inventory disagrees with the published Silver manifest")
     if set(root.rglob("*.parquet")) != {
         root / item["partition"] / file["name"] for item in partitions for file in item["files"]
     }:
@@ -53,9 +53,9 @@ def verify_silver(root: Path, manifest_path: Path) -> tuple[dict, str]:
     for item in partitions:
         path = _partition_path(root, item["month"])
         if path.is_symlink() or path.parent.is_symlink() or _json(path / "_fp004.json") != item:
-            raise ValueError(f"{item['month']}: Silver receipt differs from FP-004")
+            raise ValueError(f"{item['month']}: Silver receipt differs from the published Silver manifest")
         if _codec_inventory(path) != item["files"]:
-            raise ValueError(f"{item['month']}: Silver Parquet differs from FP-004")
+            raise ValueError(f"{item['month']}: Silver Parquet differs from the published Silver manifest")
     return manifest, fingerprint(manifest)
 
 
@@ -77,7 +77,7 @@ def audit_labels(silver, manifest: dict) -> dict:
     ).first().asDict()
     for key in ("rows", "eligible", "missing_label", "positive", "negative"):
         if report[key] != sum(item["quality"][key] for item in manifest["partitions"]):
-            raise ValueError(f"Silver {key} differs from FP-004: {report}")
+            raise ValueError(f"Silver {key} differs from the published Silver manifest: {report}")
     if report["eligibility_mismatches"] or report["threshold_mismatches"]:
         raise ValueError(f"Silver label audit failed: {report}")
     return report
@@ -93,7 +93,7 @@ def audit_selection(labeled, expected: dict) -> dict:
     for split, (rows, positive) in expected.items():
         groups = [row for row in selections if row.split == split]
         if (sum(row.rows for row in groups), sum(row.positive for row in groups)) != (rows, positive):
-            raise ValueError(f"{split}: Silver labels differ from the FP-003 split baseline")
+            raise ValueError(f"{split}: Silver labels differ from the published exploratory split totals")
         accepted = next((row for row in groups if row.reason is None), None)
         if accepted is None:
             raise ValueError(f"{split}: no rows after feature quality checks")

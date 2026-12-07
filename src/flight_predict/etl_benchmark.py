@@ -1,4 +1,4 @@
-"""Reproduce the FP-004 storage, scan, partitioning and cache experiments."""
+"""Reproduce the storage, scan, partitioning and cache experiments."""
 
 import argparse
 import json
@@ -416,7 +416,7 @@ def run_benchmarks(silver: Path, report: Path, physical_volume: Path, scratch_ro
                                 ("partition-filter", volume_query(jan))):
                 _action(query)
                 _save_plan(spark, query, plans / f"optimizer-{name}.txt")
-            spark.sparkContext.setJobGroup(DAG_GROUP, "FP-004 representative grouped query")
+            spark.sparkContext.setJobGroup(DAG_GROUP, "Representative grouped query")
             try:
                 representative = carrier_query(jan)
                 result = _action(representative)

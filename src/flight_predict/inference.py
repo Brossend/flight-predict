@@ -36,7 +36,7 @@ INPUT_SCHEMA = StructType([
 WARNING_DESCRIPTIONS = {
     "MISSING_SCHEDULED_DURATION": (
         "Отсутствует плановая длительность (выполнена импутация медианой train): "
-        "модель недостаточно проверена на таких входах (в train FP-005 был 1 пример с весом +4.3976), "
+        "модель недостаточно проверена на таких входах (в обучающей выборке был один пример с коэффициентом +4.3976), "
         "оценка score не является надёжной вероятностью задержки."
     ),
     "UNKNOWN_CARRIER": "Неизвестный код перевозчика отнесён к категории OTHER.",
@@ -178,7 +178,7 @@ def normalize_flight_record(record: dict) -> dict:
 
 @dataclass(frozen=True)
 class FlightPredictionService:
-    """Reusable inference service bound to a verified locked FP-007 release."""
+    """Reusable inference service bound to a verified locked release."""
 
     spark: SparkSession
     preprocessor: object
@@ -232,11 +232,7 @@ class FlightPredictionService:
         ]
         frame = self.spark.createDataFrame(rows, schema=INPUT_SCHEMA)
         features_df = self.preprocessor.transform(frame.select(*ALLOWLIST), include_label=False)
-        # Re-attach index deterministically when single-row or multi-row via monotonically_increasing_id fallback,
-        # or pass through monotonically preserving row order on single-partition/small batches:
-        # Actually, Preprocessor.transform preserves row order for local createDataFrame, OR even cleaner:
-        # collect with index by zipping when small, or join? Wait: createDataFrame preserves order when not shuffled,
-        # and PipelineModel stages (StringIndexer, OneHotEncoder, VectorAssembler) are map-only!
+        # The saved feature and model transforms do not shuffle this local batch.
         scored = (
             self.model.transform(features_df)
             .withColumn("score", vector_to_array("probability")[1])

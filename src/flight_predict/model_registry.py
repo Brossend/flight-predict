@@ -23,7 +23,7 @@ def read_json(path):
 def verify_gold(path, manifest_path):
     manifest = read_json(manifest_path)
     if verify_existing(path, manifest["silver_manifest_sha256_canonical"]) != manifest:
-        raise ValueError("Local Gold receipt differs from the published FP-005 manifest")
+        raise ValueError("Local Gold receipt differs from the published feature manifest")
     return {"feature_version": VERSION, "gold_fingerprint": fingerprint(manifest),
             "preprocessor_fingerprint": manifest["preprocessor_fingerprint"]}, manifest
 

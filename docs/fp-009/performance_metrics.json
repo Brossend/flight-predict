@@ -1,50 +1,43 @@
 {
-  "http_ready_seconds": 1.1906466484069824,
+  "http_ready_seconds": 1.028411865234375,
   "browser_page_seconds": {
-    "Аналитика рейсов": 0.9989676149999696,
-    "Качество моделей": 2.963886050000042,
-    "Прогнозирование": 0.4911762980000276,
-    "ML Pipeline": 1.260546794999982
+    "Аналитика авиарейсов": 0.84975154499989,
+    "Модели машинного обучения": 1.9661076470001717,
+    "Прогнозирование": 0.3147539380006492,
+    "Конвейер и мониторинг": 1.2777411489987571
   },
   "rss_mib": {
     "analytics": {
-      "python_rss_mib": 188.7265625,
+      "python_rss_mib": 189.765625,
       "jvm_rss_mib": 0.0
     },
     "warm": {
-      "python_rss_mib": 205.42578125,
-      "jvm_rss_mib": 564.28125
+      "python_rss_mib": 205.4375,
+      "jvm_rss_mib": 576.20703125
     },
     "peak_samples": {
-      "python_rss_mib": 206.05078125,
-      "jvm_rss_mib": 679.80859375
+      "python_rss_mib": 205.9375,
+      "jvm_rss_mib": 614.4140625
     }
   },
-  "browser_first_overview_seconds": 7.324861905000034,
-  "browser_first_prediction_seconds": 28.11764874800008,
+  "browser_first_overview_seconds": 7.698689813998499,
+  "browser_first_prediction_seconds": 32.205255267999746,
   "first_prediction_server": {
-    "verification_seconds": 1.493,
-    "spark_init_seconds": 6.083,
-    "release_and_components_load_seconds": 15.84,
-    "inference_seconds": 4.326
+    "verification_seconds": 1.476,
+    "spark_init_seconds": 6.471,
+    "release_and_components_load_seconds": 16.406,
+    "inference_seconds": 6.683
   },
   "warm_prediction_server_samples_seconds": [
-    1.635,
-    1.687,
-    2.507
+    2.478,
+    1.442,
+    1.184
   ],
-  "warm_prediction_server_median_seconds": 1.687,
-  "browser_batch_seconds": 2.070626661999995,
+  "warm_prediction_server_median_seconds": 1.442,
+  "browser_batch_seconds": 2.025769232001039,
   "batch_server": {
     "valid_rows": 2,
     "invalid_rows": 1,
-    "inference_seconds": 1.713
-  },
-  "server_app_test_page_seconds": {
-    "Обзор проекта": 1.1598045499999898,
-    "Аналитика рейсов": 0.29604223100000127,
-    "Качество моделей": 0.28758633300003567,
-    "Прогнозирование": 0.04323367099993902,
-    "ML Pipeline": 0.1379749399999355
+    "inference_seconds": 1.266
   }
 }

@@ -60,8 +60,8 @@ class Predictor:
             except Exception:
                 LOGGER.exception("Accepted release could not be loaded")
                 raise InferenceError(
-                    "Релиз fp007-v1 недоступен. Восстановите проверенные файлы релиза, "
-                    "модели LR и препроцессора из локальных артефактов FP-005–FP-007. "
+                    "Файлы рабочей модели недоступны. Восстановите проверенные файлы релиза, "
+                    "модели и препроцессора из переносимого пакета. "
                     "В WSL запустите bash scripts/dashboard-wsl.sh, затем повторите проверку."
                 ) from None
 

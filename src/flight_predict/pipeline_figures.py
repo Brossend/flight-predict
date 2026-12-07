@@ -1,4 +1,4 @@
-"""Render FP-008 pipeline architecture, execution, recovery, and monitoring charts."""
+"""Render pipeline architecture, execution, recovery, and monitoring charts."""
 
 from pathlib import Path
 
@@ -11,6 +11,10 @@ from flight_predict.model_registry import read_json
 GREEN = "#2c7a5b"
 RED = "#b42318"
 AMBER = "#b45309"
+STATUS_LABELS = {
+    "SUCCESS": "Выполнено", "SKIPPED": "Пропущено", "FAILED": "Ошибка",
+    "BLOCKED": "Заблокировано", "PENDING": "Ожидает выполнения", "RUNNING": "Выполняется",
+}
 
 
 def _draw_box(axis, x: float, y: float, w: float, h: float, title: str, subtitle: str, *, face: str, edge: str) -> None:
@@ -34,7 +38,7 @@ def _arrow(axis, x1: float, y1: float, x2: float, y2: float, *, color: str = SLA
 def _render_pipeline_dag(output: Path) -> None:
     fig, (axis,) = _canvas(
         "Логический DAG и архитектура ML-пайплайна FlightPredict",
-        "Оркестратор FP-008 · граница validation/test · защита релиза fp007-v1 (не путать с DAG Spark FP-004)",
+        "Валидация, независимая оценка и защита рабочих артефактов",
         height=6.6,
     )
     axis.set_xlim(0, 1)
@@ -43,7 +47,7 @@ def _render_pipeline_dag(output: Path) -> None:
 
     nodes = {
         "ingestion": (0.02, 0.56, 0.16, 0.16, "1. ingestion", "24 BTS ZIP + manifest"),
-        "eda": (0.02, 0.18, 0.16, 0.16, "2. eda (ветка)", "Сводки FP-003"),
+        "eda": (0.02, 0.18, 0.16, 0.16, "2. eda (ветка)", "Сводки о данных"),
         "etl": (0.22, 0.56, 0.16, 0.16, "3. etl", "Silver fp004-v1"),
         "features": (0.42, 0.56, 0.16, 0.16, "4. features", "Gold + 110d fp005-v1"),
         "training": (0.22, 0.18, 0.16, 0.16, "5. training", "Dummy / LR / GBT"),
@@ -66,7 +70,7 @@ def _render_pipeline_dag(output: Path) -> None:
         edge = ORANGE if sid in ("release_lock", "test_evaluation", "release_verification") else BLUE
         _draw_box(axis, x, y, w, h, title, sub, face=face, edge=edge)
 
-    _draw_box(axis, 0.83, 0.11, 0.15, 0.15, "FAILED/BLOCKED", "Стоп + resume", face="#fef2f2", edge=RED)
+    _draw_box(axis, 0.83, 0.11, 0.15, 0.15, "Сбой", "Возобновление", face="#fef2f2", edge=RED)
 
     _arrow(axis, 0.10, 0.56, 0.10, 0.34)
     _arrow(axis, 0.18, 0.64, 0.22, 0.64)
@@ -85,14 +89,14 @@ def _render_pipeline_dag(output: Path) -> None:
 
 def _render_run_statuses_and_timings(output: Path, summary: dict, stage_rows: list[dict]) -> None:
     fig, axes = _canvas(
-        "Длительность этапов: история и прогоны FP-008",
-        "Явное разделение полных вычислений FP-002–FP-007 (13,9 млн), текущей проверки и синтетического прогона",
+        "Время выполнения конвейера",
+        "Полные вычисления на 13,9 млн строк, проверка артефактов и синтетический прогон",
         columns=2,
         height=6.2,
     )
     ax0, ax1 = axes
 
-    hist_labels = ["FP-002\ningest", "FP-003\nEDA", "FP-004\nSilver", "FP-005\nGold", "FP-006\nLR+GBT", "FP-007\nval+test"]
+    hist_labels = ["Загрузка", "Анализ", "Silver", "Gold", "Обучение", "Оценка"]
     hist_secs = [
         summary["historical_full_timings_seconds"]["ingestion"],
         summary["historical_full_timings_seconds"]["eda"],
@@ -127,7 +131,7 @@ def _render_run_statuses_and_timings(output: Path, summary: dict, stage_rows: li
     bars1 = ax1.barh(y1, sc_secs, color=sc_colors, height=0.58)
     ax1.bar_label(bars1, fmt="%.2f с", padding=4, fontsize=8.5)
     ax1.set(yticks=y1, yticklabels=sc_labels, xlim=(0, max(sc_secs) * 1.25), xlabel="Время, с",
-            title="Фактические замеры оркестратора FP-008")
+            title="Замеры выполнения конвейера")
     _grid(ax1, "x")
     fig.subplots_adjust(left=0.08, right=0.96, wspace=0.38)
     _save(fig, output, "02-run-statuses-and-timings")
@@ -140,7 +144,7 @@ def _render_error_recovery_flow(output: Path, recovery: dict) -> None:
 
     fig, (axis,) = _canvas(
         "Обработка сбоя и возобновление синтетического пайплайна",
-        f"Сбой на этапе {recovery['failed_stage']} -> зависимые BLOCKED -> resume с сохранением завершённых этапов",
+        f"Сбой в узле {recovery['failed_stage']}. Зависимые узлы заблокированы до возобновления.",
         height=5.8,
     )
     axis.set_xlim(0, len(stages))
@@ -155,8 +159,8 @@ def _render_error_recovery_flow(output: Path, recovery: dict) -> None:
         "PENDING": ("#f1f5f9", SLATE),
     }
 
-    axis.text(-0.05, 1.78, "Шаг 1:\nСбой", ha="right", va="center", fontsize=10, weight="bold", color=DARK)
-    axis.text(-0.05, 0.72, "Шаг 2:\nResume", ha="right", va="center", fontsize=10, weight="bold", color=DARK)
+    axis.text(-0.05, 1.78, "После сбоя", ha="right", va="center", fontsize=10, weight="bold", color=DARK)
+    axis.text(-0.05, 0.72, "После\nвозобновления", ha="right", va="center", fontsize=10, weight="bold", color=DARK)
 
     for idx, stage_id in enumerate(stages):
         x = idx + 0.08
@@ -164,7 +168,8 @@ def _render_error_recovery_flow(output: Path, recovery: dict) -> None:
         for row_y, status_map in ((1.45, before), (0.40, after)):
             status = status_map[stage_id]
             face, edge = status_colors[status]
-            _draw_box(axis, x, row_y, w, 0.65, stage_id.replace("_", "\n"), status, face=face, edge=edge)
+            _draw_box(axis, x, row_y, w, 0.65, stage_id.replace("_", "\n"), STATUS_LABELS[status],
+                      face=face, edge=edge)
             if idx < len(stages) - 1:
                 _arrow(axis, x + w, row_y + 0.325, idx + 1.08, row_y + 0.325, color=edge)
 
@@ -175,7 +180,7 @@ def _render_error_recovery_flow(output: Path, recovery: dict) -> None:
 def _render_monitoring_report(output: Path, monitoring: dict) -> None:
     fig, axes = _canvas(
         "Мониторинг качества данных Gold и прогнозных оценок",
-        "Контрольные показатели FP-005–FP-007 и синтетическая проверка (эвристические пороги)",
+        "Исторические показатели и синтетическая проверка по инженерным порогам",
         columns=2,
         height=6.1,
     )
@@ -219,7 +224,7 @@ def _render_monitoring_report(output: Path, monitoring: dict) -> None:
 
 
 def render_figures(report_dir: Path) -> list[str]:
-    """Render all FP-008 PNG and SVG charts from exported artifacts."""
+    """Render all PNG and SVG charts from exported artifacts."""
     figures_dir = report_dir / "figures"
     figures_dir.mkdir(parents=True, exist_ok=True)
     summary = read_json(report_dir / "summary.json")

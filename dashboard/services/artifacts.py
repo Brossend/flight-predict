@@ -73,7 +73,7 @@ def latest_pipeline():
     except (ArtifactError, KeyError, TypeError):
         stages = report(8, "stage_results.csv")
         return (
-            "Опубликованный исторический снимок FP-008",
+            "Исторический снимок конвейера",
             report(8, "pipeline_run_manifest.json"),
             {r.stage_id: {"status": r.real_run_status, "reason": r.real_skip_reason}
              for r in stages.itertuples()},

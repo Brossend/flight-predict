@@ -1,4 +1,4 @@
-"""Run FP-009 browser acceptance and capture evidence from the live local app."""
+"""Run browser checks and capture evidence from the live local app."""
 
 import argparse
 import csv
@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 from dashboard.services.inputs import EXAMPLE
 
 DOCS = Path("docs/fp-009")
-PAGES = ("Обзор проекта", "Аналитика рейсов", "Качество моделей", "Прогнозирование", "ML Pipeline")
+PAGES = ("Обзор", "Аналитика авиарейсов", "Модели машинного обучения", "Прогнозирование", "Конвейер и мониторинг")
 
 
 def dump(filename, payload):
@@ -59,6 +59,7 @@ def main():
     def capture(page, filename):
         expect(page.get_by_test_id("stApp")).to_have_attribute("data-test-script-state", "notRunning")
         page.get_by_test_id("stMain").evaluate("el => el.scrollTo(0, 0)")
+        assert not re.search(r"\bFP-\d{3}(?:\.\d+)?\b", page.locator("body").inner_text())
         page.mouse.move(1100, 70)
         page.screenshot(path=screenshots / filename, animations="disabled")
 
@@ -66,7 +67,7 @@ def main():
         start = time.perf_counter()
         page.get_by_test_id("stSidebar").get_by_text(name, exact=True).click()
         expect(page.get_by_role("heading", name=name, exact=True)).to_be_visible()
-        if name in {"Обзор проекта", "Аналитика рейсов", "Качество моделей"}:
+        if name in {"Обзор", "Аналитика авиарейсов", "Модели машинного обучения"}:
             expect(page.locator(".js-plotly-plot:visible").first).to_be_visible()
         expect(page.get_by_test_id("stApp")).to_have_attribute("data-test-script-state", "notRunning")
         expect(page.get_by_test_id("stException")).to_have_count(0)
@@ -92,6 +93,7 @@ def main():
                      .get_by_test_id("stMetricValue").inner_text())
 
     with sync_playwright() as playwright:
+        expect.set_options(timeout=15_000)
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport={"width": 1920, "height": 1080})
         page.set_default_timeout(35_000)
@@ -131,11 +133,11 @@ def main():
         slider.focus()
         slider.press("ArrowRight")
         expect(slider).to_have_attribute("aria-valuenow", "0.226")
-        expect(page.get_by_text("Рабочий порог fp007-v1", exact=False)).to_contain_text("0.225")
+        expect(page.get_by_text("Рабочий порог модели", exact=False)).to_contain_text("0.225")
         expect(page.locator(".js-plotly-plot:visible").first).to_be_visible()
         capture(page, "04-threshold-analysis.png")
         page.get_by_role("button", name="Принятая модель", exact=True).click()
-        expect(page.get_by_role("heading", name="Калибровка · validation и test")).to_be_visible()
+        expect(page.get_by_role("heading", name="Калибровка на валидационной и тестовой выборках")).to_be_visible()
         checks.append("Качество: модели, слайдер validation, неизменный рабочий порог, калибровка")
 
         performance["browser_page_seconds"][PAGES[3]] = open_page(page, PAGES[3])

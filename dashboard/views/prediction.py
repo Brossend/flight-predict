@@ -50,8 +50,8 @@ def _single():
         carrier = b.text_input("Код перевозчика", "AA", max_chars=8)
         origin = c.text_input("Аэропорт отправления", "JFK", max_chars=6)
         destination = d.text_input("Аэропорт назначения", "LAX", max_chars=6)
-        dep = a.text_input("Вылет · ЧЧММ", "0800", max_chars=8)
-        arr = b.text_input("Прибытие · ЧЧММ", "1115", max_chars=8)
+        dep = a.text_input("Вылет (ЧЧММ)", "0800", max_chars=8)
+        arr = b.text_input("Прибытие (ЧЧММ)", "1115", max_chars=8)
         distance = c.text_input("Расстояние, мили", "2475", max_chars=24)
         duration = d.text_input("Длительность, мин", "375", max_chars=24, help="Поле можно оставить пустым.")
         submitted = st.form_submit_button("Получить прогноз", type="primary")
@@ -78,23 +78,23 @@ def _single():
         a.metric("Модельный score", f"{result['score']:.6f}", border=True)
         b.metric("Рабочий порог", f"{result['threshold']:.3f}", border=True)
         c.metric("Бинарный прогноз", result["prediction"], border=True)
-        st.caption(f"{result['release_id']} · {result['algorithm']} · {timestamp}")
+        st.caption(f"Модель {result['algorithm']}. Прогноз получен {timestamp}.")
         _warnings(result)
         _timings(timings)
 
     with st.expander("Справочник кодов"):
         try:
             vocab = report(5, "preprocessing_parameters.json")["vocabularies"]
-            st.caption("Словарь признаков FP-005 · перевозчики train и топ-20 аэропортов по каждому направлению.")
+            st.caption("Словарь содержит перевозчиков из обучающей выборки и 20 самых частых аэропортов каждого направления.")
             st.caption("Можно вводить коды вне списка. Справочник описывает историческую выборку.")
             for key, label in [("carrier", "Перевозчики"), ("origin", "Отправление"), ("destination", "Назначение")]:
-                st.write(f"**{label}** · " + ", ".join(code for code in vocab[key] if code not in {"OTHER", "MISSING"}))
+                st.write(f"**{label}** " + ", ".join(code for code in vocab[key] if code not in {"OTHER", "MISSING"}))
         except ArtifactError as error:
             st.caption(str(error))
 
 
 def _batch():
-    st.caption("CSV UTF-8 · до 5 МиБ и 1 000 записей · значения длительности могут быть пустыми")
+    st.caption("До 1 000 записей и 5 МиБ в CSV UTF-8. Длительность можно оставить пустой.")
     with st.expander("Пример CSV"):
         st.code(EXAMPLE, language="text")
         st.download_button("Скачать пример CSV", EXAMPLE, "flightpredict-example.csv", "text/csv")
@@ -146,7 +146,7 @@ def _batch():
 
 
 def render():
-    heading("Прогнозирование", "Риск задержки прибытия ≥15 мин · принятый релиз fp007-v1")
+    heading("Прогнозирование", "Оценка риска задержки прибытия от 15 минут")
     mode = st.segmented_control("Режим прогноза", ["Один рейс", "Пакетный CSV"],
                                 default="Один рейс", label_visibility="collapsed")
     engine = predictor()

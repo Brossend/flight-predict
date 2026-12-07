@@ -1,4 +1,4 @@
-"""Print-ready charts rendered from the published FP-003 aggregates."""
+"""Print-ready charts rendered from the published aggregates."""
 
 import math
 from io import StringIO
@@ -220,7 +220,7 @@ def _routes_figure(output: Path, rows: list[dict], cohort: str) -> None:
 def render_figures(directory: Path) -> None:
     summary, tables = load_results(directory)
     population, period = summary["population"], summary["period"]
-    window = f"{period['from']} — {period['to']}"
+    window = f"{period['from']} / {period['to']}"
     raw = f"{window} · все записи BTS · n = {_n(population['rows'])}"
     cohort = f"{window} · состоявшиеся рейсы с известной меткой · n = {_n(population['eligible'])}"
     figures = directory / "figures"

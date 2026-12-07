@@ -54,7 +54,7 @@ class TrainingSampler(ResourceSampler):
         self.metrics["logical_cpus"] = os.cpu_count()
 
     def __enter__(self):
-        self.spark.sparkContext.setJobGroup(self.job_group, "FP-006 experiment", interruptOnCancel=True)
+        self.spark.sparkContext.setJobGroup(self.job_group, "Model training experiment", interruptOnCancel=True)
         return super().__enter__()
 
     def __exit__(self, *exc):
@@ -83,7 +83,7 @@ class TrainingSampler(ResourceSampler):
 
 def read_split(spark, gold, split):
     if split not in ("train", "validation"):
-        raise ValueError("Only train and validation are available to FP-006")
+        raise ValueError("Only train and validation splits are available during training")
     return spark.read.parquet(str(gold)).where(F.col("split") == split).select(*TRAINING_COLUMNS)
 
 
@@ -328,7 +328,7 @@ def main():
     free = require_space(args.models, GIB, FLOOR_BYTES, args.physical_volume)
     LOGGER.info("Preflight: available_memory=%d B, logical_cpus=%d, physical_free=%d B", available_memory(), os.cpu_count(), free)
     identity, manifest = verify_gold(args.gold, args.manifest)
-    LOGGER.info("Verified FP-005 Gold and preprocessor: %s", identity)
+    LOGGER.info("Verified Gold and its preprocessor: %s", identity)
     experiments = ("dummy", "lr", "gbt_pilot") if args.experiment == "suite" else (args.experiment,)
     lock = args.models / ".fp006-lock"
     lock.mkdir()

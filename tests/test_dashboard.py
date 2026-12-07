@@ -1,4 +1,4 @@
-"""FP-009 analytics, input contracts and Streamlit behavior."""
+"""Dashboard analytics, input contracts and Streamlit behavior."""
 
 import csv
 import io
@@ -100,7 +100,7 @@ def _page(name):
 
 def test_app_missing_source(monkeypatch):
     monkeypatch.setattr(artifacts, "ROOT", Path("/missing-fp009"))
-    app = _page("Обзор проекта")
+    app = _page("Обзор")
     assert any("Источник недоступен" in item.value for item in app.error)
 
 
@@ -113,7 +113,7 @@ def test_research_threshold_is_separate(monkeypatch):
     table = artifacts.report(7, "threshold_metrics.csv")
     assert threshold_row(table, 0)["threshold"] == 0
     assert threshold_row(table, 1)["threshold"] == 1
-    app = _page("Качество моделей")
+    app = _page("Модели машинного обучения")
     app.button_group[0].set_value("Анализ порога").run()
     app.slider[0].set_value(.731).run()
     assert not app.exception
@@ -167,5 +167,5 @@ def test_app_does_not_emit_fictional_prediction(monkeypatch):
     app = _page("Прогнозирование")
     app.button[0].click().run()
     assert engine.spark is None
-    assert any("Релиз fp007-v1 недоступен" in item.value for item in app.error)
+    assert any("Файлы рабочей модели недоступны" in item.value for item in app.error)
     assert not any(item.label == "Модельный score" for item in app.metric)

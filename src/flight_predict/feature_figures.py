@@ -1,4 +1,4 @@
-"""Render FP-005 charts from the verified aggregate tables."""
+"""Render feature engineering charts from the verified aggregate tables."""
 
 import argparse
 from pathlib import Path

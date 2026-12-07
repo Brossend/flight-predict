@@ -1,4 +1,4 @@
-"""Immutable release locking and cryptographic verification for FP-007."""
+"""Immutable release locking and cryptographic verification for model releases."""
 
 from datetime import datetime, timezone
 from pathlib import Path
@@ -73,7 +73,7 @@ def create_release_manifest(
     release_id: str = RELEASE_ID,
     expected_feature_dim: int = EXPECTED_FEATURE_DIM,
 ) -> dict:
-    """Verify inputs and write the immutable FP-007 release manifest prior to test evaluation."""
+    """Verify inputs and write the immutable release manifest prior to test evaluation."""
     identity, _ = verify_gold(gold_path, gold_manifest_path)
     if identity["feature_version"] != VERSION:
         raise ValueError(f"Expected feature version {VERSION}, found {identity['feature_version']}")
@@ -89,14 +89,14 @@ def create_release_manifest(
     model_dir = models_root / experiment_id
     _, record = load_model(model_dir, identity)
     if record["algorithm"] != "lr":
-        raise ValueError(f"FP-007 release requires Logistic Regression, found {record['algorithm']}")
+        raise ValueError(f"The release requires Logistic Regression, found {record['algorithm']}")
     if record["spark_version"] != spark_version:
         raise ValueError(
             f"Spark version mismatch: model trained on {record['spark_version']}, current {spark_version}"
         )
     files = model_files(model_dir / "model")
     if files != record["files"]:
-        raise ValueError("Model files differ from saved FP-006 experiment record")
+        raise ValueError("Model files differ from saved training experiment record")
 
     manifest = {
         "release_id": release_id,

@@ -97,7 +97,7 @@ def monitor_gold_data(
             "value": int(row.imputed_rows),
             "threshold": None,
             "message": (
-                "В train FP-005 признак scheduled_duration_imputed=1 встречался только 1 раз "
+                "В обучающей выборке признак scheduled_duration_imputed=1 встречался только 1 раз "
                 "(коэффициент LR +4.3976); прогнозы при импутированной длительности требуют явного предупреждения."
             ),
             "note": "Model coefficients fp007-v1 remain immutable.",
@@ -256,7 +256,7 @@ def monitor_predictions(
 
 
 def build_historical_monitoring_report(cfg: ResolvedPipelineConfig) -> dict:
-    """Compile data quality and prediction monitoring report from verified FP-003..FP-007 baselines."""
+    """Compile data quality and prediction monitoring report from verified historical baselines."""
     gold_quality = read_json(cfg.path("gold_report") / "quality_report.json")
     silver_stats = gold_quality["silver"]
     eligible_share = silver_stats["eligible"] / silver_stats["rows"]
@@ -298,7 +298,7 @@ def build_historical_monitoring_report(cfg: ResolvedPipelineConfig) -> dict:
             "train_imputed_count": data_splits["train"]["imputed_duration_count"],
             "lr_coefficient": imputed_coef,
             "message": (
-                f"В train FP-005 установлен флаг scheduled_duration_imputed=1 только у "
+                f"В обучающей выборке установлен флаг scheduled_duration_imputed=1 только у "
                 f"{data_splits['train']['imputed_duration_count']} записи при коэффициенте LR +{imputed_coef:.4f}. "
                 "При инференсе пропуск длительности должен сопровождаться предупреждением."
             ),

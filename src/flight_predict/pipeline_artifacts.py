@@ -1,4 +1,4 @@
-"""Cryptographic artifact verification and tamper-evident test report receipts for FP-008."""
+"""Cryptographic artifact verification and tamper-evident test report receipts for the pipeline."""
 
 import json
 from pathlib import Path
@@ -325,7 +325,7 @@ def verify_gold(cfg: ResolvedPipelineConfig, silver_info: dict | None = None) ->
 
 
 def verify_training(cfg: ResolvedPipelineConfig, gold_info: dict | None = None) -> dict:
-    """Verify saved FP-006 models, file SHA-256 checksums, registry, and material training config."""
+    """Verify saved models, file SHA-256 checksums, registry, and material training config."""
     models_dir = cfg.path("models_dir")
     registry_path = models_dir / "model_registry.json"
     if not registry_path.is_file():
@@ -390,7 +390,7 @@ def verify_training(cfg: ResolvedPipelineConfig, gold_info: dict | None = None) 
 
 
 def verify_validation(cfg: ResolvedPipelineConfig, training_info: dict | None = None) -> dict:
-    """Verify FP-007 Phase A validation reports and material config parameters."""
+    """Verify Phase A validation reports and material config parameters."""
     eval_dir = cfg.path("evaluation_report")
     required_files = [
         eval_dir / name
@@ -422,7 +422,7 @@ def verify_validation(cfg: ResolvedPipelineConfig, training_info: dict | None = 
         raise ValueError("validation_metrics.json threshold disagrees with threshold_selection.json")
     if training_info is not None:
         if abs(val_metrics["pr_auc"] - training_info["lr_metrics"]["pr_auc"]) > 1e-4:
-            raise ValueError("Validation PR-AUC disagrees with FP-006 LR metric")
+            raise ValueError("Validation PR-AUC disagrees with published LR training metric")
     return {
         "selected_model": model_sel["selected_model"],
         "threshold": float(val_metrics["threshold"]),

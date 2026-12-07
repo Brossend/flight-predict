@@ -126,11 +126,11 @@ def _extract_csv(archive_path: Path, destination: Path, item: dict, physical_vol
         if archive_path.stat().st_size != item["zip_bytes"] or (
             hashlib.file_digest(archive_stream, "sha256").hexdigest() != item["sha256"]
         ):
-            raise ValueError(f"{item['month']}: archive differs from FP-002 manifest")
+            raise ValueError(f"{item['month']}: archive differs from BTS ingestion manifest")
         with ZipFile(archive_stream) as archive:
             member = archive.getinfo(item["csv_name"])
             if member.file_size != item["csv_bytes"]:
-                raise ValueError(f"{item['month']}: CSV size differs from FP-002 manifest")
+                raise ValueError(f"{item['month']}: CSV size differs from BTS ingestion manifest")
             with archive.open(member) as source, destination.open("wb") as target:
                 shutil.copyfileobj(source, target, 1024 * 1024)
 
@@ -229,14 +229,14 @@ def _classes(population: dict) -> list[dict]:
 
 def reconcile_manifest(monthly: list[dict], archives: list[dict]) -> None:
     if len(monthly) != len(archives):
-        raise ValueError("EDA and FP-002 contain different numbers of months")
+        raise ValueError("The exploratory and ingestion reports contain different numbers of months")
     for result, source in zip(monthly, archives, strict=True):
         expected = (source["month"], source["rows"], source["target_positive_rows"], source["target_missing_rows"])
         actual = (result["month"], result["source_rows"], result["positive"], result["missing_target"])
         if actual != expected or result["invalid_target"] or (
             result["negative"] != source["rows"] - source["target_positive_rows"] - source["target_missing_rows"]
         ):
-            raise ValueError(f"{source['month']}: EDA and FP-002 target counts disagree")
+            raise ValueError(f"{source['month']}: EDA and BTS ingestion target counts disagree")
 
 
 def run_eda(

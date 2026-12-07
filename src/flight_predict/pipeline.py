@@ -662,10 +662,10 @@ def generate_mermaid_dag(dag: dict[str, StageSpec] | None = None) -> str:
     lines = [
         "flowchart TD",
         '    ingestion["ingestion<br/>BTS ZIPs + manifest.json"]',
-        '    eda["eda<br/>Профилирование и сводки FP-003"]',
+        '    eda["eda<br/>Профилирование данных"]',
         '    etl["etl<br/>Silver Parquet fp004-v1"]',
         '    features["features<br/>Gold + Preprocessor 110d fp005-v1"]',
-        '    training["training<br/>Dummy / LR / GBT FP-006"]',
+        '    training["training<br/>Dummy, LR и GBT"]',
         '    validation["validation<br/>Порог, калибровка, ROC/PR"]',
         '    subgraph boundary ["Граница до test: фиксация конфигурации"]',
         '        release_lock["release_lock<br/>fp007-v1 release_manifest.json"]',
@@ -705,7 +705,7 @@ def _cli_main() -> int:
         "--candidate-source",
         choices=("synthetic", "real"),
         default="synthetic",
-        help="Candidate data source; only 'synthetic' isolated execution is supported in FP-008.",
+        help="Candidate data source; only 'synthetic' isolated execution is supported.",
     )
     parser.add_argument("--skip-zip-sha256", action="store_true", help="Skip full Bronze ZIP hashing in plan/verify")
     args = parser.parse_args()
@@ -747,7 +747,7 @@ def _cli_main() -> int:
                     {
                         "error": "UnsupportedCandidateSource",
                         "message": (
-                            "Обучение кандидата на новом реальном наборе не реализовано в FP-008; "
+                            "Обучение кандидата на новом реальном наборе недоступно; "
                             "поддерживается только изолированный синтетический режим (--candidate-source synthetic)."
                         ),
                         "requirements_for_real_independent_dataset": cfg.resolved["candidate_mode"][

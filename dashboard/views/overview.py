@@ -9,21 +9,21 @@ from dashboard.services.artifacts import overview_kpis, report
 
 
 def render():
-    heading("Обзор проекта", "Задержки прибытия · внутренние рейсы США · исторические данные BTS")
+    heading("Обзор", "Задержки прибытия внутренних рейсов США по данным BTS")
     kpis = overview_kpis()
     for col, (label, value) in zip(st.columns(4), [
         ("Исходные рейсы", count(kpis["source_rows"])),
         ("ML-пригодные рейсы", count(kpis["eligible_rows"])),
-        ("ROC-AUC · test", metric(kpis["roc_auc"])),
-        ("PR-AUC · test", metric(kpis["pr_auc"])),
+        ("ROC-AUC на тестовой выборке", metric(kpis["roc_auc"])),
+        ("PR-AUC на тестовой выборке", metric(kpis["pr_auc"])),
     ]):
         col.metric(label, value, border=True)
 
     period = kpis["period"]
     st.caption(
-        f'{period["start"]} — {period["end"]} · {kpis["source_files"]} исходных ZIP · '
-        f'{kpis["dimensions"]} признаков · {kpis["models"]} обученные основные модели · '
-        f'релиз {kpis["release_id"]}'
+        f'Период с {period["start"]} по {period["end"]}. '
+        f'Загружено {kpis["source_files"]} исходных ZIP, сформировано {kpis["dimensions"]} признаков, '
+        f'обучено {kpis["models"]} основные модели.'
     )
     left, right = st.columns([2, 1])
     monthly = report(3, "monthly_statistics.csv")
@@ -33,20 +33,20 @@ def render():
                         labels={"month": "Месяц", "delay_rate": "Доля задержек"})
         chart.update_xaxes(tickformat="%Y-%m")
         plot(chart, "overview-delay", height=300, percent=True)
-        st.caption("Задержки ≥15 мин среди ML-пригодных рейсов · FP-003")
+        st.caption("Задержки от 15 минут среди рейсов, пригодных для обучения")
     with right:
         st.subheader("Хранение данных")
         silver = report(4, "summary.json")
         gold = report(5, "summary.json")
         storage = pd.DataFrame({
-            "Слой": ["Bronze · ZIP", "Silver", "Gold"],
+            "Слой": ["Bronze (ZIP)", "Silver", "Gold"],
             "МиБ": [n / 2**20 for n in (silver["zip_bytes"], silver["parquet_bytes"], gold["parquet_bytes"])],
         })
         chart = px.bar(storage, y="Слой", x="МиБ", orientation="h", text_auto=".1f", color="Слой",
                        color_discrete_sequence=COLORS)
         chart.update_layout(showlegend=False)
         plot(chart, "overview-storage", height=300)
-        st.caption("Физический объём файлов данных · FP-004 и FP-005")
+        st.caption("Физический объём файлов по слоям хранения")
 
     st.subheader("Временное разделение")
     splits = report(5, "split_statistics.csv").assign(
@@ -60,7 +60,7 @@ def render():
     chart.update_xaxes(tickformat="%Y-%m")
     chart.update_layout(showlegend=False)
     plot(chart, "overview-splits", height=212)
-    st.caption("Правая граница интервала исключается · FP-005")
+    st.caption("Правая граница каждого интервала исключается.")
 
     st.subheader("От источника до прогноза")
     st.graphviz_chart("""
@@ -69,8 +69,8 @@ def render():
             node [shape=box, style="rounded,filled", color="#29425E", fillcolor="#182538",
                   fontcolor="#EAF1FA", fontname="Arial", margin="0.18,0.12"];
             edge [color="#6BA8FF"];
-            "BTS · ZIP" -> "Silver · Spark" -> "Gold · признаки"
-                -> "Spark ML · fp007-v1" -> "Streamlit";
+            "BTS (ZIP)" -> "Silver (Spark)" -> "Gold (признаки)"
+                -> "Logistic Regression" -> "Streamlit";
         }
     """)
     limits()
