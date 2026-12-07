@@ -100,5 +100,5 @@ def render(report: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, default=Path("docs/fp-005"))
+    parser.add_argument("--report", type=Path, default=Path("docs/feature-engineering"))
     render(parser.parse_args().report)

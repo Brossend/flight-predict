@@ -48,7 +48,7 @@ class TrainingSampler(ResourceSampler):
         super().__init__(spark, scratch, volume, free)
         self.deadline = time.monotonic() + seconds
         self.minimum_memory = minimum_memory
-        self.job_group = f"fp006-{uuid.uuid4()}"
+        self.job_group = f"training-{uuid.uuid4()}"
         self.metrics["initial_available_memory_bytes"] = available_memory()
         self.metrics["minimum_available_memory_bytes"] = self.metrics["initial_available_memory_bytes"]
         self.metrics["logical_cpus"] = os.cpu_count()
@@ -233,7 +233,7 @@ def run_experiment(spark, args, config, identity, manifest, scratch, experiment)
                       "spark": spark_profile(spark)}
             order = read_json(args.gold / "_preprocessor/parameters.json")["component_order"]
             details = model_details(model, algorithm, order)
-            with tempfile.TemporaryDirectory(dir=args.models, prefix=".fp006-stage-") as staging:
+            with tempfile.TemporaryDirectory(dir=args.models, prefix=".training-stage-") as staging:
                 release = Path(staging) / "release"
                 release.mkdir()
                 before = time.perf_counter()
@@ -294,11 +294,11 @@ def verify_releases(spark, args, identity):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiment", choices=(*EXPERIMENTS, "suite"), default="suite")
-    parser.add_argument("--config", type=Path, default=Path("configs/fp006.json"))
+    parser.add_argument("--config", type=Path, default=Path("configs/training.json"))
     parser.add_argument("--gold", type=Path, default=Path("data/processed/ml_ready"))
-    parser.add_argument("--manifest", type=Path, default=Path("docs/fp-005/feature_manifest.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("docs/feature-engineering/feature_manifest.json"))
     parser.add_argument("--models", type=Path, default=Path("artifacts/models"))
-    parser.add_argument("--report", type=Path, default=Path("docs/fp-006"))
+    parser.add_argument("--report", type=Path, default=Path("docs/model-training"))
     parser.add_argument("--physical-volume", type=Path, default=Path("/mnt/c"))
     parser.add_argument("--seed", type=int)
     parser.add_argument("--max-seconds", type=int)
@@ -330,7 +330,7 @@ def main():
     identity, manifest = verify_gold(args.gold, args.manifest)
     LOGGER.info("Verified Gold and its preprocessor: %s", identity)
     experiments = ("dummy", "lr", "gbt_pilot") if args.experiment == "suite" else (args.experiment,)
-    lock = args.models / ".fp006-lock"
+    lock = args.models / ".training-lock"
     lock.mkdir()
     try:
         if not args.verify:
@@ -340,7 +340,7 @@ def main():
             count = sum(EXPERIMENTS[name] != "dummy" for name in experiments)
             if len(budget["attempts"]) + count > min(6, config["max_experiments"]):
                 raise ValueError("Classifier experiment budget exhausted")
-        with tempfile.TemporaryDirectory(prefix="flight-predict-fp006-") as directory:
+        with tempfile.TemporaryDirectory(prefix="flight-predict-training-") as directory:
             scratch = Path(directory)
             spark = create_local_session(replace(SparkConfig.from_env(), temp_dir=scratch / "spark"))
             try:

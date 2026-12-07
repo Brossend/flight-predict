@@ -12,7 +12,7 @@ from flight_predict.pipeline_config import ResolvedPipelineConfig
 from flight_predict.release import CLASSIFICATION_RULE, compute_release_fingerprint
 
 INTEGRITY_RECEIPT_NAME = "test_report_integrity.json"
-DEFAULT_TRUSTED_CHECKPOINT_PATH = Path("configs/fp007_v1_trusted.json")
+DEFAULT_TRUSTED_CHECKPOINT_PATH = Path("configs/trusted-release.json")
 ACCEPTED_FP007_V1 = {
     "release_id": "fp007-v1",
     "algorithm": "Logistic Regression",
@@ -472,7 +472,7 @@ def verify_release_lock(
 
     published_release = cfg.path("evaluation_report") / "release_manifest.json"
     if published_release.is_file() and read_json(published_release) != manifest:
-        raise ValueError("Published docs/fp-007/release_manifest.json differs from locked release manifest")
+        raise ValueError("Published docs/model-evaluation/release_manifest.json differs from locked release manifest")
 
     return {
         "release_id": release_id,
@@ -484,7 +484,7 @@ def verify_release_lock(
 
 
 def verify_test_evaluation(cfg: ResolvedPipelineConfig, release_info: dict) -> dict:
-    """Verify immutable test_report.json, docs/fp-007/test_metrics.json, receipt, and trusted checkpoint."""
+    """Verify immutable test_report.json, docs/model-evaluation/test_metrics.json, receipt, and trusted checkpoint."""
     release_dir = cfg.path("releases_dir") / cfg.active_release_id
     eval_dir = cfg.path("evaluation_report")
     test_metrics_path = eval_dir / "test_metrics.json"

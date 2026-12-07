@@ -311,8 +311,8 @@ def _interrupt(_signum, _frame):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archives", type=Path, default=Path("data/raw/bts"))
-    parser.add_argument("--manifest", type=Path, default=Path("docs/fp-002/manifest.json"))
-    parser.add_argument("--output", type=Path, default=Path("docs/fp-003"))
+    parser.add_argument("--manifest", type=Path, default=Path("docs/data-acquisition/manifest.json"))
+    parser.add_argument("--output", type=Path, default=Path("docs/exploratory-analysis"))
     parser.add_argument("--physical-volume", type=Path, help="host volume under WSL, for example /mnt/c")
     parser.add_argument("--scratch-root", type=Path)
     parser.add_argument("--start", default="2023-01")

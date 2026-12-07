@@ -98,7 +98,7 @@ def _verified_receipt(path: Path, item: dict, fingerprint: str) -> dict:
 
 
 def _backup_path(destination: Path) -> Path:
-    return destination.with_name(f".fp004-backup-{destination.name}")
+    return destination.with_name(f".silver-backup-{destination.name}")
 
 
 def _recover_partition(destination: Path) -> None:
@@ -318,7 +318,7 @@ def run_etl(
     try:
         with (
             tempfile.TemporaryDirectory(prefix="flight-predict-etl-", dir=scratch_root) as work_dir,
-            tempfile.TemporaryDirectory(prefix=".fp004-staging-", dir=output.parent) as stage_dir,
+            tempfile.TemporaryDirectory(prefix=".silver-staging-", dir=output.parent) as stage_dir,
         ):
             scratch, staging = Path(work_dir), Path(stage_dir)
             spark = create_local_session(replace(config, temp_dir=scratch / "spark"))
@@ -379,10 +379,10 @@ def run_etl(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archives", type=Path, default=Path("data/raw/bts"))
-    parser.add_argument("--manifest", type=Path, default=Path("docs/fp-002/manifest.json"))
-    parser.add_argument("--eda-summary", type=Path, default=Path("docs/fp-003/summary.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("docs/data-acquisition/manifest.json"))
+    parser.add_argument("--eda-summary", type=Path, default=Path("docs/exploratory-analysis/summary.json"))
     parser.add_argument("--output", type=Path, default=Path("data/processed/flights"))
-    parser.add_argument("--report", type=Path, default=Path("docs/fp-004"))
+    parser.add_argument("--report", type=Path, default=Path("docs/data-processing"))
     parser.add_argument("--start", default="2023-01")
     parser.add_argument("--end", default="2024-12")
     parser.add_argument("--reprocess", action="append", default=[], metavar="YYYY-MM")

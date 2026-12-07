@@ -119,7 +119,7 @@ def test_artifact_round_trip_and_feature_inventory(tmp_path):
     assert annual["raw_known_delay_rate"] == annual["eligible_delay_rate"] == "0.25"
 
 
-def test_fp002_mismatch_is_rejected():
+def test_source_manifest_mismatch_is_rejected():
     source = {"month": "2023-01", "rows": 3, "target_positive_rows": 1, "target_missing_rows": 1}
     result = {"month": "2023-01", "source_rows": 3, "positive": 1, "negative": 1,
               "missing_target": 1, "invalid_target": 0}

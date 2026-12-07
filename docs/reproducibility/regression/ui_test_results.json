@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-07T16:36:56.865900+00:00",
+  "browser": "Chromium 145.0.7632.6",
+  "mechanism": "Playwright",
+  "viewports": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1366,
+      768
+    ]
+  ],
+  "checks": [
+    "Обзор: реальные KPI, графики, Spark ещё не запущен",
+    "Аналитика: год, разрез аэропорта и отдельные вкладки распределений",
+    "Качество: модели, ползунок валидации, неизменный рабочий порог, калибровка",
+    "Единичный прогноз, исходный порог, невалидный ввод и все пять предупреждений",
+    "Холодный и прогретый прогнозы и CSV переиспользуют одну JVM",
+    "CSV: две валидные записи, ошибка третьей, предупреждения и скачивание",
+    "DAG, локальный статус, исторические агрегаты и предупреждения сессии",
+    "Все пять разделов при 1920×1080 и 1366×768"
+  ],
+  "page_errors": [],
+  "critical_server_errors": [],
+  "screenshots": [
+    "01-overview.png",
+    "02-flight-analytics.png",
+    "03-model-comparison.png",
+    "04-threshold-analysis.png",
+    "05-prediction-result.png",
+    "06-prediction-warning.png",
+    "07-batch-prediction.png",
+    "08-pipeline.png",
+    "09-monitoring.png"
+  ],
+  "screenshots_dir": "docs/dashboard/screenshots"
+}

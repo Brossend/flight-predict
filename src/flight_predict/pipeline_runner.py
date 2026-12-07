@@ -62,7 +62,7 @@ def run_module_subprocess(
     env = spark_env_for_profile(cfg, spark_profile)
     timeout = timeout_seconds or int(cfg.resolved["resources"]["max_stage_seconds"])
 
-    with tempfile.TemporaryDirectory(prefix=f"fp008-{module.split('.')[-1]}-", dir=work_dir) as tmp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"pipeline-{module.split('.')[-1]}-", dir=work_dir) as tmp_dir:
         if spark_profile is not None:
             env["FLIGHT_PREDICT_SPARK_TEMP_DIR"] = str(Path(tmp_dir) / "spark")
         cmd = [sys.executable, "-m", module, *args]

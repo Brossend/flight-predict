@@ -100,7 +100,7 @@ def monitor_gold_data(
                 "В обучающей выборке признак scheduled_duration_imputed=1 встречался только 1 раз "
                 "(коэффициент LR +4.3976); прогнозы при импутированной длительности требуют явного предупреждения."
             ),
-            "note": "Model coefficients fp007-v1 remain immutable.",
+            "note": "Logistic Regression v1 coefficients remain immutable.",
         }
     ]
     if int(row.invalid_feature_rows) > 0:
@@ -316,7 +316,13 @@ def build_historical_monitoring_report(cfg: ResolvedPipelineConfig) -> dict:
         ))
 
     return {
-        "baseline_sources": ["FP-003", "FP-004", "FP-005", "FP-006", "FP-007"],
+        "baseline_sources": [
+            "exploratory-analysis",
+            "data-processing",
+            "feature-engineering",
+            "model-training",
+            "model-evaluation",
+        ],
         "silver_rows": int(silver_stats["rows"]),
         "silver_eligible_rows": int(silver_stats["eligible"]),
         "silver_eligible_share": eligible_share,

@@ -1,0 +1,43 @@
+{
+  "http_ready_seconds": 1.027764081954956,
+  "browser_page_seconds": {
+    "Аналитика авиарейсов": 0.7952006020059343,
+    "Модели машинного обучения": 2.1842003620040487,
+    "Прогнозирование": 0.41227661200537113,
+    "Конвейер и мониторинг": 1.1087592719995882
+  },
+  "rss_mib": {
+    "analytics": {
+      "python_rss_mib": 189.046875,
+      "jvm_rss_mib": 0.0
+    },
+    "warm": {
+      "python_rss_mib": 205.71484375,
+      "jvm_rss_mib": 563.375
+    },
+    "peak_samples": {
+      "python_rss_mib": 206.33984375,
+      "jvm_rss_mib": 618.640625
+    }
+  },
+  "browser_first_overview_seconds": 8.341941844999383,
+  "browser_first_prediction_seconds": 28.094210524999653,
+  "first_prediction_server": {
+    "verification_seconds": 1.432,
+    "spark_init_seconds": 6.495,
+    "release_and_components_load_seconds": 14.937,
+    "inference_seconds": 4.274
+  },
+  "warm_prediction_server_samples_seconds": [
+    1.44,
+    1.522,
+    1.583
+  ],
+  "warm_prediction_server_median_seconds": 1.522,
+  "browser_batch_seconds": 3.071887270998559,
+  "batch_server": {
+    "valid_rows": 2,
+    "invalid_rows": 1,
+    "inference_seconds": 1.39
+  }
+}

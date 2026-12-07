@@ -22,10 +22,10 @@ class InferenceError(RuntimeError):
 def verify_files():
     manifest = verify_inference_files(
         LOCAL_RELEASE, gold_path=GOLD, models_root=MODELS,
-        gold_metadata=ROOT / "docs/fp-005/feature_manifest.json",
-        trusted_checkpoint=ROOT / "configs/fp007_v1_trusted.json",
+        gold_metadata=ROOT / "docs/feature-engineering/feature_manifest.json",
+        trusted_checkpoint=ROOT / "configs/trusted-release.json",
     )
-    if manifest != report(7, "release_manifest.json"):
+    if manifest != report("model-evaluation", "release_manifest.json"):
         raise ValueError("Published release differs from the accepted checkpoint")
     return manifest
 

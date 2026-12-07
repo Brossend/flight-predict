@@ -24,14 +24,14 @@ def test_artifacts_and_kpis():
     assert kpis["roc_auc"] == pytest.approx(.646630, abs=1e-6)
     assert kpis["pr_auc"] == pytest.approx(.311794, abs=1e-6)
     with pytest.raises(artifacts.ArtifactError, match="missing.csv"):
-        artifacts.report(3, "missing.csv")
+        artifacts.report("exploratory-analysis", "missing.csv")
 
 
 def test_chart_grains_and_comparison():
-    monthly = artifacts.report(3, "monthly_statistics.csv")
+    monthly = artifacts.report("exploratory-analysis", "monthly_statistics.csv")
     assert month_slice(monthly, "2024", (7, 8)).month.tolist() == ["2024-07", "2024-08"]
     assert month_slice(monthly, "Все годы", (1, 1)).month.tolist() == ["2023-01", "2024-01"]
-    carriers = artifacts.report(3, "airline_statistics.csv")
+    carriers = artifacts.report("exploratory-analysis", "airline_statistics.csv")
     assert ranked(carriers, "airline", ["AA"], 1, 5).airline.tolist() == ["AA"]
     assert ranked(carriers, "airline", [], 20_000_000, 5).empty
     comparison = model_comparison().set_index("id")
@@ -99,18 +99,18 @@ def _page(name):
 
 
 def test_app_missing_source(monkeypatch):
-    monkeypatch.setattr(artifacts, "ROOT", Path("/missing-fp009"))
+    monkeypatch.setattr(artifacts, "ROOT", Path("/missing-dashboard"))
     app = _page("Обзор")
     assert any("Источник недоступен" in item.value for item in app.error)
 
 
 def test_research_threshold_is_separate(monkeypatch):
-    manifest = artifacts.report(7, "release_manifest.json")
+    manifest = artifacts.report("model-evaluation", "release_manifest.json")
     expected = manifest["threshold"]
     assert expected == .225
     monkeypatch.setattr(predictor, "create_local_session",
                         lambda *_: pytest.fail("Analytics started Spark"))
-    table = artifacts.report(7, "threshold_metrics.csv")
+    table = artifacts.report("model-evaluation", "threshold_metrics.csv")
     assert threshold_row(table, 0)["threshold"] == 0
     assert threshold_row(table, 1)["threshold"] == 1
     app = _page("Модели машинного обучения")
@@ -120,12 +120,12 @@ def test_research_threshold_is_separate(monkeypatch):
     assert app.slider[0].value == .731
     assert any("0.225" in caption.value for caption in app.caption)
     assert app.metric[0].value == f"{threshold_row(table, .731)['precision']:.2%}"
-    assert artifacts.report(7, "release_manifest.json") == manifest
+    assert artifacts.report("model-evaluation", "release_manifest.json") == manifest
 
 
 def test_ui_validates_and_displays_service_output(monkeypatch):
     calls = []
-    manifest = artifacts.report(7, "release_manifest.json")
+    manifest = artifacts.report("model-evaluation", "release_manifest.json")
 
     class Service:
         release_manifest = manifest

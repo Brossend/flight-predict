@@ -29,7 +29,7 @@ def render():
         f'обучено {kpis["models"]} {models_text}.'
     )
     left, right = st.columns([2, 1])
-    monthly = report(3, "monthly_statistics.csv")
+    monthly = report("exploratory-analysis", "monthly_statistics.csv")
     with left:
         st.subheader("Историческая доля задержек")
         chart = px.line(monthly, x="month", y="delay_rate", markers=True,
@@ -39,8 +39,8 @@ def render():
         st.caption("Задержки от 15 минут среди рейсов, пригодных для обучения")
     with right:
         st.subheader("Хранение данных")
-        silver = report(4, "summary.json")
-        gold = report(5, "summary.json")
+        silver = report("data-processing", "summary.json")
+        gold = report("feature-engineering", "summary.json")
         storage = pd.DataFrame({
             "Слой": ["Bronze (ZIP)", "Silver", "Gold"],
             "МиБ": [n / 2**20 for n in (silver["zip_bytes"], silver["parquet_bytes"], gold["parquet_bytes"])],
@@ -52,7 +52,7 @@ def render():
         st.caption("Физический объём файлов по слоям хранения")
 
     st.subheader("Временное разделение")
-    splits = report(5, "split_statistics.csv").assign(
+    splits = report("feature-engineering", "split_statistics.csv").assign(
         end=lambda frame: pd.to_datetime(frame["last_date"]) + pd.Timedelta(days=1),
     )
     chart = px.timeline(splits, x_start="first_date", x_end="end", y="split", color="split",

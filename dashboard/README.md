@@ -21,7 +21,7 @@ FlightDate,Reporting_Airline,Origin,Dest,CRSDepTime,CRSArrTime,Distance,CRSElaps
 2024-07-12,AA,JFK,LAX,0800,1115,2475,375
 ~~~
 
-Поле плановой длительности `CRSElapsedTime` можно оставлять пустым. Нумерация записей в результатах начинается с единицы для первой строки после заголовка. Подробное описание экранов и ограничений приведено в [отчёте об аналитическом дашборде](../docs/FP-009.md).
+Поле плановой длительности `CRSElapsedTime` можно оставлять пустым. Нумерация записей в результатах начинается с единицы для первой строки после заголовка. Подробное описание экранов и ограничений приведено в [отчёте об аналитическом дашборде](../docs/dashboard.md).
 
 ## Браузерная проверка
 
@@ -33,7 +33,7 @@ FlightDate,Reporting_Airline,Origin,Dest,CRSDepTime,CRSArrTime,Distance,CRSElaps
 "$runtime_dir/.venv/bin/python" -m playwright install chromium
 ```
 
-Для замера холодного старта освободите порт 8501 и запустите сервер и тестовый скрипт в новой сессии Bash из корня репозитория. Для проверки прогнозирования должны присутствовать локальные файлы итоговой модели. По умолчанию отчёты повторной проверки записываются в каталог `docs/fp-011/regression/`, чтобы не заменять исходные экспериментальные замеры в `docs/fp-009/`. Нужные каталоги вывода задаются аргументами `--output-dir` и `--screenshots-dir`.
+Для замера холодного старта освободите порт 8501 и запустите сервер и тестовый скрипт в новой сессии Bash из корня репозитория. Для проверки прогнозирования должны присутствовать локальные файлы итоговой модели. По умолчанию отчёты повторной проверки записываются в каталог `docs/reproducibility/regression/`, чтобы не заменять исходные экспериментальные замеры в `docs/dashboard/`. Нужные каталоги вывода задаются аргументами `--output-dir` и `--screenshots-dir`.
 
 ```bash
 evidence_dir=$(mktemp -d)
@@ -49,6 +49,6 @@ done
 date +%s.%N > "$evidence_dir/healthy"
 PYTHONPATH=. "$runtime_dir/.venv/bin/python" scripts/check_dashboard_browser.py \
   --runtime-evidence "$evidence_dir" \
-  --output-dir docs/fp-011/regression \
-  --screenshots-dir docs/fp-009/screenshots
+  --output-dir docs/reproducibility/regression \
+  --screenshots-dir docs/dashboard/screenshots
 ```

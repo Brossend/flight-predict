@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "checked_at_utc": "2026-12-07T16:11:39.360085+00:00",
-  "command": "python -m pytest -q",
-  "latest_summary": "90 passed in 176.89s (0:02:56)",
-  "passed": 90,
-  "failed": 0,
-  "skipped": 0
-}

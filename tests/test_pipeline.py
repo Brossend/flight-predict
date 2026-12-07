@@ -248,7 +248,7 @@ def test_plan_skip_failure_block_resume_and_state(tmp_path):
     assert all(res3["stages"][sid]["status"] == "SKIPPED" for sid in ("a", "b", "c"))
 
 
-def test_fp007_v1_dependency_protection_in_plan_run_and_rebuild(tmp_path):
+def test_accepted_release_dependency_protection_in_plan_run_and_rebuild(tmp_path):
     cfg = resolve_pipeline_config(
         Path("configs/pipeline.json"),
         path_overrides={
@@ -298,8 +298,8 @@ def test_trusted_checkpoint_and_simultaneous_tamper_detection(tmp_path):
     assert trusted is not None
 
     real_rel_dir = Path("artifacts/releases/fp007-v1")
-    real_metrics = Path("docs/fp-007/test_metrics.json")
-    copy_rel = tmp_path / "fp007-v1"
+    real_metrics = Path("docs/model-evaluation/test_metrics.json")
+    copy_rel = tmp_path / "accepted-release"
     copy_rel.mkdir()
     for fname in ("release_manifest.json", "test_report.json", INTEGRITY_RECEIPT_NAME):
         shutil.copy2(real_rel_dir / fname, copy_rel / fname)

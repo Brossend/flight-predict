@@ -235,7 +235,7 @@ def inspect_gold(spark, path: Path, model: Preprocessor, selection: dict) -> tup
 
 def verify_preprocessor(model: Preprocessor, loaded: Preprocessor, training) -> dict:
     # One feature-only record with an unknown carrier and missing route endpoint.
-    example = (training.select(*ALLOWLIST).limit(1).withColumn("Reporting_Airline", F.lit("UNSEEN_FP005"))
+    example = (training.select(*ALLOWLIST).limit(1).withColumn("Reporting_Airline", F.lit("UNSEEN_CARRIER"))
                .withColumn("Dest", F.lit(None).cast("string")))
     first = model.transform(example).select("features", "carrier_bucket", "route_bucket").first()
     second = loaded.transform(example).select("features", "carrier_bucket", "route_bucket").first()
@@ -253,12 +253,12 @@ def verify_preprocessor(model: Preprocessor, loaded: Preprocessor, training) -> 
 def build_gold(spark, labeled, selection: dict, destination: Path, silver_fingerprint: str,
                check_resources=lambda: None) -> dict:
     """Stage the complete release under a sibling directory and publish it with one rename."""
-    lock = destination.with_name(f".{destination.name}-fp005-lock")
+    lock = destination.with_name(f".{destination.name}-gold-lock")
     lock.mkdir()
     try:
         if destination.exists() or destination.is_symlink():
             raise FileExistsError("Gold exists. Verify it with --verify-only or build to a new --output")
-        with tempfile.TemporaryDirectory(prefix=".fp005-stage-", dir=destination.parent) as temp:
+        with tempfile.TemporaryDirectory(prefix=".gold-stage-", dir=destination.parent) as temp:
             staged = Path(temp) / "gold"
             staged.mkdir()
             accepted = labeled.where(exclusion_reason().isNull())
@@ -404,7 +404,7 @@ def run(silver: Path, manifest_path: Path, destination: Path, report: Path, phys
     if mem_available < 3 * GIB:
         raise ValueError("At least 3 GiB of available memory is required for the local Spark profile")
     config = SparkConfig.from_env()
-    with tempfile.TemporaryDirectory(prefix="flight-predict-fp005-", dir=scratch_root) as temp:
+    with tempfile.TemporaryDirectory(prefix="flight-predict-gold-", dir=scratch_root) as temp:
         scratch = Path(temp)
         spark = create_local_session(replace(config, temp_dir=scratch / "spark"))
         try:
@@ -440,9 +440,9 @@ def run(silver: Path, manifest_path: Path, destination: Path, report: Path, phys
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--silver", type=Path, default=Path("data/processed/flights"))
-    parser.add_argument("--silver-manifest", type=Path, default=Path("docs/fp-004/processed_manifest.json"))
+    parser.add_argument("--silver-manifest", type=Path, default=Path("docs/data-processing/processed_manifest.json"))
     parser.add_argument("--output", type=Path, default=Path("data/processed/ml_ready"))
-    parser.add_argument("--report", type=Path, default=Path("docs/fp-005"))
+    parser.add_argument("--report", type=Path, default=Path("docs/feature-engineering"))
     parser.add_argument("--physical-volume", type=Path)
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()

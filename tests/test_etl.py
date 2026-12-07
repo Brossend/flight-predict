@@ -35,7 +35,7 @@ def _raw_values(changes):
 
 
 def test_schema_covers_the_verified_bts_header():
-    manifest = json.loads(Path("docs/fp-002/manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads(Path("docs/data-acquisition/manifest.json").read_text(encoding="utf-8"))
     assert [*BTS_COLUMNS, ""] == manifest["columns"]
     assert len(BTS_COLUMNS) == 109
     assert len(SILVER_SCHEMA) == 120
@@ -139,7 +139,7 @@ def test_failed_replacement_preserves_old_partition(monkeypatch, tmp_path):
     with pytest.raises(OSError, match="incomplete publish"):
         _publish_partition(staged, partition)
     assert json.loads((partition / RECEIPT).read_text()) == {"old": True}
-    backup = partition.with_name(".fp004-backup-month=1")
+    backup = partition.with_name(".silver-backup-month=1")
     partition.rename(backup)
     _recover_partition(partition)
     assert (partition / RECEIPT).exists() and not backup.exists()

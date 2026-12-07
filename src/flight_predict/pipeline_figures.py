@@ -48,13 +48,13 @@ def _render_pipeline_dag(output: Path) -> None:
     nodes = {
         "ingestion": (0.02, 0.56, 0.16, 0.16, "1. ingestion", "24 BTS ZIP + manifest"),
         "eda": (0.02, 0.18, 0.16, 0.16, "2. eda (ветка)", "Сводки о данных"),
-        "etl": (0.22, 0.56, 0.16, 0.16, "3. etl", "Silver fp004-v1"),
-        "features": (0.42, 0.56, 0.16, 0.16, "4. features", "Gold + 110d fp005-v1"),
+        "etl": (0.22, 0.56, 0.16, 0.16, "3. etl", "Silver v1"),
+        "features": (0.42, 0.56, 0.16, 0.16, "4. features", "Gold v1 (110d)"),
         "training": (0.22, 0.18, 0.16, 0.16, "5. training", "Dummy / LR / GBT"),
         "validation": (0.42, 0.18, 0.16, 0.16, "6. validation", "Порог 0,225 + калибр."),
         "release_lock": (0.63, 0.18, 0.17, 0.16, "7. release_lock", "Манифест до test"),
         "test_evaluation": (0.63, 0.56, 0.17, 0.16, "8. test_evaluation", "Оценка test + отчёт"),
-        "release_verification": (0.83, 0.37, 0.15, 0.16, "9. verify", "SHA-256 квитанция"),
+        "release_verification": (0.83, 0.37, 0.15, 0.16, "9. verify", "SHA-256 проверка"),
     }
 
     boundary = patches.FancyBboxPatch(
@@ -238,4 +238,4 @@ def render_figures(report_dir: Path) -> list[str]:
 
 
 if __name__ == "__main__":
-    render_figures(Path("docs/fp-008"))
+    render_figures(Path("docs/pipeline"))

@@ -229,7 +229,7 @@ def render_figures(directory: Path) -> None:
         "font.family": "DejaVu Sans", "font.size": 11, "text.color": DARK,
         "axes.labelcolor": DARK, "xtick.color": DARK, "ytick.color": DARK,
         "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GRID,
-        "figure.facecolor": "white", "axes.facecolor": "white", "svg.hashsalt": "flight-predict-fp-003",
+        "figure.facecolor": "white", "axes.facecolor": "white", "svg.hashsalt": "flight-predict-exploratory-analysis",
     }):
         _monthly_figures(figures, tables["monthly_statistics"], raw, cohort)
         _target_figure(figures, tables["class_distribution"], raw)

@@ -1,3 +1,3 @@
 *.sh text eol=lf
 .env.example text eol=lf
-docs/fp-007/test_metrics.json text eol=lf
+docs/model-evaluation/test_metrics.json text eol=lf

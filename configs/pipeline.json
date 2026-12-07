@@ -11,28 +11,28 @@
   },
   "paths": {
     "bronze_dir": "data/raw/bts",
-    "bronze_manifest": "docs/fp-002/manifest.json",
-    "eda_report": "docs/fp-003",
+    "bronze_manifest": "docs/data-acquisition/manifest.json",
+    "eda_report": "docs/exploratory-analysis",
     "silver_dir": "data/processed/flights",
-    "silver_report": "docs/fp-004",
+    "silver_report": "docs/data-processing",
     "gold_dir": "data/processed/ml_ready",
     "preprocessor_dir": "data/processed/ml_ready/_preprocessor",
-    "gold_report": "docs/fp-005",
+    "gold_report": "docs/feature-engineering",
     "models_dir": "artifacts/models",
-    "training_report": "docs/fp-006",
+    "training_report": "docs/model-training",
     "releases_dir": "artifacts/releases",
-    "evaluation_report": "docs/fp-007",
+    "evaluation_report": "docs/model-evaluation",
     "pipeline_state_dir": "artifacts/pipeline",
-    "pipeline_report": "docs/fp-008"
+    "pipeline_report": "docs/pipeline"
   },
-  "training_config_ref": "configs/fp006.json",
-  "trusted_release_checkpoint_ref": "configs/fp007_v1_trusted.json",
+  "training_config_ref": "configs/training.json",
+  "trusted_release_checkpoint_ref": "configs/trusted-release.json",
   "candidate_mode": {
     "engine": "synthetic_isolated",
     "real_data_retraining_supported": false,
     "requirements_for_real_independent_dataset": [
       "Поставка новых независимых сырых данных BTS за период вне 2023-01..2024-12 (не использовать 2024-07-01..2024-12-31 для повторного подбора)",
-      "Отдельные каталоги Silver, Gold, моделей и релизов без перезаписи fp007-v1",
+      "Отдельные каталоги Silver, Gold, моделей и итоговой конфигурации без перезаписи Logistic Regression v1",
       "Соблюдение ресурсного профиля WSL2/Spark (>= 15 ГиБ свободного диска, 2g/3g heap)"
     ]
   },

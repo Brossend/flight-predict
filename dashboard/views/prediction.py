@@ -84,7 +84,7 @@ def _single():
 
     with st.expander("Справочник кодов"):
         try:
-            vocab = report(5, "preprocessing_parameters.json")["vocabularies"]
+            vocab = report("feature-engineering", "preprocessing_parameters.json")["vocabularies"]
             st.caption("Словарь содержит перевозчиков из обучающей выборки и 20 самых частых аэропортов каждого направления.")
             st.caption("Можно вводить коды вне списка. Справочник описывает историческую выборку.")
             for key, label in [("carrier", "Перевозчики"), ("origin", "Отправление"), ("destination", "Назначение")]:

@@ -18,8 +18,8 @@ DISPLAY = {**METRICS, "alert_rate": "Доля предупреждений", "th
 
 
 def model_comparison():
-    metrics = report(6, "validation_metrics.csv")
-    training = report(6, "experiment_results.csv")
+    metrics = report("model-training", "validation_metrics.csv")
+    training = report("model-training", "experiment_results.csv")
     cols = ["id", "train_rows", "fit_seconds", "model_bytes"]
     return metrics.merge(training[cols], on="id", validate="one_to_one").assign(
         Модель=lambda table: table["id"].map(NAMES),
@@ -64,7 +64,7 @@ def comparison():
     ]:
         with col:
             st.subheader(title)
-            points = report(7, filename).assign(Модель=lambda frame: frame.model_id.map(NAMES))
+            points = report("model-evaluation", filename).assign(Модель=lambda frame: frame.model_id.map(NAMES))
             chart = px.line(points, x=x, y=y, color="Модель", hover_data=["threshold"], labels=labels,
                             color_discrete_sequence=COLORS)
             chart.update_xaxes(range=[0, 1])
@@ -73,7 +73,7 @@ def comparison():
     st.caption("Кривые рассчитаны на валидационной выборке.")
 
     st.subheader("Важность признаков GBT")
-    importance = report(6, "gbt_feature_importance.csv")
+    importance = report("model-training", "gbt_feature_importance.csv")
     importance = importance.loc[importance.id.eq("gbt")].nlargest(12, "importance")
     chart = px.bar(importance, x="importance", y="component", orientation="h",
                    labels={"importance": "Важность", "component": "Признак"})
@@ -84,7 +84,7 @@ def comparison():
 def thresholds(release):
     st.subheader("Исследовательский порог")
     st.caption("Ползунок показывает метрики на валидационной выборке.")
-    table = report(7, "threshold_metrics.csv")
+    table = report("model-evaluation", "threshold_metrics.csv")
     accepted = float(release["threshold"])
     selected = st.slider("Порог на валидационной выборке", 0.0, 1.0, accepted, 0.001, format="%.3f")
     row = threshold_row(table, selected)
@@ -117,13 +117,13 @@ def confusion_matrix(data, key):
 
 def accepted_model(release):
     st.subheader("Итоговая модель")
-    validation, test = (report(7, f"{name}_metrics.json") for name in ("validation", "test"))
+    validation, test = (report("model-evaluation", f"{name}_metrics.json") for name in ("validation", "test"))
     for col, (label, key) in zip(st.columns(4), [
         ("ROC-AUC на тестовой выборке", "roc_auc"), ("PR-AUC на тестовой выборке", "pr_auc"),
         ("F1 на тестовой выборке", "f1"), ("ECE на тестовой выборке", "ece"),
     ]):
         col.metric(label, metric(test[key]), border=True)
-    st.caption(f"Logistic Regression при пороге {release['threshold']:.3f}")
+    st.caption(f"Logistic Regression v1 при пороге {release['threshold']:.3f}")
     st.dataframe(pd.DataFrame([
         {"Выборка": name, **{label: data[key] for key, label in METRICS.items()}, "ECE": data["ece"]}
         for name, data in [("Валидация", validation), ("Тест", test)]
@@ -133,12 +133,12 @@ def accepted_model(release):
             st.markdown(f"**Матрица ошибок ({name})**")
             confusion_matrix(data, f"matrix-{name}")
     with st.expander("Матрицы ошибок на валидации при пороге 0,5"):
-        matrices = report(6, "confusion_matrices.csv")
+        matrices = report("model-training", "confusion_matrices.csv")
         choice = st.selectbox("Эксперимент", list(NAMES), format_func=NAMES.get)
         confusion_matrix(matrices.loc[matrices.id.eq(choice)].iloc[0], "matrix-experiment")
 
     st.subheader("Калибровка на валидационной и тестовой выборках")
-    calibration = report(7, "calibration_statistics.csv").query("rows > 0")
+    calibration = report("model-evaluation", "calibration_statistics.csv").query("rows > 0")
     chart = px.line(calibration, x="mean_score", y="observed_rate", color="split",
                     markers=True, hover_data=["rows"], color_discrete_sequence=COLORS,
                     labels={"mean_score": "Средняя оценка риска", "observed_rate": "Фактическая доля задержек",
@@ -150,7 +150,7 @@ def accepted_model(release):
     st.caption("ECE измеряет средневзвешенную разницу между оценкой риска и фактической долей задержек по интервалам риска.")
 
     st.subheader("Качество по месяцам на тестовой выборке")
-    months = report(7, "monthly_test_metrics.csv").rename(columns=METRICS)
+    months = report("model-evaluation", "monthly_test_metrics.csv").rename(columns=METRICS)
     chosen = st.multiselect("Метрики по месяцам", list(METRICS.values()), default=["ROC-AUC", "PR-AUC", "F1"])
     if chosen:
         chart = px.line(months, x="flight_month", y=chosen, markers=True, hover_data=["rows"],
@@ -158,7 +158,7 @@ def accepted_model(release):
                                 "rows": "Рейсы"})
         plot(chart, "quality-monthly")
     st.subheader("Ошибки по группам на тестовой выборке")
-    groups = report(7, "error_analysis.csv")
+    groups = report("model-evaluation", "error_analysis.csv")
     group_names = {"month": "Месяц", "carrier": "Перевозчик", "origin": "Аэропорт отправления",
                    "destination": "Аэропорт назначения", "distance_band": "Расстояние",
                    "score_band": "Диапазон оценки риска", "departure_hour": "Час вылета",
@@ -178,7 +178,7 @@ def accepted_model(release):
 
 def render():
     heading("Модели машинного обучения", "Сравнение экспериментов и оценка итоговой модели")
-    release = report(7, "release_manifest.json")
+    release = report("model-evaluation", "release_manifest.json")
     tab = st.segmented_control(
         "Анализ качества", ["Сравнение", "Анализ порога", "Итоговая модель"],
         default="Сравнение", label_visibility="collapsed",

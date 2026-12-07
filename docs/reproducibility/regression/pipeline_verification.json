@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-12-07T16:29:39.358738+00:00",
+  "status": "PASS",
+  "plan_exit_code": 0,
+  "verify_exit_code": 0,
+  "run_exit_code": 0,
+  "latest_run_id": "run-20261207T162922Z-be7577",
+  "latest_run_status": "SUCCESS",
+  "stage_statuses": {
+    "ingestion": "SKIPPED",
+    "eda": "SKIPPED",
+    "etl": "SKIPPED",
+    "features": "SKIPPED",
+    "training": "SKIPPED",
+    "validation": "SKIPPED",
+    "release_lock": "SKIPPED",
+    "test_evaluation": "SKIPPED",
+    "release_verification": "SKIPPED"
+  }
+}

@@ -25,7 +25,7 @@ PARTITION_MONTHS = (SAMPLE, "2023-02", "2024-01")
 COLUMNS = ("FlightDate", "Reporting_Airline", "Origin", "Dest", "Flight_Number_Reporting_Airline",
            "ArrDelay", "ArrDel15", "year", "month")
 TRIALS = 3
-DAG_GROUP = "fp004-dag-demo"
+DAG_GROUP = "silver-dag-demo"
 LOGICAL_PLAN = """flowchart LR
   RAW["BTS ZIP · SHA-256"] --> CSV["Месячный временный CSV"]
   CSV --> SQL["Spark SQL · явная схема и типизация"]
@@ -459,7 +459,7 @@ def run_benchmarks(silver: Path, report: Path, physical_volume: Path, scratch_ro
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--silver", type=Path, default=Path("data/processed/flights"))
-    parser.add_argument("--report", type=Path, default=Path("docs/fp-004"))
+    parser.add_argument("--report", type=Path, default=Path("docs/data-processing"))
     parser.add_argument("--physical-volume", type=Path, required=True)
     parser.add_argument("--scratch-root", type=Path)
     args = parser.parse_args()

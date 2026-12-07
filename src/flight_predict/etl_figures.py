@@ -152,7 +152,7 @@ def render_etl_figures(report: Path) -> None:
         "font.family": "DejaVu Sans", "font.size": 11, "text.color": DARK,
         "axes.labelcolor": DARK, "xtick.color": DARK, "ytick.color": DARK,
         "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": GRID,
-        "figure.facecolor": "white", "axes.facecolor": "white", "svg.hashsalt": "flight-predict-fp-004",
+        "figure.facecolor": "white", "axes.facecolor": "white", "svg.hashsalt": "flight-predict-data-processing",
     }):
         _storage_plot(output, _read_csv(report / "storage_comparison.csv"), summary)
         _format_plot(output, benchmark, medians)
@@ -163,7 +163,7 @@ def render_etl_figures(report: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, default=Path("docs/fp-004"))
+    parser.add_argument("--report", type=Path, default=Path("docs/data-processing"))
     render_etl_figures(parser.parse_args().report)
 
 

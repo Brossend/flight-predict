@@ -46,7 +46,7 @@ def spark(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def synthetic_release(spark, tmp_path_factory):
-    root = tmp_path_factory.mktemp("fp007-release")
+    root = tmp_path_factory.mktemp("eval-release")
     gold = root / "gold"
     models = root / "models"
     releases = root / "releases"

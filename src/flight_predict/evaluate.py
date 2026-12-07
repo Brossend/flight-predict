@@ -201,7 +201,7 @@ def run_validation_phase(spark, args, scratch: Path) -> None:
         for metric_key, curve_key in (("roc_auc", "spark_roc_auc"), ("pr_auc", "spark_pr_auc")):
             diff = abs(lr_curves[curve_key] - lr_record["metrics"][metric_key])
             LOGGER.info(
-                "LR %s check: computed=%.12f, fp006=%.12f, abs_diff=%.3e",
+                "LR %s check: computed=%.12f, training=%.12f, abs_diff=%.3e",
                 metric_key, lr_curves[curve_key], lr_record["metrics"][metric_key], diff,
             )
             if diff > 1e-4:
@@ -552,7 +552,7 @@ def run_test_phase(spark, args, scratch: Path) -> None:
             raise ValueError("Existing immutable test report differs from locked release manifest")
         published_test = read_json(args.report / "test_metrics.json")
         if published_test.get("config_fingerprint") != release_manifest["config_fingerprint"]:
-            raise ValueError("Published docs/fp-007/test_metrics.json differs from locked release")
+            raise ValueError("Published docs/model-evaluation/test_metrics.json differs from locked release")
         trusted = (
             load_trusted_checkpoint(release_manifest["release_id"])
             if int(release_manifest.get("feature_dimension", 0)) == 110
@@ -787,10 +787,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", choices=("validation", "test"), required=True)
     parser.add_argument("--gold", type=Path, default=Path("data/processed/ml_ready"))
-    parser.add_argument("--manifest", type=Path, default=Path("docs/fp-005/feature_manifest.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("docs/feature-engineering/feature_manifest.json"))
     parser.add_argument("--models", type=Path, default=Path("artifacts/models"))
     parser.add_argument("--releases", type=Path, default=Path("artifacts/releases"))
-    parser.add_argument("--report", type=Path, default=Path("docs/fp-007"))
+    parser.add_argument("--report", type=Path, default=Path("docs/model-evaluation"))
     parser.add_argument("--physical-volume", type=Path, default=Path("/mnt/c"))
     parser.add_argument("--verify", action="store_true", help="Re-verify existing immutable test report")
     parser.add_argument("--render-only", action="store_true", help="Render evaluation figures from exported reports")
@@ -811,7 +811,7 @@ def main() -> None:
         "Preflight: available_memory=%d B, logical_cpus=%d, physical_free=%d B",
         available_memory(), os.cpu_count(), free,
     )
-    with tempfile.TemporaryDirectory(prefix="flight-predict-fp007-") as directory:
+    with tempfile.TemporaryDirectory(prefix="flight-predict-evaluation-") as directory:
         scratch = Path(directory)
         spark = create_local_session(replace(SparkConfig.from_env(), temp_dir=scratch / "spark"))
         try:

@@ -17,24 +17,38 @@ from flight_predict.spark import SparkConfig, create_local_session
 RELEASE = Path("artifacts/releases") / RELEASE_ID
 MODELS = Path("artifacts/models")
 GOLD = Path("data/processed/ml_ready")
-GOLD_METADATA = Path("docs/fp-005/feature_manifest.json")
-CHECKPOINT = Path("configs/fp007_v1_trusted.json")
-METRICS = Path("docs/fp-007/test_metrics.json")
-EXAMPLES = Path("docs/fp-007/inference_examples.json")
+GOLD_METADATA = Path("docs/feature-engineering/feature_manifest.json")
+LEGACY_GOLD_METADATA = Path("docs/fp-005/feature_manifest.json")
+CHECKPOINT = Path("configs/trusted-release.json")
+LEGACY_CHECKPOINT = Path("configs/fp007_v1_trusted.json")
+METRICS = Path("docs/model-evaluation/test_metrics.json")
+LEGACY_METRICS = Path("docs/fp-007/test_metrics.json")
+EXAMPLES = Path("docs/model-evaluation/inference_examples.json")
+LEGACY_EXAMPLES = Path("docs/fp-007/inference_examples.json")
+RESTORE_DOC = Path("docs/reproducibility/restore.md")
 INVENTORY = "bundle_manifest.json"
 TOLERANCE = 1e-9
 
 
+def _resolve_existing_path(root: Path, primary: Path, legacy: Path) -> Path:
+    """Resolve reorganized path while preserving compatibility with legacy sealed bundles."""
+    candidate = root / primary
+    return candidate if candidate.is_file() else root / legacy
+
+
 def verify_payload(root: Path, trusted_checkpoint: Path) -> tuple[dict, dict]:
+    gold_metadata = _resolve_existing_path(root, GOLD_METADATA, LEGACY_GOLD_METADATA)
+    checkpoint_file = _resolve_existing_path(root, CHECKPOINT, LEGACY_CHECKPOINT)
+    metrics_file = _resolve_existing_path(root, METRICS, LEGACY_METRICS)
     manifest = verify_inference_files(
         root / RELEASE / "release_manifest.json",
         gold_path=root / GOLD, models_root=root / MODELS,
-        gold_metadata=root / GOLD_METADATA, trusted_checkpoint=trusted_checkpoint,
+        gold_metadata=gold_metadata, trusted_checkpoint=trusted_checkpoint,
     )
-    if read_json(root / CHECKPOINT) != read_json(trusted_checkpoint):
+    if read_json(checkpoint_file) != read_json(trusted_checkpoint):
         raise ValueError("Bundled checkpoint differs from the independent checkpoint")
     receipt = verify_test_report_integrity_receipt(
-        root / RELEASE, root / METRICS, manifest, trusted_checkpoint=read_json(trusted_checkpoint),
+        root / RELEASE, metrics_file, manifest, trusted_checkpoint=read_json(trusted_checkpoint),
     )
     return manifest, receipt
 
@@ -49,9 +63,9 @@ def build_archive(root: Path, destination: Path) -> dict:
     files.extend(MODELS / "lr/model" / name for name in manifest["model_files"])
 
     contents = {path.as_posix(): (root / path).read_bytes() for path in sorted(files)}
-    contents["README.md"] = (root / "docs/fp-011/restore.md").read_bytes()
+    contents["README.md"] = (root / RESTORE_DOC).read_bytes()
     inventory = {
-        "version": "fp010-local-v1",
+        "version": "portable-v1",
         "release_id": RELEASE_ID,
         "config_fingerprint": manifest["config_fingerprint"],
         "spark_version": manifest["spark_version"],
@@ -82,7 +96,8 @@ def check_bundle(root: Path, trusted_checkpoint: Path, spark, *, reference_root:
     if inventory["config_fingerprint"] != manifest["config_fingerprint"]:
         raise ValueError("Bundle release fingerprint differs")
 
-    examples = read_json(root / EXAMPLES)["examples"]
+    examples_file = _resolve_existing_path(root, EXAMPLES, LEGACY_EXAMPLES)
+    examples = read_json(examples_file)["examples"]
     cases = [case for case in examples if not case.get("rejected")]
     rejected = []
     for case in examples:

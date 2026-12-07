@@ -20,12 +20,12 @@ from dashboard.services.inputs import EXAMPLE
 from flight_predict.model_registry import model_files
 from flight_predict.release import verify_inference_files
 
-DEFAULT_OUTPUT_DIR = Path("docs/fp-011/regression")
+DEFAULT_OUTPUT_DIR = Path("docs/reproducibility/regression")
 RELEASE_PATH = Path("artifacts/releases/fp007-v1/release_manifest.json")
 GOLD_PATH = Path("data/processed/ml_ready")
 MODELS_ROOT = Path("artifacts/models")
-GOLD_META_PATH = Path("docs/fp-005/feature_manifest.json")
-TRUSTED_PATH = Path("configs/fp007_v1_trusted.json")
+GOLD_META_PATH = Path("docs/feature-engineering/feature_manifest.json")
+TRUSTED_PATH = Path("configs/trusted-release.json")
 PAGES = ("Обзор", "Аналитика авиарейсов", "Модели машинного обучения", "Прогнозирование", "Конвейер и мониторинг")
 
 
@@ -88,7 +88,7 @@ def main():
         "--output-dir",
         type=Path,
         default=DEFAULT_OUTPUT_DIR,
-        help="Directory for browser check JSON reports (defaults to docs/fp-011/regression).",
+        help="Directory for browser check JSON reports (defaults to docs/reproducibility/regression).",
     )
     parser.add_argument(
         "--screenshots-dir",
@@ -120,7 +120,7 @@ def main():
     def capture(page, filename):
         expect(page.get_by_test_id("stApp")).to_have_attribute("data-test-script-state", "notRunning")
         page.get_by_test_id("stMain").evaluate("el => el.scrollTo(0, 0)")
-        assert not re.search(r"\bFP-\d{3}(?:\.\d+)?\b", page.locator("body").inner_text())
+        assert not re.search(r"\b(?:FP|fp)[-_]?\d{3}(?:\.\d+)?\b|\bfp00[4578]-v1\b", page.locator("body").inner_text())
         page.mouse.move(1100, 70)
         page.screenshot(path=screenshots / filename, animations="disabled")
 

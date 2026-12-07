@@ -34,16 +34,16 @@ def read(relative):
         raise ArtifactError(f"Источник недоступен: {path.name}") from error
 
 
-def report(stage, filename):
-    return read(f"docs/fp-{stage:03d}/{filename}")
+def report(section, filename):
+    return read(f"docs/{section}/{filename}")
 
 
 def overview_kpis():
-    silver = report(4, "summary.json")
-    gold = report(5, "summary.json")
-    test = report(7, "test_metrics.json")
-    registry = report(6, "experiment_results.csv")
-    source = report(2, "manifest.json")
+    silver = report("data-processing", "summary.json")
+    gold = report("feature-engineering", "summary.json")
+    test = report("model-evaluation", "test_metrics.json")
+    registry = report("model-training", "experiment_results.csv")
+    source = report("data-acquisition", "manifest.json")
     return {
         "source_rows": silver["rows"],
         "eligible_rows": gold["rows"],
@@ -71,11 +71,11 @@ def latest_pipeline():
             read(f"{prefix}/metrics.json"),
         )
     except (ArtifactError, KeyError, TypeError):
-        stages = report(8, "stage_results.csv")
+        stages = report("pipeline", "stage_results.csv")
         return (
             "Исторический снимок конвейера",
-            report(8, "pipeline_run_manifest.json"),
+            report("pipeline", "pipeline_run_manifest.json"),
             {r.stage_id: {"status": r.real_run_status, "reason": r.real_skip_reason}
              for r in stages.itertuples()},
-            report(8, "resource_metrics.json")["run_metrics"],
+            report("pipeline", "resource_metrics.json")["run_metrics"],
         )

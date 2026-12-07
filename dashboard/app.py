@@ -28,7 +28,7 @@ with st.sidebar:
     st.divider()
     st.caption("Модель Logistic Regression")
     try:
-        report(7, "test_metrics.json")
+        report("model-evaluation", "test_metrics.json")
         st.caption("Отчёт по тестовой выборке доступен")
     except ArtifactError:
         st.warning("Отчёт по тестовой выборке недоступен")

@@ -44,12 +44,13 @@ def _pipeline():
     st.subheader("Последний запуск")
     st.caption(f"{source} ({manifest['run_id']})")
     a, b, c = st.columns(3)
-    a.metric("Версия DAG", config["pipeline_version"], border=True)
+    dag_version = {"fp008-v1": "Pipeline v1"}.get(config["pipeline_version"], config["pipeline_version"])
+    a.metric("Версия DAG", dag_version, border=True)
     b.metric("Статус запуска", STATES.get(manifest["status"], UNKNOWN)[0], border=True)
-    c.metric("Итоговая модель", "Logistic Regression", border=True)
+    c.metric("Итоговая модель", "Logistic Regression v1", border=True)
     st.graphviz_chart(_graph(stages, dag))
     st.caption("Синий обозначает пропуск узла, зелёный обозначает выполнение.")
-    verified = report(8, "artifact_verification.json")
+    verified = report("pipeline", "artifact_verification.json")
     stage_table = []
     for stage, spec in dag.items():
         entry = stages.get(stage, {})
@@ -64,7 +65,7 @@ def _pipeline():
         })
     st.dataframe(pd.DataFrame(stage_table), hide_index=True)
     st.caption(f"Отпечаток конфигурации запуска {manifest['config_fingerprint']}")
-    receipt = report(8, "release_integrity.json")["receipt"]
+    receipt = report("pipeline", "release_integrity.json")["receipt"]
     check_status = {"PASS": "пройдена", "FAIL": "ошибка"}.get(verified["status"], "нет данных")
     st.caption(f"Проверка файлов по историческому отчёту {check_status}.")
     st.caption(f"Отпечаток итоговой модели {receipt['config_fingerprint']}")
@@ -72,13 +73,13 @@ def _pipeline():
     a, b = st.columns([2, 1])
     with a:
         st.subheader("Историческое время выполнения")
-        elapsed = report(8, "summary.json")["historical_full_timings_seconds"]
+        elapsed = report("pipeline", "summary.json")["historical_full_timings_seconds"]
         frame = pd.DataFrame([{"Узел": STAGES.get(key, "Оценка качества модели"), "Секунды": value}
                               for key, value in elapsed.items()])
         plot(px.bar(frame, x="Секунды", y="Узел", orientation="h", text_auto=".1f"), "pipeline-time")
     with b:
         st.subheader("Ресурсы запуска")
-        resources = metrics.get("resources") or report(8, "resource_metrics.json")["preflight_resources"]
+        resources = metrics.get("resources") or report("pipeline", "resource_metrics.json")["preflight_resources"]
         names = {"free_disk_bytes": "Свободный диск", "available_memory_bytes": "Доступная память",
                  "logical_cpus": "Логические CPU"}
         for key, label in names.items():
@@ -89,7 +90,7 @@ def _pipeline():
             st.caption("Ресурсы при предварительной проверке")
 
     st.subheader("Проверка восстановления")
-    recovery = report(8, "recovery_test.json")
+    recovery = report("pipeline", "recovery_test.json")
     st.caption(f"В контрольном прогоне сбой возник в узле {STAGES[recovery['failed_stage']]}.")
     st.dataframe(pd.DataFrame([
         {"Узел": STAGES[stage],
@@ -103,7 +104,7 @@ def _pipeline():
 def _monitoring():
     st.subheader("Мониторинг данных и прогнозов")
     st.caption("Исторические данные за 2023–2024 годы. Предупреждения основаны на инженерных порогах.")
-    report_data = report(8, "monitoring_report.json")
+    report_data = report("pipeline", "monitoring_report.json")
     splits = pd.DataFrame(report_data["data_splits"]).T.rename_axis("Выборка").reset_index()
     a, b, c = st.columns(3)
     a.metric("Пригодные записи Silver", f"{report_data['silver_eligible_share']:.2%}", border=True)
@@ -128,7 +129,7 @@ def _monitoring():
         plot(px.bar(other, x="Группа", y="Доля", text_auto=".1%"), "monitor-other", percent=True)
     with right:
         st.subheader("Распределение оценок риска")
-        bins = report(7, "calibration_statistics.csv").copy()
+        bins = report("model-evaluation", "calibration_statistics.csv").copy()
         bins["Доля"] = bins.rows / bins.groupby("split").rows.transform("sum")
         bins["Диапазон риска"] = bins.apply(lambda r: f'{r.bin_lower:.1f}–{r.bin_upper:.1f}', axis=1)
         plot(px.bar(bins, x="Диапазон риска", y="Доля", color="split", barmode="group",

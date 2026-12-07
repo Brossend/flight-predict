@@ -27,7 +27,7 @@ def render():
     heading("Аналитика авиарейсов", "Показатели задержек рассчитаны для рейсов, пригодных для обучения.")
     months, distributions, groups = st.tabs(["По месяцам", "Распределение и отмены", "Категории и часы"])
     with months:
-        monthly = report(3, "monthly_statistics.csv")
+        monthly = report("exploratory-analysis", "monthly_statistics.csv")
         left, right = st.columns([1, 2])
         year = left.selectbox("Год", ["Все годы", *sorted(monthly["month"].str[:4].unique())])
         bounds = right.slider("Диапазон месяцев каждого выбранного года", 1, 12, (1, 12))
@@ -49,11 +49,11 @@ def render():
             plot(chart, "analytics-rate", percent=True)
     with distributions:
         st.caption("Распределения за 2023–2024 годы")
-        histogram = report(3, "arrival_delay_histogram.csv").copy()
+        histogram = report("exploratory-analysis", "arrival_delay_histogram.csv").copy()
         histogram["Интервал"] = histogram.apply(
             lambda row: f'[{row["minutes_from"]}, {row["minutes_to_exclusive"]})', axis=1,
         )
-        tail = report(3, "summary.json")["population"]
+        tail = report("exploratory-analysis", "summary.json")["population"]
         data = pd.concat([
             pd.DataFrame({"Интервал": [f'< {histogram.iloc[0]["minutes_from"]}'],
                           "count": [tail["histogram_underflow"]]}),
@@ -65,7 +65,7 @@ def render():
         plot(px.bar(data, x="Интервал", y="count", labels={"Интервал": "Интервал, мин", "count": "Рейсы"}),
              "analytics-histogram")
         st.subheader("Отмены и перенаправления")
-        status = report(3, "cancellation_analysis.csv")
+        status = report("exploratory-analysis", "cancellation_analysis.csv")
         totals = pd.DataFrame({
             "Статус": ["Отменён", "Перенаправлен"],
             "Рейсы": [status.loc[status[name].eq(1), "count"].sum() for name in ("cancelled", "diverted")],
@@ -76,10 +76,10 @@ def render():
         st.caption("Группы рассчитаны отдельно по каждому измерению за весь период 2023–2024.")
         scope = st.selectbox("Разрез", ["Перевозчик", "Аэропорт отправления", "Аэропорт назначения"])
         if scope == "Перевозчик":
-            frame, code = report(3, "airline_statistics.csv"), "airline"
+            frame, code = report("exploratory-analysis", "airline_statistics.csv"), "airline"
         else:
             direction = "origin" if scope == "Аэропорт отправления" else "dest"
-            frame = report(3, "airport_statistics.csv").query("direction == @direction")
+            frame = report("exploratory-analysis", "airport_statistics.csv").query("direction == @direction")
             code = "airport"
         a, b, c = st.columns([2, 1, 1])
         selected = a.multiselect(scope, sorted(frame[code].unique()), key=code)
@@ -98,7 +98,7 @@ def render():
             chart.update_xaxes(tickformat=".0%")
             plot(chart, "analytics-groups", height=max(250, 25 * len(chart_data) + 65))
         st.subheader("Доля задержек по плановому часу вылета")
-        hourly = report(3, "hourly_statistics.csv")
+        hourly = report("exploratory-analysis", "hourly_statistics.csv")
         plot(px.line(hourly, x="departure_hour", y="delay_rate", markers=True, hover_data=["flights"],
                      labels={"departure_hour": "Местный час", "delay_rate": "Доля задержек", "flights": "Рейсы"}),
              "analytics-hour", percent=True)
