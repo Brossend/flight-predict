@@ -26,11 +26,14 @@
     "estimated_outbound_egress_gib": 0.002578
   },
   "free_tier_monthly_ru_central1_standard": {
+    "pricing_doc_url": "https://yandex.cloud/ru/docs/storage/pricing",
+    "datasphere_pricing_doc_url": "https://yandex.cloud/ru/docs/datasphere/pricing",
     "storage_gib": 1.0,
     "put_post_patch_list_ops": 10000,
     "get_head_options_ops": 100000,
     "outbound_internet_egress_gib": 100.0,
     "all_usage_within_free_tier": true,
+    "free_tier_condition_note": "Бесплатный лимит предоставляется на весь платёжный аккаунт целиком в календарный месяц; нулевая стоимость расчёта действительна при условии наличия у университетского аккаунта неизрасходованного остатка этого лимита.",
     "free_tier_utilization_percent": {
       "storage": 0.2578,
       "put_list_ops": 0.4,
@@ -39,6 +42,7 @@
     }
   },
   "estimated_cost": {
+    "effective_cost_if_billing_account_free_tier_available_rub": 0.0,
     "effective_cost_with_free_tier_rub": 0.0,
     "official_rates_without_free_tier": {
       "storage_rub_per_gib_month": 2.1708,

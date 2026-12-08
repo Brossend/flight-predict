@@ -49,6 +49,7 @@
     "description": "Иван Лямцев",
     "creator": "Елена Смысловских",
     "zone": "ru-central1-d",
+    "project_history_note": "Первоначально при знакомстве со средой был создан дополнительный проект, который затем удалён; все вычисления выполнялись исключительно в проекте team-4, созданном преподавателем.",
     "project_state": "PRESERVED_FOR_INSTRUCTOR_REVIEW",
     "project_deleted": false,
     "public_url_intentionally_omitted": true,
