@@ -9,6 +9,6 @@ python -m flight_predict.portable check /path/to/extracted-bundle \
   --trusted-checkpoint configs/trusted-release.json
 ~~~
 
-Для прямого побайтового сравнения с исходными локальными файлами добавьте параметр `--reference-root .`. Команда проверяет состав файлов, контрольные суммы, тестовые отчёты, классы и оценки риска на опубликованных контрольных входах с допуском `1e-9`.
+Для прямого сравнения с исходными локальными файлами добавьте параметр `--reference-root .`. Команда проверяет состав файлов, контрольные суммы, тестовые отчёты, классы и оценки риска на опубликованных контрольных входах с допуском `1e-9`.
 
-Для контрольного запуска в облаке предназначен воспроизводимый ноутбук [`notebooks/datasphere_release_check.ipynb`](../../notebooks/datasphere_release_check.ipynb), который идемпотентно настраивает Python 3.11 и Java 17 и проверяет архив без обязательного S3-коннектора. Фактическая проверка восстановленного архива в Yandex DataSphere выполнена 8 декабря 2026 года, см. [документацию DataSphere](../cloud/datasphere.md) и [сохранённые облачные результаты](../cloud/datasphere-verification.json).
+Для контрольного запуска в облаке предназначен воспроизводимый ноутбук [`notebooks/datasphere_release_check.ipynb`](../../notebooks/datasphere_release_check.ipynb), который настраивает Python 3.11 и Java 17 и проверяет архив без обязательного S3-коннектора. Фактическая проверка восстановленного архива в Yandex DataSphere выполнена 8 декабря 2026 года, см. [документацию DataSphere](../cloud/datasphere.md) и [сохранённые облачные результаты](../cloud/datasphere-verification.json).

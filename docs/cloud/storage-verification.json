@@ -26,7 +26,7 @@
     "sha256_mismatches": 0,
     "checksums_sha256_entries_verified": 37,
     "broken_links_in_downloaded_markdown": 0,
-    "downloaded_verification_dir": "C:\\Users\\bross\\AppData\\Local\\Temp\\flightpredict-verify-c5e1730f-1564-481d-92fe-d42902b4b91c",
+    "downloaded_verification_dir": "temporary verification directory (%TEMP%)",
     "objects": [
       {
         "object_key": "README.md",

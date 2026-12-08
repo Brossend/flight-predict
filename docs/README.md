@@ -25,7 +25,7 @@ FlightPredict оценивает риск задержки прибытия ав
 
 ## Облачное размещение и вспомогательные материалы
 
-Комплект итоговой модели опубликован в бакете Yandex Object Storage `flightpredict-team4-lyamtsev` (`38` объектов, `2 767 751` байт, доступ только с авторизацией) с подтверждённым совпадением SHA-256 и успешным восстановлением модели. 8 декабря 2026 года выполнены два успешных контрольных запуска в Yandex DataSphere (`team-4`, `c1.4`, `ru-central1-d`, Spark `4.1.4`), после чего JupyterLab остановлен и вычислительные узлы освобождены.
+Комплект итоговой модели опубликован в бакете Yandex Object Storage `flightpredict-team4-lyamtsev` (`38` объектов, `2 767 751` байт, доступ только с авторизацией) с подтверждённым совпадением SHA-256 и успешным восстановлением модели. 8 декабря 2026 года выполнены два контрольных запуска в Yandex DataSphere (`team-4`, `c1.4`, `ru-central1-d`, Spark `4.1.4`), после чего виртуальные машины остановлены.
 
 - [Публикация в Yandex Object Storage](cloud/object-storage.md), [манифест бакета](cloud/storage-manifest.json), [отчёт проверки бакета](cloud/storage-verification.json), [оценка расходов хранения](cloud/storage-cost-estimate.json)
 - [Проверка в Yandex DataSphere](cloud/datasphere.md), [облачные результаты проверки](cloud/datasphere-verification.json), [оценка затрат вычислений](cloud/datasphere-cost-estimate.json), [журнал проверки](cloud/datasphere-execution-log.txt), [выполненный облачный ноутбук](cloud/datasphere-notebook-executed.ipynb)

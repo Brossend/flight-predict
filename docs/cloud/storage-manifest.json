@@ -221,7 +221,7 @@
       "object_key": "metadata/release-verification.json",
       "size_bytes": 3720,
       "sha256": "5b9072f9fc5f14dceecbde2b600c07424b46a2fdd5aa88d0276abcde1a263dc1",
-      "purpose": "Актуальный отчёт проверки распакованного переносимого пакета после реорганизации репозитория"
+      "purpose": "Отчёт локальной проверки переносимого пакета"
     },
     {
       "source_path": "configs/trusted-release.json",
@@ -242,7 +242,7 @@
       "object_key": "notebooks/datasphere_release_check.ipynb",
       "size_bytes": 6801,
       "sha256": "51c263a40feb8fef973e36bfbad19c09f78bb7ad507bf6a35c1bb3f71405a5ce",
-      "purpose": "Контрольный ноутбук проверки восстановления итоговой модели для будущей проверки в DataSphere"
+      "purpose": "Контрольный ноутбук проверки модели в Yandex DataSphere"
     },
     {
       "source_path": "docs/model-evaluation/confusion_matrices.csv",
