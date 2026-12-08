@@ -25,10 +25,11 @@ FlightPredict оценивает риск задержки прибытия ав
 
 ## Облачное размещение и вспомогательные материалы
 
-Комплект итоговой модели опубликован в университетском бакете Yandex Object Storage `flightpredict-team4-lyamtsev` (38 объектов, 2 767 751 байт) с подтверждённым совпадением SHA-256 и успешным восстановлением скачанного архива на Spark 4.1.4. Отдельная проверка ACL, фактических начислений биллинга в PowerShell и запуск в среде DataSphere остаются следующими шагами.
+Комплект итоговой модели опубликован в бакете Yandex Object Storage `flightpredict-team4-lyamtsev` (`38` объектов, `2 767 751` байт, доступ только с авторизацией) с подтверждённым совпадением SHA-256 и успешным восстановлением модели. 8 декабря 2026 года выполнены два успешных контрольных запуска в Yandex DataSphere (`team-4`, `c1.4`, `ru-central1-d`, Spark `4.1.4`), после чего JupyterLab остановлен и вычислительные узлы освобождены.
 
-- [Публикация в Yandex Object Storage](cloud/object-storage.md), [манифест бакета](cloud/storage-manifest.json), [отчёт проверки бакета](cloud/storage-verification.json)
-- [Оценка расходов Object Storage](cloud/storage-cost-estimate.json), [реестр облачных ресурсов](cloud/resource-inventory.json), [журнал облачной публикации](cloud/storage-execution-log.txt)
+- [Публикация в Yandex Object Storage](cloud/object-storage.md), [манифест бакета](cloud/storage-manifest.json), [отчёт проверки бакета](cloud/storage-verification.json), [оценка расходов хранения](cloud/storage-cost-estimate.json)
+- [Проверка в Yandex DataSphere](cloud/datasphere.md), [облачные результаты проверки](cloud/datasphere-verification.json), [оценка затрат вычислений](cloud/datasphere-cost-estimate.json), [журнал проверки](cloud/datasphere-execution-log.txt), [выполненный облачный ноутбук](cloud/datasphere-notebook-executed.ipynb)
+- [Реестр облачных ресурсов](cloud/resource-inventory.json), [журнал публикации в Object Storage](cloud/storage-execution-log.txt)
 - [Восстановление переносимого пакета](reproducibility/restore.md)
 - [Повторная проверка перед публикацией](reproducibility/regression/README.md)
 - [Сводка ключевых показателей](reproducibility/project_summary.md)

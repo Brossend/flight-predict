@@ -1,0 +1,113 @@
+{
+  "environment": "Yandex DataSphere",
+  "started_at_utc": "2026-12-08T12:50:17.859276+00:00",
+  "elapsed_seconds": 37.01695708299985,
+  "archive_sha256": "cee291c413e5fb6e915a98e89e4eb48cc98527b9597c7264518dd5c7fd999e59",
+  "verification": {
+    "status": "PASS",
+    "spark_version": "4.1.4",
+    "release_id": "fp007-v1",
+    "threshold": 0.225,
+    "algorithm": "Logistic Regression",
+    "classification_rule": "score > threshold",
+    "feature_dimension": 110,
+    "model_bytes": 6268,
+    "preprocessor_fingerprint": "5bb8e2a58bd295586629efe759a23acb8f17e66ca446d4d8d6702bff44785edf",
+    "model_files": {
+      "data/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "data/part-00000-3a252f46-8676-4920-ac00-8730bfe906c4-c000.snappy.parquet": {
+        "sha256": "d919a97d4f94df0308a3015c12ce007e43209062d84911d0f4d398736da8f2fa",
+        "bytes": 5566
+      },
+      "metadata/_SUCCESS": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "metadata/part-00000-4b0574ab-ef9a-49bb-ac72-c451c631c58e-c000.txt": {
+        "sha256": "1291f5e0fa3e79733ed606552d9077c04f0a2dab72cb033c96993a48ff4bd13e",
+        "bytes": 702
+      }
+    },
+    "receipt": {
+      "release_id": "fp007-v1",
+      "config_fingerprint": "a387bd80781624c5835b817a0538f5ff8a1db5d821aa008b64ebc187e2c67b1c",
+      "release_manifest_sha256": "821e9bd3f1f3e8e35f5a3e5ddbc75246a204e4feda84ce0dec2a5bd406f99a40",
+      "test_report_sha256": "84378d6781b01427f2b704dfc293e02366e867b0429399296d5f4721cb041400",
+      "test_report_bytes": 4460,
+      "test_metrics_sha256": "87ba524ae4d8d3cd835b6a23466187542d6283621dd6b36abcb4da4dad6f57a2",
+      "test_metrics_bytes": 4396,
+      "test_metrics_canonical_sha256": "17c4732dcfe2b141b4b633aa902b7142d407f9a7856c68637add74a2d578c955"
+    },
+    "score_tolerance": 1e-09,
+    "cases": [
+      {
+        "case": "ordinary_flight",
+        "score": 0.14858892889731734,
+        "prediction": 0,
+        "warnings": [
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": null,
+        "single_batch_delta": null
+      },
+      {
+        "case": "unknown_carrier",
+        "score": 0.1321617317086221,
+        "prediction": 0,
+        "warnings": [
+          "UNKNOWN_CARRIER",
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": null,
+        "single_batch_delta": null
+      },
+      {
+        "case": "unknown_route",
+        "score": 0.13409287304054263,
+        "prediction": 0,
+        "warnings": [
+          "UNKNOWN_ORIGIN",
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": null,
+        "single_batch_delta": null
+      },
+      {
+        "case": "missing_duration",
+        "score": 0.9637168735117786,
+        "prediction": 1,
+        "warnings": [
+          "MISSING_SCHEDULED_DURATION",
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": null,
+        "single_batch_delta": null
+      },
+      {
+        "case": "time_2400",
+        "score": 0.18980806558280483,
+        "prediction": 0,
+        "warnings": [
+          "UNKNOWN_ROUTE"
+        ],
+        "published_delta": 0.0,
+        "original_delta": null,
+        "single_batch_delta": null
+      }
+    ],
+    "rejected_cases": [
+      "invalid_date",
+      "invalid_time",
+      "invalid_distance"
+    ],
+    "verified_files": 38,
+    "gold_data_files": 0
+  }
+}

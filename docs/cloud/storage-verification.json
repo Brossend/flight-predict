@@ -1,6 +1,6 @@
 {
-  "verified_at_utc": "2026-12-07T17:36:24.320860+00:00",
-  "status": "PARTIAL_PASS_OBJECT_AND_MODEL_VERIFIED_CLOUD_AUDIT_PENDING",
+  "verified_at_utc": "2026-12-08T13:26:05.245214+00:00",
+  "status": "PASS",
   "cloud": {
     "name": "urfu-ml-automation-2026",
     "id": "b1gu54ms6upp3h6acs9p",
@@ -421,10 +421,19 @@
     ]
   },
   "access_control_verification": {
-    "status": "PENDING_LOCAL_POWERSHELL_CHECK",
-    "bucket_list_verified_via_user_powershell": true,
-    "declared_access_policy": "authenticated_only (public access disabled, versioning disabled)",
-    "cli_acl_checked": false,
-    "reason": "Direct yc network calls from the agent sandbox failed TLS certificate verification through the sandbox proxy (HTTPS_PROXY=http://127.0.0.1:55802). Run yc storage bucket get --full and get-bucket-acl in local PowerShell."
+    "status": "PASS",
+    "verified_by": "Официальный YC CLI в локальном PowerShell (yc storage bucket get / get-bucket-acl)",
+    "anonymous_access_flags": {
+      "read": false,
+      "list": false,
+      "config_read": false
+    },
+    "default_storage_class": "STANDARD",
+    "versioning": "VERSIONING_DISABLED",
+    "max_size_bytes": 1073741824,
+    "max_size_gib": 1.0,
+    "acl": {},
+    "get_bucket_acl_additional_grants": false,
+    "public_access_enabled": false
   }
 }

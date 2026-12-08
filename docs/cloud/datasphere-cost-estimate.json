@@ -1,0 +1,63 @@
+{
+  "estimated_at_utc": "2026-12-08T13:26:05.242577+00:00",
+  "currency": "RUB",
+  "compute_configuration": {
+    "profile": "c1.4",
+    "vcpu": 4,
+    "ram_gb": 32,
+    "gpu": 0,
+    "zone": "ru-central1-d",
+    "idle_autostop_minutes": 15,
+    "tariff_rub_per_hour": 18.72,
+    "tariff_rub_per_minute": 0.312,
+    "tariff_rub_per_second": 0.0052,
+    "compute_units_per_second": 4,
+    "unit_tariff_rub": 0.0013
+  },
+  "actual_billing": {
+    "status": "UNAVAILABLE_TO_STUDENT_ACCOUNT",
+    "actual_charges_available": false,
+    "exact_billed_vm_seconds_available": false,
+    "personal_billing_account_used": false,
+    "note": "Точная длительность всех тарифицируемых сессий ВМ и фактические списания недоступны для учётной записи студента (при переходе в Billing открывается личная организация, которая для проекта не использовалась). Стоимость двух контрольных ячеек и ориентировочная стоимость сессий рассчитаны отдельно."
+  },
+  "direct_control_checks_compute_only": {
+    "first_run_seconds": 33.38,
+    "first_run_cost_rub": 0.173576,
+    "second_run_seconds": 37.01695708299985,
+    "second_run_cost_rub": 0.192488,
+    "combined_checks_seconds": 70.396957,
+    "combined_checks_cost_rub": 0.366064,
+    "warning": "Сумма 0,366 руб. относится только к чистому времени выполнения двух контрольных проверок модели и не отражает полные расходы ВМ c1.4 за время подготовки окружения, ожидания и повторного запуска."
+  },
+  "session_work_illustrative_estimate": {
+    "observed_env_setup_cell_seconds": 335.52,
+    "observed_env_setup_compute_cost_rub": 1.744704,
+    "observed_timeline_utc_2026_12_08": {
+      "env_setup_completed_utc": "12:14:43Z",
+      "first_pass_completed_utc": "12:31:18Z",
+      "second_pass_started_utc": "12:50:17.859276Z",
+      "second_pass_completed_utc": "12:50:54.898736Z",
+      "results_cell_completed_utc": "12:51:30.933751Z",
+      "vm_status_after_completion": "stopped (JupyterLab Неактивный, Нет активных конфигураций)"
+    },
+    "illustrative_session_scenarios": {
+      "minutes_40_active_and_setup_rub": 12.48,
+      "minutes_60_with_idle_and_restart_rub": 18.72
+    }
+  },
+  "persistent_project_storage": {
+    "status": "PRESERVED_FOR_REVIEW",
+    "used_gb_displayed": 0.76,
+    "quota_gb_displayed": 10.0,
+    "breakdown_gb_displayed": {
+      "user_data_gb": 0.62,
+      "packages_gb": 0.12,
+      "system_data_gb_lt": 0.1
+    },
+    "free_tier_project_storage_gb": 10.0,
+    "additional_paid_storage_resources_count": 0,
+    "estimated_project_storage_cost_rub_per_month": 0.0,
+    "pricing_note": "Согласно документации Yandex DataSphere, до 10 ГБ постоянного хранилища проекта предоставляются бесплатно; дополнительные файловые хранилища, датасеты, модели и Docker-образы не создавались."
+  }
+}

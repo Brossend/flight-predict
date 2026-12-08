@@ -38,7 +38,7 @@
 - [Машиночитаемая сводка фактов](reproducibility/project_facts.json) и [текстовая сводка проекта](reproducibility/project_summary.md)
 - [Результаты тестов на версии воспроизводимости](reproducibility/final_test_results.json), [повторная проверка перед публикацией](reproducibility/regression/README.md) и [журнал проверки](reproducibility/execution-log.txt)
 - [Соответствие требованиям проекта](reproducibility/requirements_traceability.md) и [подборка иллюстраций](reproducibility/presentation_assets.md)
-- [Контрольный ноутбук проверки модели](../notebooks/datasphere_release_check.ipynb)
-- [Документация публикации в Yandex Object Storage](cloud/object-storage.md), [манифест бакета](cloud/storage-manifest.json) и [отчёт проверки бакета](cloud/storage-verification.json)
+- [Воспроизводимый контрольный ноутбук](../notebooks/datasphere_release_check.ipynb) и [выполненный облачный ноутбук](cloud/datasphere-notebook-executed.ipynb)
+- [Документация Object Storage](cloud/object-storage.md) и [документация проверки в DataSphere](cloud/datasphere.md)
 
-Итоговый комплект из 38 объектов (2 767 751 байт) загружен в бакет `flightpredict-team4-lyamtsev` с обратной скачкой, нулевым расхождением SHA-256 и подтверждённым восстановлением модели непосредственно из скачанного архива `models/logistic-regression-v1.zip` на локальном Spark 4.1.4. Отдельная проверка ACL, биллинга и ресурсов каталога `team-4` через локальный PowerShell, а также запуск контрольного прогноза в DataSphere ещё не выполнены.
+Итоговый комплект из 38 объектов (2 767 751 байт) опубликован в бакете `flightpredict-team4-lyamtsev` с обратной скачкой, нулевым расхождением SHA-256 и подтверждённой защитой от анонимного доступа. 8 декабря 2026 года модель восстановлена из скачанного архива и дважды прошла проверку в Yandex DataSphere (конфигурация `c1.4`, `ru-central1-d`, статус `PASS`, максимальное расхождение прогнозов `0.0`), после чего JupyterLab остановлен и вычислительные машины освобождены. Подробности зафиксированы в [облачном отчёте проверки](cloud/datasphere-verification.json) и [реестре ресурсов](cloud/resource-inventory.json).

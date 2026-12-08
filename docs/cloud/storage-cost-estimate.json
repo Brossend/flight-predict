@@ -1,51 +1,57 @@
 {
-  "estimated_at_utc": "2026-12-07T17:36:24.323429+00:00",
+  "estimated_at_utc": "2026-12-08T13:26:05.239469+00:00",
   "currency": "RUB",
   "region": "ru-central1",
   "storage_class": "STANDARD",
+  "official_tariff_units": {
+    "gb_definition": "1 ГБ = 2^30 байт = 1 073 741 824 байт (1 ГиБ)",
+    "mb_definition": "1 МБ = 2^20 байт = 1 048 576 байт (1 МиБ)",
+    "min_billing_unit": "1 МиБ * час"
+  },
   "actual_billing": {
-    "status": "PENDING_LOCAL_POWERSHELL_OR_CONSOLE_CHECK",
+    "status": "UNAVAILABLE_TO_STUDENT_ACCOUNT",
     "actual_charges_available": false,
     "personal_billing_account_used": false,
-    "university_billing_account_expected": "urfu-ml-automation-2026",
-    "note": "Фактические списания в университетском платёжном аккаунте не получены из-за блокировки исходящих запросов yc в прокси песочницы; требуется проверка в консоли биллинга или локальном PowerShell."
+    "university_cloud": "urfu-ml-automation-2026",
+    "note": "Учётная запись студента не имеет доступа к детализации списаний университетского платёжного аккаунта: при переходе в Billing из организации преподавателя интерфейс автоматически переключает аккаунт на личную организацию пользователя. Личный платёжный аккаунт для FlightPredict не использовался."
   },
   "usage_snapshot": {
     "object_count": 38,
     "stored_bytes": 2767751,
     "stored_mib": 2.6395,
     "stored_gib": 0.002578,
-    "stored_gb_decimal": 0.002768,
     "estimated_upload_put_list_ops": 40,
     "estimated_verify_get_list_ops": 40,
-    "estimated_outbound_egress_bytes": 2767751
+    "estimated_outbound_egress_bytes": 2767751,
+    "estimated_outbound_egress_gib": 0.002578
   },
   "free_tier_monthly_ru_central1_standard": {
-    "storage_gb": 1.0,
+    "storage_gib": 1.0,
     "put_post_patch_list_ops": 10000,
     "get_head_options_ops": 100000,
-    "outbound_internet_egress_gb": 100.0,
+    "outbound_internet_egress_gib": 100.0,
     "all_usage_within_free_tier": true,
     "free_tier_utilization_percent": {
       "storage": 0.2578,
       "put_list_ops": 0.4,
       "get_head_ops": 0.04,
-      "outbound_egress": 0.002768
+      "outbound_egress": 0.002578
     }
   },
   "estimated_cost": {
     "effective_cost_with_free_tier_rub": 0.0,
-    "nominal_rates_reference_without_free_tier": {
-      "storage_rub_per_gb_month": 2.38,
-      "put_list_rub_per_1000_ops": 0.52,
-      "get_head_rub_per_10000_ops": 0.42,
-      "egress_rub_per_gb": 1.65,
-      "source_note": "Ориентировочные ставки Yandex Object Storage (ru-central1, Standard) с учётом НДС на основе публичной документации; точный тариф уточняется в платёжном аккаунте."
+    "official_rates_without_free_tier": {
+      "storage_rub_per_gib_month": 2.1708,
+      "put_list_rub_per_1000_ops": 0.5184,
+      "get_head_rub_per_10000_ops": 0.4212,
+      "egress_rub_per_gib_reference_above_100gib": 1.65,
+      "source_note": "Ставки Yandex Object Storage (ru-central1, Standard) с учётом НДС и двоичной единицы 1 ГБ = 2^30 байт."
     },
-    "nominal_storage_per_day_rub": 0.00022,
-    "nominal_storage_per_month_rub": 0.006587,
-    "nominal_one_time_ops_rub": 0.02248,
-    "nominal_one_time_verification_egress_rub": 0.004567,
-    "nominal_first_month_total_without_free_tier_rub": 0.033634
+    "nominal_storage_per_day_30d_rub": 0.000187,
+    "nominal_storage_per_day_31d_rub": 0.000181,
+    "nominal_storage_per_month_rub": 0.005596,
+    "nominal_one_time_ops_rub": 0.022421,
+    "nominal_one_time_verification_egress_rub": 0.004253,
+    "nominal_first_month_total_without_free_tier_rub": 0.03227
   }
 }
